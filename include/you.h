@@ -856,6 +856,10 @@ struct you {
 	int temphercules20;	/* temporary +20 spawn freq for MS_HERCULES */
 	int temptelefantastic;	/* temporary teleportitis, no tele control and Ctrl-T costs 50% of normal amount */
 	int tempnoctrlp;		/* temporary disable of Ctrl-P command */
+	int tempithranel;		/* temporary +15 all stats; if this effect ends, pick a random stat and deal 2 points of permanent damage to it */
+	int temptohitmeleed20;	/* temporary +d20 melee to-hit */
+	int tempeclipseritegd;	/* temporary double melee/ranged damage; turns into the next effect once it ends */
+	int tempeclipseritebd;	/* temporary AIDS and inertia */
 
 	int tempnukaeffect;	/* temporary feminism trap effect that corresponds to a bottle of Nuka Cola */
 	int tempnukaefftype;	/* the type of temporary feminism trap effect for the above */
@@ -890,6 +894,12 @@ struct you {
 	boolean antiamysquad;	/* monster that gives its speech only once */
 
 	boolean lamefarmer;	/* while this is true, newly generated monsters will have their equipment flagged as "doesn't drop" to reduce farming via e.g. create monster spells --Amy */
+
+	int finalmercy1;	/* for final mercy artifact: invoking it once means you can never land critical hits again */
+	int finalmercy2;	/* subsequent invokes of that artifact permanently reduce your luck */
+
+	int gloamheartuses;	/* for gloamheart artifact: invoking it increases a variable that makes shopkeepers overcharge you */
+	int gravestonebreath;	/* for gravestone of the last breath artifact: if it saves you, permanent debuff */
 
 	int superspecialspell;	/* for pagan poetry artifact: this spell is easier to cast */
 	int repunishcounter;	/* for "Hoho Re-Punish Me" artifact: while nonzero, you can be punished again */

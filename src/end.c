@@ -2032,6 +2032,55 @@ thirddone:
 	}
 versusinstadone:
 
+	if (carryingarti(ART_GRAVESTONE_OF_THE_LAST_BRE) && how < GENOCIDED) {
+
+		register struct obj *prcstone;
+
+		pline("But wait...");
+		pline("You didn't breathe your last breath yet!");
+		if (how == CHOKING) You("vomit ...");
+		You_feel("much better!");
+
+		prcstone = carryingarti(ART_GRAVESTONE_OF_THE_LAST_BRE);
+
+		if (prcstone) {
+			u.gravestonebreath++;
+
+			if (prcstone->quan > 1) {
+				prcstone->quan -= 1;
+				prcstone->owt = weight(prcstone);
+			} else useupall(prcstone);
+		} else { /* game over */
+			pline("Except that for some reason it didn't work, so you only thought that you're alive again and really you're just as dead as before!");
+			goto gravestonedone;
+		}
+
+		if (wanttodie) {
+			pline("Nyehehe-hehe-he, you would have lifesaved but you said you want your possessions identified! GAME OVER!");
+			goto gravestonedone;
+		}
+
+		(void) adjattrib(A_CON, -1, TRUE, TRUE);
+		if(u.uhpmax <= 0) u.uhpmax = 10;	/* arbitrary */
+		savelife(how);
+		u.lifesavepenalty++;
+		if (how == GENOCIDED)
+			pline("Unfortunately you are still genocided...");
+		else {
+			killer = 0;
+			killer_format = 0;
+
+#ifdef LIVELOGFILE
+			livelog_avert_death();
+#endif
+			u.youaredead = 0;
+
+			return;
+		}
+
+	}
+gravestonedone:
+
 	if ((uarmc && uarmc->oartifact == ART_DISQUALIFICATION_WARD) && (u.uhp > 0) && (u.uhpmax > 0) && (u.superdebt < 50000) && how < GENOCIDED) {
 		pline("But wait...");
 		Your("cloak %s!", !Blind ? "begins to glow" : "feels warm");

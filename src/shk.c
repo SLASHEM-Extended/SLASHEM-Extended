@@ -2437,6 +2437,8 @@ register struct monst *shkp;	/* if angry, impose a surcharge */
 	if (tmp <= 0L) tmp = 1L;
 	else if (obj->oartifact) tmp *= 4L;
 
+	if (u.gloamheartuses) tmp *= (u.gloamheartuses + 1);
+
 	/* character classes who are discriminated against... */
 	/* barbarians are gullible... */
 	if (Role_if(PM_BARBARIAN)) tmp *= 3L;
@@ -7239,6 +7241,8 @@ shk_smooth_charge(pcharge, lower, upper)
 	if (Race_if(PM_ZAUR)) *pcharge *= 2L;
 	if (Race_if(PM_WYLVAN)) *pcharge *= 2L;
 	if (Race_if(PM_URGOTH)) *pcharge *= 3L;
+
+	if (u.gloamheartuses) *pcharge *= (u.gloamheartuses + 1);
 
 	if (Role_if(PM_BARBARIAN)) *pcharge *= 3L;
 	if (Role_if(PM_NOOB_MODE_BARB)) *pcharge *= 5L;

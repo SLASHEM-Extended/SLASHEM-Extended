@@ -1222,7 +1222,7 @@
 #define RngeFarming		(u.uprops[RNGE_FARMING].intrinsic || u.uprops[RNGE_FARMING].extrinsic)
 #define RngeThorns		(u.uprops[RNGE_THORNS].intrinsic || u.uprops[RNGE_THORNS].extrinsic)
 
-#define UHaveAids		(RngeAids || autismweaponcheck(ART_IT_S_A_POLEARM))
+#define UHaveAids		(RngeAids || u.tempeclipseritebd || autismweaponcheck(ART_IT_S_A_POLEARM))
 
 /* Hallucination is solely a timeout; its resistance is extrinsic; Amy edit: now also an intrinsic */
 #define HHallucination		u.uprops[HALLUC].intrinsic

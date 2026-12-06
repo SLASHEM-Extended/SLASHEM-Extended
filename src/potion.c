@@ -16693,6 +16693,10 @@ healup(nhp, nxtra, curesick, cureblind)
 		nhp *= 9;
 		nhp /= 10;
 	}
+	if (u.gravestonebreath > 0) {
+		nhp *= 7;
+		nhp /= (9 + u.gravestonebreath);
+	}
 
 	if (nhp) {
 		if (Upolyd) {

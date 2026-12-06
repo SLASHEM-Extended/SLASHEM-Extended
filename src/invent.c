@@ -35633,6 +35633,30 @@ boolean obscurefirst; /* skip the screen that gives the item class description *
 					pline("Artifact specs: reduces your chance of casting spells, and reading a scroll may randomly fail and use up the scroll. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Morgath specialized in ruining apprentices.'"); break;
 				case ART_OBSIDIAN_FLECK_OF_WITHHELD:
 					pline("Artifact specs: while carrying it, you find less gold and loot. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'It gleams faintly - as if it knows what you hoped to find.'"); break;
+				case ART_STONE_OF_BORROWED_TIME:
+					pline("Artifact specs: can be invoked to paralyze enemies in a 7x7 area around you, but all hostile monsters on the level are hasted and you are slowed by inertia for a while. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Tick. Tick. Tick.'"); break;
+				case ART_SOULGLASS_FRAGMENT_OF_ITHR:
+					pline("Artifact specs: can be invoked to boost your stats by 15 for 15 turns, but you permanently lose 2 points in random stats once the effect ends. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'It reflects not your face, but your potential.'"); break;
+				case ART_RUNEBOUND_CATACLYSM_PEBBLE:
+					pline("Artifact specs: can be invoked to deal high damage to enemies in a 7x7 radius around you, but you become heavily blind and deaf for a while and your resistances to fire and cold are also deactivated temporarily. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Carved by a wizard who loved spectacle.'"); break;
+				case ART_CATASTROPHE_PRISM:
+					pline("Artifact specs: can be invoked to get temporary magic find, spellboost and increased melee to-hit, but also makes random bad effects worse for a while. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'It refracts destiny.'"); break;
+				case ART_WITCHSTONE_OF_MORIENNA:
+					pline("Artifact specs: can be invoked to cure all status effects and also reduce sanity and contamination, but it'll prime curse a random equipped item. If you don't have anything equipped that isn't prime cursed, the stone itself gets an ancient Morgothian curse and if it already has one of those, you get a huge amount of sanity. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Morienna believed every cure required a sacrifice.'"); break;
+				case ART_OBLATION_STONE_OF_THE_CRIM:
+					pline("Artifact specs: can be invoked to summon a bunch of high-level tame ghosts around you, but greatly drains your maximum HP. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Blood answers quickly.'"); break;
+				case ART_STONE_OF_THE_FINAL_MERCY:
+					pline("Artifact specs: can be invoked to instakill an adjacent non-boss monster, but you permanently lose the ability to land critical hits. If you invoke it again, it permanently reduces your luck and if that has been permanently reduced to -20 from continued invocations, you get a huge amount of contamination and sanity. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Warm. Almost kind.'"); break;
+				case ART_HEARTSTONE_OF_VHALZOR_THE_:
+					pline("Artifact specs: can be invoked to fully restore your HP and fix all status effects, but you lose some maximum HP and a hostile demon is spawned somewhere on the level. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'A demon-lord's mercy is still a demon's.'"); break;
+				case ART_NIGHTCORE_OF_THE_ABYSSAL_P:
+					pline("Artifact specs: can be invoked to banish an adjacent monster, but the monster becomes much stronger in the process so you have to hope not to run into it again. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'It hums when monsters draw near.'"); break;
+				case ART_SHARD_OF_THE_ECLIPSE_RITE:
+					pline("Artifact specs: can be invoked to temporarily double your melee/missile damage, but once that buff ends, you'll have inertia and AIDS for a couple of turns. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Power borrowed from a moment the sun once failed.'"); break;
+				case ART_GLOAMHEART_OF_THE_VEILED_Q:
+					pline("Artifact specs: can be invoked to try to pacify monsters in a 9x9 area around you (but they get a saving throw); every time you use this effect, all shops will overcharge you *permanently*, and that latter effect increases in magnitude every time you invoke it. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Royalty demands loyalty.'"); break;
+				case ART_GRAVESTONE_OF_THE_LAST_BRE:
+					pline("Artifact specs: life saving when carried. It is used up if it saves you, and when it does, all effects that heal you will heal you by less and all undead will deal more damage to you with their attacks. Those side effects are *permanent* and scale with the amount of times this artifact lifesaves you, so be careful. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Cold as the grave, patient as death.'"); break;
 
 				default:
 					pline("Missing artifact description (this is a bug). Tell Amy about it, including the name of the artifact in question, so she can add it!"); break;

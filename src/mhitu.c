@@ -7546,6 +7546,8 @@ hitmu(mtmp, mattk)
 		dmg += d((int)mattk->damn, (int)mattk->damd); /* extra damage */
 	if( (is_undead(mdat) || mtmp->egotype_undead) && u.twoweap && uswapwep && uswapwep->oartifact == ART_ASTRAL_LIGHTWELL)
 		dmg += d((int)mattk->damn, (int)mattk->damd); /* extra damage */
+	if( (is_undead(mdat) || mtmp->egotype_undead) && (u.gravestonebreath > 0))
+		dmg += ((d((int)mattk->damn, (int)mattk->damd)) * u.gravestonebreath / 10);
 
 	if (YouTakeMaximumDamage) {
 		dmg = (int)mattk->damn * (int)mattk->damd;

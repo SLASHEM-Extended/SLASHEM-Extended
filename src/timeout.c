@@ -420,6 +420,38 @@ nh_timeout()
 		if (u.tempnoctrlp < 0) u.tempnoctrlp = 0; /* fail safe */
 	}
 
+	if (u.temptohitmeleed20) {
+		u.temptohitmeleed20--;
+		if (u.temptohitmeleed20 < 0) u.temptohitmeleed20 = 0; /* fail safe */
+		if (!u.temptohitmeleed20) You("no longer have a to-hit bonus.");
+	}
+
+	if (u.tempeclipseritegd) {
+		u.tempeclipseritegd--;
+		if (u.tempeclipseritegd < 0) u.tempeclipseritegd = 0; /* fail safe */
+		if (!u.tempeclipseritegd) {
+			You("feel weak and lethargic...");
+			u.tempeclipseritebd = 50;
+			u.inertia += 50;
+		}
+	}
+
+	if (u.tempeclipseritebd) {
+		u.tempeclipseritebd--;
+		if (u.tempeclipseritebd < 0) u.tempeclipseritebd = 0; /* fail safe */
+		if (!u.tempeclipseritebd) You("feel less lethargic.");
+	}
+
+	if (u.tempithranel) {
+		u.tempithranel--;
+		if (u.tempithranel < 0) u.tempithranel = 0; /* fail safe */
+
+		if (u.tempithranel == 0) {
+			statdrain(FALSE);
+			statdrain(FALSE);
+		}
+	}
+
 	if (u.temprandospawnfreq) {
 		u.temprandospawnfreq--;
 		if (u.temprandospawnfreq < 0) u.temprandospawnfreq = 0; /* fail safe */

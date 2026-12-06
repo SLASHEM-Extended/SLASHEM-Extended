@@ -28751,6 +28751,54 @@ A("Obsidian Fleck of Withheld Fortune",				STEALER_STONE, /* when carried, halve
 	(SPFX_RESTR|SPFX_EVIL), 0, 0,
 	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 500L ),
 
+A("Stone of Borrowed Time",				FAST_FORWARD_STONE, /* invoke paralyzes enemies in a 7x7 area centered on you for 10 turns as long as they don't resist paralysis, but also hastes all hostile monsters on the current level and gives rnz(50) turns of inertia */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 6000L ),
+
+A("Soulglass Fragment of Ithranel",				EXERCISE_STONE, /* invoke gives +15 all stats for 15 turns, but once that effect ends you take 2 permanent points of damage to randomly selected stats */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 4000L ),
+
+A("Runebound Cataclysm Pebble",				NASTYCURSE_STONE, /* invoke deals high damage to nearby enemies like the selfdestruct spell but without killing you; gives rnz(2k) turns of heavy blindness, deafness and deactivated cold/fire resist */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 6000L ),
+
+A("Catastrophe Prism",				TECH_LOSS_STONE, /* invoke gives rnz(500) turns of magic find, spellboost and a buff that grants +d20 melee to-hit, but also rnz(2000) turns of the really bad trap effect */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 4000L ),
+
+A("Witchstone of Morienna",				FLEECE_STONE, /* invoke cures every status effect like the scroll of cure and also reduces sanity by rnz(250) and contamination by rnz(500), but will pick a random equipped item and prime curse it; if you don't have any equipped item, the stone itself gets a sticky AMC and if it already has an AMC, your sanity is increased by 50000 without a way of resisting it */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 4000L ),
+
+A("Oblation Stone of the Crimson Circle",				REMEMBERANCE_STONE, /* invoke summons 4 tame 8 with good odds of them being high level, but drains 25% max HP */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 6000L ),
+
+A("Stone of the Final Mercy",				DEHYDRATING_STONE, /* invoke to instakill an adjacent non-boss monster, +rnz(10k) turns of invoke timeout; if it's the first time you used this invoke, you permanently lose the ability to land critical hits, future invocations permanently give -1 luck up to a max of -20 and if you're at that point, any future invocations give rnz(5000) contamination and rnz(50000) sanity with no way to resist them */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 20000L ),
+
+A("Heartstone of Vhalzor the Bargainer",				DEAFNESS_STONE, /* invoke fully restores HP and fixes all status effects like scroll of cure, but you lose 10% maximum HP and a hostile demon spawns on the current level */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 5000L ),
+
+A("Nightcore of the Abyssal Pact",				ANTIMAGIC_STONE, /* invoke to banish an adjacent monster, but it becomes frenzied, hasted and gains 10 levels and +100 max HP as well as the amberite egotype; +rnz(10k) invoke timeout when used */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 15000L ),
+
+A("Shard of the Eclipse Rite",				DAMAGE_METER_STONE, /* invoke gives you a 20-turn buff that doubles your weapon/unarmed damage, but once it ends you get 50 turns of AIDS and inertia */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 4000L ),
+
+A("Gloamheart of the Veiled Queen",				ALIGNMENT_STONE, /* invoke tries to pacify creatures in a 9x9 area around you (but they can also resist) and shops will overcharge you permanently by (100*amount of times you invoked this item) % */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 4000L ),
+
+A("Gravestone of the Last Breath",				MAGIC_DEVICE_STONE, /* life saving (and is used up if it saves you); however, all future healing effects will have only 7/(9+amount of times you were saved by this artifact) effectivity and all undead will deal (10*amount) % extra damage against you */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 8000L ),
+
 /* place new artifacts above this, and NOGEN or otherwise "special" artifacts below --Amy */
 
 A("Wendyhole",				BOULDER, /* 1 in 10000 randomly generated boulders should be this; if you push it, the boulder farts */

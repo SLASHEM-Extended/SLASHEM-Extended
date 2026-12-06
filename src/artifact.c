@@ -9217,6 +9217,370 @@ chargingchoice:
 			break;
 		}
 
+		if (obj->oartifact == ART_STONE_OF_BORROWED_TIME) {
+
+			int inertiatimer = rnz(50);
+
+		      u_slow_down();
+			u.uprops[DEAC_FAST].intrinsic += inertiatimer;
+			pline(u.inertia ? "You feel even slower." : "You slow down to a crawl.");
+			u.inertia += inertiatimer;
+
+			register struct monst *frostmon, *nxtmon;
+
+			for(frostmon = fmon; frostmon; frostmon = nxtmon) {
+			    nxtmon = frostmon->nmon; /* trap might kill mon */
+			    if (DEADMONSTER(frostmon)) continue;
+			    mon_adjust_speed(frostmon, 2, (struct obj *)0);
+			}
+
+			struct monst *mtmp3;
+			int k, l;
+			for (k = -3; k <= 3; k++) for(l = -3; l <= 3; l++) {
+				if (!isok(u.ux + k, u.uy + l)) continue;
+
+				if ( (mtmp3 = m_at(u.ux + k, u.uy + l)) != 0) {
+
+					if (mtmp3->mpeaceful && !mtmp3->mtame) {
+						pline("%s gets angry.", Monnam(mtmp3) );
+						mtmp3->mpeaceful = 0; /* monster becomes hostile */
+					}
+
+					if (canseemon(mtmp3) ) {
+						pline("%s is paralyzed!", Monnam(mtmp3) );
+					}
+					if (!(dmgtype(mtmp3->data, AD_PLYS))) {
+						mtmp3->mcanmove = 0;
+						mtmp3->mfrozen = 10;
+						mtmp3->mstrategy &= ~STRAT_WAITFORU;
+					}
+
+				}
+			}
+
+			break;
+		}
+
+		if (obj->oartifact == ART_SOULGLASS_FRAGMENT_OF_ITHR) {
+			u.tempithranel = 15;
+			You("gain massive power, but beware the price you'll have to pay...");
+			break;
+		}
+
+		if (obj->oartifact == ART_RUNEBOUND_CATACLYSM_PEBBLE) {
+			Deafness += rnz(2000);
+			flags.soundok = 0;
+			make_blinded(Blinded+rnz(2000),FALSE);
+			set_itimeout(&HeavyBlind, Blinded);
+			u.uprops[DEAC_FIRE_RES].intrinsic += rnz(2000);
+			u.uprops[DEAC_COLD_RES].intrinsic += rnz(2000);
+
+			pline("Kaboooooooom!");
+
+			int i, j, bd = 3;
+			struct monst *mtmp;
+
+			for(i = -bd; i <= bd; i++) for(j = -bd; j <= bd; j++) {
+				if (!isok(u.ux + i, u.uy + j)) continue;
+				if ((mtmp = m_at(u.ux + i, u.uy + j)) != 0) {
+					mtmp->mhp -= rnz(75);
+					pline("%s is hit by the explosion!", Monnam(mtmp));
+					if (mtmp->mhp <= 0) {
+						pline("%s is killed!", Monnam(mtmp));
+						xkilled(mtmp, 0);
+					} else wakeup(mtmp); /* monster becomes hostile */
+				}
+			}
+
+			break;
+		}
+
+		if (obj->oartifact == ART_CATASTROPHE_PRISM) {
+			ReallyBadTrapEffect += rnz(2000);
+			incr_itimeout(&HMagicFindBonus, rnz(500));
+			incr_itimeout(&HSpellboost, rnz(500));
+			u.temptohitmeleed20 += rnz(500);
+			You("feel that the RNG is helping you.");
+			break;
+		}
+
+		if (obj->oartifact == ART_WITCHSTONE_OF_MORIENNA) {
+
+			struct obj *morienobj;
+			int curseattempts = 500;
+morienagain:
+
+			if (!rn2(10)) {
+				switch (rnd(5)) {
+					case 1:
+						morienobj = uleft;
+						break;
+					case 2:
+						morienobj = uright;
+						break;
+					case 3:
+						morienobj = uamul;
+						break;
+					case 4:
+						morienobj = ublindf;
+						break;
+					case 5:
+						morienobj = uimplant;
+						break;
+				}
+			} else if (!rn2(4)) {
+				morienobj = uwep;
+			} else {
+				morienobj = some_armor(&youmonst);
+			}
+
+			if (curseattempts > 0) {
+				curseattempts--;
+
+				if (!morienobj) goto morienagain;
+				if (morienobj && (morienobj->prmcurse)) goto morienagain;
+
+				if (morienobj) {
+					curse(morienobj);
+					morienobj->hvycurse = morienobj->prmcurse = TRUE;
+				}
+			} else {
+				if (!obj->morgcurse) {
+					curse(obj);
+					obj->hvycurse = obj->prmcurse = obj->morgcurse = obj->stckcurse = TRUE;
+				} else {
+					u.usanity += 50000;
+				}
+			}
+			pline("The stone radiates dark light...");
+
+			You_feel("revitalized.");
+			if (Stoned) fix_petrification();
+			if (Slimed) {
+				pline("The slime disappears.");
+				Slimed = 0;
+			}
+			make_sick(0L, (char *) 0, FALSE, SICK_ALL);
+			make_blinded(0L,FALSE);
+			make_stunned(0L,TRUE);
+			make_confused(0L,TRUE);
+			(void) make_hallucinated(0L,FALSE,0L);
+			make_numbed(0L,TRUE);
+			make_feared(0L,TRUE);
+			make_frozen(0L,TRUE);
+			make_burned(0L,TRUE);
+			make_dimmed(0L,TRUE);
+			Glib = 0;
+
+			reducesanity(rnz(250));
+			decontaminate(rnz(500));
+
+			break;
+		}
+
+		if (obj->oartifact == ART_OBLATION_STONE_OF_THE_CRIM) {
+			u.uhpmax *= 3;
+			u.uhpmax /= 4;
+			if (u.uhpmax < 1) u.uhpmax = 1;
+			if (u.uhp > u.uhpmax) u.uhp = u.uhpmax;
+			if (Upolyd) {
+				u.mhmax *= 3;
+				u.mhmax /= 4;
+				if (u.mhmax < 1) u.mhmax = 1;
+				if (u.mh > u.mhmax) u.mh = u.mhmax;
+			}
+			flags.botl = TRUE;
+			You("sacrifice some of your %s...", body_part(BLOOD));
+
+			u.aggravation = 1;
+			u.heavyaggravation = 1;
+			reset_rndmonst(NON_PM);
+
+			register struct monst *oblationghost;
+
+			pline("Powerful ghosts appear to help you out in battle!");
+
+			oblationghost = makemon(mkclass(S_GHOST,0), u.ux, u.uy, MM_NOSPECIALS);
+			if (oblationghost) tamedog(oblationghost, (struct obj *) 0, FALSE);
+
+			oblationghost = makemon(mkclass(S_GHOST,0), u.ux, u.uy, MM_NOSPECIALS);
+			if (oblationghost) tamedog(oblationghost, (struct obj *) 0, FALSE);
+
+			oblationghost = makemon(mkclass(S_GHOST,0), u.ux, u.uy, MM_NOSPECIALS);
+			if (oblationghost) tamedog(oblationghost, (struct obj *) 0, FALSE);
+
+			oblationghost = makemon(mkclass(S_GHOST,0), u.ux, u.uy, MM_NOSPECIALS);
+			if (oblationghost) tamedog(oblationghost, (struct obj *) 0, FALSE);
+
+			u.aggravation = 0;
+			u.heavyaggravation = 0;
+
+			break;
+		}
+
+		if (obj->oartifact == ART_STONE_OF_THE_FINAL_MERCY) {
+
+			struct monst *finalmon;
+
+			obj->invoketimer += rnz(10000);
+
+			if (!u.finalmercy1) {
+				u.finalmercy1 = 1;
+				You("can no longer land critical hits. Ever.");
+			} else if (u.finalmercy2 < 20) {
+				u.finalmercy2++;
+				You("feel permanently unlucky.");
+			} else {
+				u.usanity += rnz(50000);
+				u.contamination += rnz(5000);
+				You_feel("contaminated, and your mind is throbbing...");
+			}
+
+		    	if (!getdir((char *)0)) {
+				pline("Bruh, why on earth didn't you specify a direction??? Now you wasted the effect entirely!");
+				break;
+			}
+			if (!u.dx && !u.dy) {
+				pline("Are you completely mad? Oh well, you wasted the effect. Well done.");
+				break;
+			}
+			if (!isok(u.ux + u.dx, u.uy + u.dy)) {
+				pline("Why did you waste the effect on an invalid target location? Some genius you are!");
+				break;
+			}
+			finalmon = m_at(u.ux + u.dx, u.uy + u.dy);
+			if (!finalmon) {
+				pline("That was a waste, man. The target square didn't contain a monster!");
+				break;
+			} else {
+				if (!(finalmon->data->geno & G_UNIQ)) {
+					xkilled(finalmon, 0);
+				} else {
+					pline("Why are you so super weird and try to use that on a boss monster? Now it failed and you wasted the effect!");
+				}
+			}
+
+			break;
+		}
+
+		if (obj->oartifact == ART_HEARTSTONE_OF_VHALZOR_THE_) {
+
+			u.uhpmax *= 9;
+			u.uhpmax /= 10;
+			if (u.uhpmax < 1) u.uhpmax = 1;
+			if (u.uhp > u.uhpmax) u.uhp = u.uhpmax;
+			if (Upolyd) {
+				u.mhmax *= 9;
+				u.mhmax /= 10;
+				if (u.mhmax < 1) u.mhmax = 1;
+				if (u.mh > u.mhmax) u.mh = u.mhmax;
+			}
+			flags.botl = TRUE;
+			You("sacrifice some of your %s...", body_part(BLOOD));
+
+			makemon(mkclass(S_DEMON,0), 0, 0, MM_ANGRY);
+
+			You_feel("healthier!");
+			u.uhp = u.uhpmax;
+			if (Upolyd) u.mh = u.mhmax;
+
+			You_feel("revitalized.");
+			if (Stoned) fix_petrification();
+			if (Slimed) {
+				pline("The slime disappears.");
+				Slimed = 0;
+			}
+			make_sick(0L, (char *) 0, FALSE, SICK_ALL);
+			make_blinded(0L,FALSE);
+			make_stunned(0L,TRUE);
+			make_confused(0L,TRUE);
+			(void) make_hallucinated(0L,FALSE,0L);
+			make_numbed(0L,TRUE);
+			make_feared(0L,TRUE);
+			make_frozen(0L,TRUE);
+			make_burned(0L,TRUE);
+			make_dimmed(0L,TRUE);
+			Glib = 0;
+
+			break;
+		}
+
+		if (obj->oartifact == ART_NIGHTCORE_OF_THE_ABYSSAL_P) {
+
+			struct monst *finalmon;
+
+			obj->invoketimer += rnz(10000);
+
+		    	if (!getdir((char *)0)) {
+				pline("Bruh, why on earth didn't you specify a direction??? Now you wasted the effect entirely!");
+				break;
+			}
+			if (!u.dx && !u.dy) {
+				pline("Are you completely mad? Oh well, you wasted the effect. Well done.");
+				break;
+			}
+			if (!isok(u.ux + u.dx, u.uy + u.dy)) {
+				pline("Why did you waste the effect on an invalid target location? Some genius you are!");
+				break;
+			}
+			finalmon = m_at(u.ux + u.dx, u.uy + u.dy);
+			if (!finalmon) {
+				pline("That was a waste, man. The target square didn't contain a monster!");
+				break;
+			} else {
+
+				if (finalmon->m_lev < 49) {
+					finalmon->m_lev += 10;
+					if (finalmon->m_lev > 49) finalmon->m_lev = 49;
+				}
+				if (finalmon->mhpmax < 10000) finalmon->mhpmax += 100;
+				finalmon->mtame = finalmon->mpeaceful = FALSE;
+				finalmon->mfrenzied = TRUE;
+				mon_adjust_speed(finalmon, 2, (struct obj *)0);
+				finalmon->egotype_amberite = TRUE;
+
+				u_teleport_monD(finalmon, TRUE);
+			}
+
+
+			break;
+		}
+
+		if (obj->oartifact == ART_SHARD_OF_THE_ECLIPSE_RITE) {
+			u.tempeclipseritegd += 20;
+			You("feel super-powerful!");
+			break;
+		}
+
+		if (obj->oartifact == ART_GLOAMHEART_OF_THE_VEILED_Q) {
+
+			u.gloamheartuses++;
+
+			int k, l;
+			struct monst *mtmp3;
+			pline("You try to pacify monsters!");
+
+			for (k = -4; k <= 4; k++) for(l = -4; l <= 4; l++) {
+				if (!isok(u.ux + k, u.uy + l)) continue;
+				if ( ((mtmp3 = m_at(u.ux + k, u.uy + l)) != 0) && !is_infrastructure_monster(mtmp3) && mtmp3->mfrenzied == 0 && mtmp3->mtame == 0 && mtmp3->isminion == 0 && mtmp3->isgyp == 0
+				&& mtmp3->mnum != quest_info(MS_NEMESIS) && !(mtmp3->data->geno & G_UNIQ) )
+
+				{
+
+					if (!resist(mtmp3, RING_CLASS, 0, NOTELL)) {
+						pline("%s is successfully pacified!", mon_nam(mtmp3));
+						mtmp3->mpeaceful = TRUE;
+					} else {
+						pline("%s resists the pacifying attempt!", mon_nam(mtmp3));
+					}
+
+				} /* monster is catchable loop */
+
+			} /* for loop */
+
+			break;
+		}
+
 		if (obj->oartifact == ART_FLAMMATO_DAEDRA_AUTOMATOSU) {
 			castspecificspell(SPE_FIRE_GOLEM);
 			break;

@@ -11492,7 +11492,7 @@ tunguskaagain:
 		if (Stoned) fix_petrification();
 		if (Slimed) {
 			pline("The slime disappears.");
-			Slimed =0;
+			Slimed = 0;
 		}
 		make_sick(0L, (char *) 0, FALSE, SICK_ALL);
 		make_blinded(0L,FALSE);

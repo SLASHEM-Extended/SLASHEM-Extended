@@ -1231,6 +1231,7 @@ struct monst *mon;
 	if (uimplant && uimplant->oartifact == ART_YOU_HAVE_GECRITTED && !rn2(powerfulimplants() ? 5 : 10) ) willcriticalhit = TRUE;
 
 	if (uarmc && uarmc->oartifact == ART_ROKKO_CHAN_S_SUIT) willcriticalhit = 0;
+	if (u.finalmercy1) willcriticalhit = 0;
 	/* end critical hit chance calculation */
 
 	if (otyp == CREAM_PIE) return 0;

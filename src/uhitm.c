@@ -937,6 +937,7 @@ register struct monst *mtmp;
 	if (uarmg && uarmg->oartifact == ART_NIA_S_NEAR_MISS) tmp += 5;
 	if (uleft && uleft->oartifact == ART_HEXTROSE) tmp += 6;
 	if (uright && uright->oartifact == ART_HEXTROSE) tmp += 6;
+	if (u.temptohitmeleed20) tmp += rnd(20);
 	if (uleft && uleft->oartifact == ART_CERBERUS_BAND) tmp += 3;
 	if (uleft && uleft->oartifact == ART_ACTUAL_CAVE_DWELLING) tmp += 2;
 	if (uright && uright->oartifact == ART_ACTUAL_CAVE_DWELLING) tmp += 2;
@@ -6673,6 +6674,8 @@ melatechoice:
 			pline("Rhalalalalalaaaar!");
 		}
 	}
+
+	if (u.tempeclipseritegd && (tmp > 0)) tmp *= 2;
 
 	/* monster now takes "tmp" amount of damage from your attack, and die if it didn't have enough HP --Amy
 	 * monster may resist the damage done */
