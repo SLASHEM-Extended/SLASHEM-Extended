@@ -6165,7 +6165,7 @@ physical:
 			if (rn2(100) || resists_poison(mdef)) tmp += rn1(10,6);
 			else {
 			    if (vis) pline_The("poison was deadly...");
-			    tmp = mdef->mhp;
+			    tmp = mdef->mhp * 10; /* because the target may have damage reduction --Amy */
 			}
 		    }
 		}
@@ -6185,7 +6185,7 @@ physical:
 			if (rn2(100) || resists_poison(mdef)) tmp += rn1(10,6);
 			else {
 			    if (vis) pline_The("poison was deadly...");
-			    tmp = mdef->mhp;
+			    tmp = mdef->mhp * 10; /* because the target may have damage reduction --Amy */
 			}
 		    }
 		}
@@ -6209,7 +6209,7 @@ physical:
 			if (rn2(10) || resists_poison(mdef)) tmp += rn1(20,12);
 			else {
 			    if (vis) pline_The("poison was deadly...");
-			    tmp = mdef->mhp;
+			    tmp = mdef->mhp * 10; /* because the target may have damage reduction --Amy */
 			}
 		    }
 		}
@@ -8451,7 +8451,7 @@ int attnumber;
 			if (rn2(10) || resists_poison(magr)) tmp += rn1(20,12);
 			else {
 			    if (canseemon(magr)) pline_The("poison was deadly...");
-			    tmp = magr->mhp;
+			    tmp = magr->mhp * 10; /* because the target may have damage reduction --Amy */
 			}
 		}
 		if (magr->mtame) {

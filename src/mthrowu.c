@@ -1602,7 +1602,7 @@ blockingdone:
 			damage += rnd(mtmp->mtame ? 15 : 6);
 		    } else {
 			if (vis) pline_The("poison was deadly...");
-			damage = mtmp->mhp;
+			damage = mtmp->mhp * 10;
 		    }
 		}
 	    }

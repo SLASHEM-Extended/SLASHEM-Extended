@@ -9124,7 +9124,7 @@ register struct attack *mattk;
 		    else {
 			if (!rn2(100) && !resists_poison(mdef)) {
 			    Your("poison was deadly...");
-			    tmp = mdef->mhp;
+			    tmp = mdef->mhp * 10;
 			} else tmp += rn1(10,6);
 		    }
 		}
@@ -9138,7 +9138,7 @@ register struct attack *mattk;
 			pline("%s is badly poisoned!", Monnam(mdef));
 			if (!rn2(10) && !resists_poison(mdef)) {
 			    Your("poison was deadly...");
-			    tmp = mdef->mhp;
+			    tmp = mdef->mhp * 10;
 			} else tmp += rn1(20,12);
 		    }
 		}
@@ -10067,7 +10067,7 @@ register struct attack *mattk;
 		else {
 			if (!rn2(100) && !resists_poison(mdef)) {
 			    Your("poison was deadly...");
-			    tmp = mdef->mhp;
+			    tmp = mdef->mhp * 10;
 			}
 		}
 		goto common;
@@ -10078,7 +10078,7 @@ register struct attack *mattk;
 			pline("%s is badly poisoned!", Monnam(mdef));
 			if (!rn2(10) && !resists_poison(mdef)) {
 			    Your("poison was deadly...");
-			    tmp = mdef->mhp;
+			    tmp = mdef->mhp * 10;
 			} else tmp *= 2;
 		}
 		goto common;

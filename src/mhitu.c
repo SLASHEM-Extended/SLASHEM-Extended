@@ -22975,7 +22975,7 @@ dothepassive:
 			if (rn2(10) || resists_poison(mtmp)) tmp += rn1(20,12);
 			else {
 			    pline_The("poison was deadly...");
-			    tmp = mtmp->mhp;
+			    tmp = mtmp->mhp * 10;
 			}
 		}
 		break;
