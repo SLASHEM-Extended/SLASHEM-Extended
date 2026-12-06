@@ -16689,6 +16689,10 @@ healup(nhp, nxtra, curesick, cureblind)
 		nhp *= 13;
 		nhp /= 10;
 	}
+	if (u.arti_carry_hollowpact) {
+		nhp *= 9;
+		nhp /= 10;
+	}
 
 	if (nhp) {
 		if (Upolyd) {

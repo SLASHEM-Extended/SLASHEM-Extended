@@ -2426,6 +2426,7 @@ register struct monst *shkp;	/* if angry, impose a surcharge */
 
 	if (u.usteed && uarm && uarm->oartifact == ART_FAER_ME) tmp -= (tmp / 4L);
 	if (uarmu && uarmu->oartifact == ART_PLEINLY) tmp -= (tmp / 4L);
+	if (carryingarti(ART_PEARL_OF_SERENE_BEAUTY)) tmp -= (tmp / 10L);
 
 	if (ACURR(A_CHA) > 18)		tmp /= 2L;
 	else if (ACURR(A_CHA) > 17)	tmp -= tmp / 3L;

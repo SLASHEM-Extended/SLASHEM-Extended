@@ -27160,7 +27160,7 @@ register int	mmflags;
 		if (mtmp->m_lev > 49) mtmp->m_lev = 49;
 	}
 
-	if (LevelTrapEffect || u.uprops[LEVELBUG].extrinsic || have_levelstone() || (ptr == &mons[PM_GUDRUN_THE_FEMINIST]) || (ptr == &mons[PM_ELLA_THE_FEMINIST]) || autismweaponcheck(ART_MANUELA_S_PRACTICANT_TERRO) || autismweaponcheck(ART_GENOCIDE) ) {
+	if (LevelTrapEffect || u.uprops[LEVELBUG].extrinsic || have_levelstone() || u.arti_carry_worldheartfrag || (ptr == &mons[PM_GUDRUN_THE_FEMINIST]) || (ptr == &mons[PM_ELLA_THE_FEMINIST]) || autismweaponcheck(ART_MANUELA_S_PRACTICANT_TERRO) || autismweaponcheck(ART_GENOCIDE) ) {
 
 		int leveltrapbonus = mvitals[mtmp->mnum].born + 1;
 		if (leveltrapbonus < 1) leveltrapbonus = 1;
@@ -32070,6 +32070,7 @@ loopback:
 		if (ct > 0 && (Role_if(PM_AMAZON) && (ptr->msound == MS_INCISION) )) ct += 2;
 		if (ct > 0 && (Role_if(PM_ASTRONAUT) && (ptr->msound == MS_SCIENTIST) )) ct += 2;
 		if (ct > 0 && (Role_if(PM_AUGURER) && (ptr->msound == MS_OMEN) )) ct += 1;
+		if (ct > 0 && (u.arti_carry_worldheartfrag && (ptr->msound == MS_OMEN) )) ct += 20;
 		if (ct > 0 && (Role_if(PM_BULLY) && (ptr->msound == MS_CRYTHROAT) )) ct += 2;
 		if (ct > 0 && (Role_if(PM_CAMPERSTRIKER) && (ptr->msound == MS_NASTYTRAP) )) ct += 2;
 		if (ct > 0 && (Role_if(PM_CAMPERSTRIKER) && (ptr->msound == MS_GRAKA) )) ct += 3;
@@ -33883,6 +33884,7 @@ int     spc;
 		if ((Role_if(PM_AMAZON) && (mons[last].msound == MS_INCISION) )) num += 2;
 		if ((Role_if(PM_ASTRONAUT) && (mons[last].msound == MS_SCIENTIST) )) num += 2;
 		if ((Role_if(PM_AUGURER) && (mons[last].msound == MS_OMEN) )) num += 1;
+		if ((u.arti_carry_worldheartfrag && (mons[last].msound == MS_OMEN) )) num += 20;
 		if ((Role_if(PM_BULLY) && (mons[last].msound == MS_CRYTHROAT) )) num += 2;
 		if ((Role_if(PM_CAMPERSTRIKER) && (mons[last].msound == MS_NASTYTRAP) )) num += 2;
 		if ((Role_if(PM_CAMPERSTRIKER) && (mons[last].msound == MS_GRAKA) )) num += 3;
@@ -35351,6 +35353,7 @@ int     spc;
 		if ((Role_if(PM_AMAZON) && (mons[first].msound == MS_INCISION) )) num -= 2;
 		if ((Role_if(PM_ASTRONAUT) && (mons[first].msound == MS_SCIENTIST) )) num -= 2;
 		if ((Role_if(PM_AUGURER) && (mons[first].msound == MS_OMEN) )) num -= 1;
+		if ((u.arti_carry_worldheartfrag && (mons[first].msound == MS_OMEN) )) num -= 20;
 		if ((Role_if(PM_BULLY) && (mons[first].msound == MS_CRYTHROAT) )) num -= 2;
 		if ((Role_if(PM_CAMPERSTRIKER) && (mons[first].msound == MS_NASTYTRAP) )) num -= 2;
 		if ((Role_if(PM_CAMPERSTRIKER) && (mons[first].msound == MS_GRAKA) )) num -= 3;

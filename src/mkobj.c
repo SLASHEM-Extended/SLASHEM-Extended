@@ -5430,9 +5430,11 @@ int x, y;
 
     int amtdbl; /* so that gold multipliers aren't multiplying each other --Amy */
 
-    if (amount <= 0L) {
+    if (amount <= 0L) { /* make a random, level-dependant amount, rather than a fixed amount */
 	amount = (long)(1 + rnd(level_difficulty()+2) * rnd(10));
 	if (!rn2(2)) amount += (long)(1 + rnd(level_difficulty()+2) * rnd(10));
+
+	if (u.arti_carry_obsidianfleck && (amount > 1)) amount /= 2;
 
 	amtdbl = amount;
 

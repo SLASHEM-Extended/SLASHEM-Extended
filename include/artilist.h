@@ -28655,6 +28655,102 @@ A("Ancient Bible Verse",				SLING, /* randart sling, +1 multishot */
 	(SPFX_RESTR), 0, 0,
 	PHYS(0, 10), NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 5000L ),
 
+A("Onyx of Veiled Grace",				LOU_S_JEWEL, /* invoke casts the invisibility spell */
+	(SPFX_RESTR|SPFX_EVIL), (SPFX_STLTH), 0,
+	NO_ATTK, NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 7000L ),
+
+A("Ruby of Gentle Embers",				SANDRA_S_JEWEL, /* invoke casts the fire spell */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, CARY(AD_FIRE), SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 4000L ),
+
+A("Moonlit Opal",				NADJA_S_JEWEL, /* when carried, and it's currently nighttime, +5 wisdom */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, ENERGY_BOOST, A_NONE, NON_PM, NON_PM, 4500L ),
+
+A("Emerald of Quiet Growth",				SOLVEJG_S_JEWEL,
+	(SPFX_RESTR|SPFX_EVIL), (SPFX_REGEN), 0,
+	NO_ATTK, NO_DFNS, NO_CARY, HEALING, A_NONE, NON_PM, NON_PM, 10000L ),
+
+A("Sapphire of Clear Thoughts",				KARIN_S_JEWEL, /* +1 INT when carried, invoke cures confusion and reduces sanity by rnz(100) */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 7000L ),
+
+A("Amethyst of Faint Premonitions",				JOHANETTA_S_JEWEL, /* trap revealing when carried, invoke casts the detect unseen spell */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 8500L ),
+
+A("Pearl of Serene Beauty",				GUDRUN_S_JEWEL, /* when carried, +1 charisma and 10% better shop prices; invoke replicates the pacify technique */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 6000L ),
+
+A("Diamond of Poised Radiance",				ELLA_S_JEWEL, /* +1 MC when carried, invoke sets u.metalguard to TRUE */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 20000L ),
+
+A("Ever-Glowing Gemstone",				ANJA_S_JEWEL, /* sight bonus when carried */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, LIGHT_AREA, A_NONE, NON_PM, NON_PM, 8000L ),
+
+A("Rose Quartz of Tender Bonds",				NORA_S_JEWEL, /* while carried, all pets have +1 AC; invoke replicates the primal roar technique */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 4000L ),
+
+A("Topaz of Lingering Warmth",				SUE_LYN_S_JEWEL, /* invoke cures freeze and inertia */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, CARY(AD_COLD), SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 18000L ),
+
+A("The Worldheart Fragment of Ragnarok",				STONE_OF_NO_RETURN, /* level bug and wild weather when carried plus +20 spawn freq for MS_OMEN, invoke causes ragnarok and noctem and gives the player the boost potion effect for 500 turns as well as rnz(2k) turns of death resistance but the invoke timer is increased by rnz(10k) */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 20000L ),
+
+A("Ashen Stone of Silent Hunger",				CHATTER_STONE, /* halves your Pw regeneration when carried */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 500L ),
+
+A("Grimstone of the Twisted Hour",				BOOK_STONE, /* 1 in 10 chance per turn that the turn counter increases by one more; 1 in 20 chance for you to miss a turn similar to numbness */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 500L ),
+
+A("Stone of the Unwanted Omen",				STONE_OF_FAINTING, /* 1 in 2000 chance per turn to get a random bad effect; -4 increase accuracy */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 500L ),
+
+A("Azrakar's Split-Mind Fragment",				FAILURE_STONE, /* 1 in 200 chance per turn to be confused for rn1(5,5) turns; spell cooldown effect */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 500L ),
+
+A("Nyxara's Whispering Shard",				UNDERLAID_STONE, /* 1 in 100 chance per turn to get a random fake message; 1 in 10 chance when selecting a direction to get the wrong one (similar to choiceless nastytrap) */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 500L ),
+
+A("Gravel of the Hollow Pact",				CONTAINER_KABOOM_STONE, /* while carried, you take 10% increased damage and healing effects heal only 90% of the normal amount */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 500L ),
+
+A("Shard of Thamior the Envious",				UNFINDABLE_STONE, /* invoking any artifact gives 1000 extra cooldown; 1 in 10000 chance per turn to lose an intrinsic */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 500L ),
+
+A("Stone of Lingering Misfortune",				INTERRUPTION_STONE, /* -1 MC and -2 luck when carried */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 500L ),
+
+A("Vermillion Pebble of Paranoia",				PETSTARVE_STONE, /* wakeup call effect, pet tameness decreases more quickly over time */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 500L ),
+
+A("Malachor's Withering Pebble",				PETSCREW_STONE, /* when carried, 1 in 2000 chance per turn to get a temporary -1 to STR, and also increased hunger */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 500L ),
+
+A("Morgath's Dull Catalyst",				CONFUSION_STONE, /* 20% increased spell failure chances; 10% chance that seffects just uses up the scroll without processing its effects */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 500L ),
+
+A("Obsidian Fleck of Withheld Fortune",				STEALER_STONE, /* when carried, halves random gold spawns and gives 50% chance for timebasedlowerchance to not spawn an item */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 500L ),
+
 /* place new artifacts above this, and NOGEN or otherwise "special" artifacts below --Amy */
 
 A("Wendyhole",				BOULDER, /* 1 in 10000 randomly generated boulders should be this; if you push it, the boulder farts */

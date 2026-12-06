@@ -5557,6 +5557,11 @@ register struct obj	*sobj;
 	register boolean confused = (Confusion != 0);
 	register struct obj *otmp, *acqo;
 
+	if (u.arti_carry_morgathcatalyst && !rn2(10)) {
+		pline("Somehow, the scroll backfires.");
+		return 0;
+	}
+
 	if (objects[sobj->otyp].oc_magic)
 		exercise(A_WIS, TRUE);		/* just for trying */
 

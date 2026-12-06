@@ -1437,8 +1437,10 @@ moveloop()
 					moveamt /= 2;
 
 				if (Numbed && moveamt > 1) {
-					if (!rn2(10))
-					moveamt = 0;
+					if (!rn2(10)) moveamt = 0;
+				}
+				if (u.arti_carry_grimstone && moveamt > 1) {
+					if (!rn2(20)) moveamt = 0;
 				}
 				if (Race_if(PM_PIECE) && u.dx && u.dy && !rn2(4) && moveamt > 1)
 					moveamt /= 2;
@@ -2005,19 +2007,21 @@ moveloop()
 			if (Race_if(PM_PIECE) && u.dx && u.dy && !rn2(4) && moveamt > 1)
 				moveamt /= 2;
 
-		/* The new numbed and frozen properties seem to dislike rn2 calls for some reason.
-		 * So I need to make a subloop to prevent numbed or frozen players from being completely immobile. */
+			/* The new numbed and frozen properties seem to dislike rn2 calls for some reason.
+			 * So I need to make a subloop to prevent numbed or frozen players from being completely immobile. */
 
 			/* numbed characters sometimes miss turns --Amy */
 			if (Numbed && moveamt > 1) {
-				if ( (youmonst.data->mmove > 1 || !rn2(2)) && !rn2(10))
-				moveamt = 0;
+				if ( (youmonst.data->mmove > 1 || !rn2(2)) && !rn2(10)) moveamt = 0;
+			}
+
+			if (u.arti_carry_grimstone && moveamt > 1) {
+				if ( (youmonst.data->mmove > 1 || !rn2(2)) && !rn2(20)) moveamt = 0;
 			}
 
 			/* power armor slows you down a bit --Amy */
 			if (uarm && is_power_armor(uarm) && moveamt > 1) {
-				if ( (youmonst.data->mmove > 1 || !rn2(2)) && !rn2(5))
-				moveamt = 0;
+				if ( (youmonst.data->mmove > 1 || !rn2(2)) && !rn2(5)) moveamt = 0;
 			}
 
 			if (is_snow(u.ux, u.uy) && (u.umoved || !rn2(4)) && !Flying && !Levitation) {
@@ -2619,6 +2623,12 @@ moveloop()
 				    nh_timeout();
 				    nh_timeout();
 			    }
+			}
+
+			if (u.arti_carry_grimstone && !rn2(10)) {
+			    monstermoves++;
+			    moves++;
+			    nh_timeout();
 			}
 
 			if (have_fastforwardstone()) {
@@ -5232,6 +5242,11 @@ newbossAEFDE:
 			}
 		}
 
+		if (u.arti_carry_nyxarashard && !rn2(100)) {
+			pline("%s", fauxmessage());
+			u.cnd_plineamount++;
+		}
+
 		if (Race_if(PM_SPAMMER) && !rn2(100)) {
 			pline("%s", fauxmessage());
 			u.cnd_plineamount++;
@@ -7211,6 +7226,12 @@ newbossPOMP:
 
 		}
 
+		if (!rn2(200) && u.arti_carry_azrakarfragment) {
+			make_confused(HConfusion + rn1(5,5), FALSE);
+			pline("Oh whoops, your mind seems to turn inward...");
+			if (flags.moreforced && !MessagesSuppressed) display_nhwindow(WIN_MESSAGE, TRUE);    /* --More-- */
+		}
+
 		if (FemtrapActiveMayBritt && !rn2(SuperFemtrapMayBritt ? 10000 : 20000)) {
 
 			register struct monst *offmon;
@@ -9033,6 +9054,11 @@ newbossJANI:
 		}
 
 		if (autismringcheck(ART_TIE_LIGHT)) levl[u.ux][u.uy].lit = 1;
+
+		if (u.arti_carry_malachorpebble && !rn2(2000)) {
+			u.tsloss_str++;
+			You_feel("temporarily weaker!");
+		}
 
 		if (uarm && uarm->oartifact == ART_SAIL_IN_THE_WIND && is_drowningpool(u.ux, u.uy) ) levl[u.ux][u.uy].lit = 1;
 
@@ -23164,6 +23190,8 @@ timebasedlowerchance()
 
 	if (u.temptimebasefail75 && rn2(4)) return FALSE;
 
+	if (u.arti_carry_obsidianfleck && rn2(2)) return FALSE;
+
 	if (u.vorpalitytempt) { /* serves you right for abusing an obviously OP item instead of realizing what variant you're playing! */
 		if (u.vorpalitytempt > rn2(100)) return FALSE;
 	}
@@ -23375,6 +23403,7 @@ int conttype; /* 1 = HP, 2 = Pw */
 		if (conttype == 2 && Upolyd && u.uen >= u.mhmax) return TRUE;
 	}
 
+	if (u.arti_carry_ashenstone && (conttype == 2) && rn2(2)) return TRUE;
 	if (uimplant && uimplant->oartifact == ART_BONE_PLUG_OF_MORVANE_THE_H && (conttype == 1) && rn2(2)) return TRUE;
 	if (uimplant && uimplant->oartifact == ART_CRANIAL_PRISM_OF_MERLIN && (conttype == 2) && !rn2(4)) return TRUE;
 	if (uimplant && uimplant->oartifact == ART_BLOODPUMP_OF_HARKON_BLOODR && (conttype == 1) && rn2(10)) return TRUE;

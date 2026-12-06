@@ -2603,6 +2603,20 @@ struct you {
 	boolean arti_carry_satanspecial;
 	boolean arti_carry_anainsurance;
 	boolean arti_carry_breakpilot;
+	boolean arti_carry_amethystfaint;
+	boolean arti_carry_rosequartzbond;
+	boolean arti_carry_worldheartfrag;
+	boolean arti_carry_ashenstone;
+	boolean arti_carry_grimstone;
+	boolean arti_carry_unwantedomen;
+	boolean arti_carry_azrakarfragment;
+	boolean arti_carry_nyxarashard;
+	boolean arti_carry_hollowpact;
+	boolean arti_carry_thamiorshard;
+	boolean arti_carry_vermillionparanoia;
+	boolean arti_carry_malachorpebble;
+	boolean arti_carry_morgathcatalyst;
+	boolean arti_carry_obsidianfleck;
 
 	boolean item_carry_femjewel1; /* these are for checking whether you have specific feminism gems in your inventory, keyword "marlena" */
 	boolean item_carry_femjewel2;

@@ -7693,7 +7693,7 @@ castanyway:
 		}
 	}
 
-	if (SpellCooldownBug || u.uprops[SPELL_COOLDOWN_BUG].extrinsic || have_spellcooldownstone() || (ublindf && ublindf->oartifact == ART_ARABELLA_S_SEE_NO_EVIL_MON) ) {
+	if (SpellCooldownBug || u.uprops[SPELL_COOLDOWN_BUG].extrinsic || have_spellcooldownstone() || u.arti_carry_azrakarfragment || (ublindf && ublindf->oartifact == ART_ARABELLA_S_SEE_NO_EVIL_MON) ) {
 		if (!u.spellcooldown) {
 			u.spellcooldown = SpellCooldownXtra ? rnz(100) : rnz(10);
 			Your("spellcasting has been put on a timer of %d turns.", u.spellcooldown);
@@ -16611,6 +16611,7 @@ int spell;
 	if (uarm && uarm->oartifact == ART_DRAGON_PLATE) chance -= 20;
 	if (uarmf && uarmf->oartifact == ART_THICKER_THAN_THE_HEAD) chance -= 20;
 	if (uarm && uarm->oartifact == ART_MADE_OF_IRON) chance -= 20;
+	if (u.arti_carry_morgathcatalyst) chance -= 20;
 	if (uarms && uarms->oartifact == ART_HEAVE_FIELD) chance -= 20;
 	if (uarmh && uarmh->oartifact == ART_FREDERIK_S_COMBAT_HELMET) chance -= 15;
 	if (uarmh && uarmh->oartifact == ART_FRIEDRICH_S_BATTLE_VISOR) chance -= 20;

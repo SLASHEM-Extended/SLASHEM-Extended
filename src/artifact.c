@@ -8534,6 +8534,7 @@ arti_invoke(obj)
 	/* highly randomized timeout; squeaking skill helps --Amy */
 	int artitimeout = rnz(2000);
 	if (!rn2(5)) artitimeout = rnz(20000);
+	if (u.arti_carry_thamiorshard) artitimeout += 1000;
 	if (obj && obj->oartifact == ART_MARC_S_DEFINITIVE_BREAK) artitimeout *= rn1(2,2);
 	if (!PlayerCannotUseSkills) {
 		switch (P_SKILL(P_SQUEAKING)) {
@@ -8890,13 +8891,36 @@ chargingchoice:
 			break;
 		}
 
+		if (obj->oartifact == ART_PEARL_OF_SERENE_BEAUTY) {
+			use_temporary_tech(T_PACIFY);
+			break;
+		}
+
 		if (obj->oartifact == ART_IT_S_HER_DISEASE) {
 			use_temporary_tech(T_SHOPPING_QUEEN);
 			break;
 		}
 
+		if (obj->oartifact == ART_TOPAZ_OF_LINGERING_WARMTH) {
+			You_feel("a soothing warmth.");
+			make_frozen(0L,TRUE);
+			u.inertia = 0;
+			break;
+		}
+
+		if (obj->oartifact == ART_ROSE_QUARTZ_OF_TENDER_BOND) {
+			use_temporary_tech(T_PRIMAL_ROAR);
+			break;
+		}
+
 		if (obj->oartifact == ART_UE___UE___UE) {
 			use_temporary_tech(T_TIME_STOP);
+			break;
+		}
+
+		if (obj->oartifact == ART_DIAMOND_OF_POISED_RADIANCE) {
+			u.metalguard = TRUE;
+			You("activated your metal guard!");
 			break;
 		}
 
@@ -9172,8 +9196,44 @@ chargingchoice:
 			break;
 		}
 
+		if (obj->oartifact == ART_SAPPHIRE_OF_CLEAR_THOUGHTS) {
+			Your("mind feels sound and hale again!");
+			make_confused(0L,TRUE);
+			reducesanity(rnz(100));
+			if (u.usanity < 0) u.usanity = 0;
+			break;
+		}
+
+		if (obj->oartifact == ART_WORLDHEART_FRAGMENT_OF_RAG) {
+			obj->invoketimer += rnz(10000);
+			ragnarok(TRUE);
+			if (evilfriday) evilragnarok(TRUE,level_difficulty());
+			u.currentweather = WEATHER_ECLIPSE;
+			tell_main_weather();
+			u.boosttimer += 500;
+			You("gain massive power.");
+			incr_itimeout(&HDeath_resistance, rnz(2000));
+			You("no longer fear death.");
+			break;
+		}
+
 		if (obj->oartifact == ART_FLAMMATO_DAEDRA_AUTOMATOSU) {
 			castspecificspell(SPE_FIRE_GOLEM);
+			break;
+		}
+
+		if (obj->oartifact == ART_AMETHYST_OF_FAINT_PREMONIT) {
+			castspecificspell(SPE_DETECT_UNSEEN);
+			break;
+		}
+
+		if (obj->oartifact == ART_ONYX_OF_VEILED_GRACE) {
+			castspecificspell(SPE_INVISIBILITY);
+			break;
+		}
+
+		if (obj->oartifact == ART_RUBY_OF_GENTLE_EMBERS) {
+			castspecificspell(SPE_FIRE);
 			break;
 		}
 

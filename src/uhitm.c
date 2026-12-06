@@ -941,6 +941,7 @@ register struct monst *mtmp;
 	if (uleft && uleft->oartifact == ART_ACTUAL_CAVE_DWELLING) tmp += 2;
 	if (uright && uright->oartifact == ART_ACTUAL_CAVE_DWELLING) tmp += 2;
 	if (uright && uright->oartifact == ART_CERBERUS_BAND) tmp += 3;
+	if (u.arti_carry_unwantedomen) tmp -= 4;
 	if (uarmf && uarmf->oartifact == ART_ELLA_S_VENGEANCE) tmp += 10;
 	if (uarmh && uarmh->oartifact == ART_SENOBIA_S_CROWN) tmp += 3;
 	if (powerfulimplants() && uimplant && uimplant->oartifact == ART_IMANI_S_POINT) tmp += 5;

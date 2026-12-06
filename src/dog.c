@@ -861,6 +861,12 @@ long nmv;		/* number of moves */
 				if (mtmp->mtame > (nmv / (issoviet ? 150 : 1000))) /* increased by Amy */
 					mtmp->mtame -= (nmv / (issoviet ? 150 : 1000));
 				else mtmp->mtame = 0;
+
+				if (u.arti_carry_vermillionparanoia) {
+					if (mtmp->mtame > (nmv / (issoviet ? 150 : 1000))) /* increased by Amy */
+						mtmp->mtame -= (nmv / (issoviet ? 150 : 1000));
+					else mtmp->mtame = 0;
+				}
 	}
 	/* check to see if it would have died as a pet; if so, go wild instead
 	 * of dying the next time we call dog_move()

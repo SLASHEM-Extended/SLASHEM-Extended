@@ -772,6 +772,10 @@ boolean yours; /* is it your fault (for killing monsters) */
 			damu *= 11;
 			damu /= 10;
 		}
+		if (u.arti_carry_hollowpact) {
+			damu *= 11;
+			damu /= 10;
+		}
 		if (Role_if(PM_DANCER) && !rn2(3)) damu = damu * 3;
 		if (Race_if(PM_METAL)) damu *= rnd(10);
 		if (HardModeEffect || u.uprops[HARD_MODE_EFFECT].extrinsic || have_hardmodestone() || autismweaponcheck(ART_SWORD_OF_SPITE) || autismringcheck(ART_RING_OF_FAST_LIVING) || autismweaponcheck(ART_PAINBOWSWANDIR) || autismweaponcheck(ART_RAISING_HEART) || (uimplant && uimplant->oartifact == ART_IME_SPEW) || (uarm && uarm->oartifact == ART_CHEST_TANK) ) damu = damu * 2;

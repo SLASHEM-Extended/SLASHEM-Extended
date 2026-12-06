@@ -16133,6 +16133,12 @@ const char *s;
 		}
 	}
 
+	if (u.arti_carry_nyxarashard && !rn2(10)) {
+		u.dx = u.dy = u.dz = 0;
+		confdir();
+		return 1;
+	}
+
 	sprintf(buf, "In what direction? [%s]",
                 (iflags.num_pad ? ndir : sdir));
 

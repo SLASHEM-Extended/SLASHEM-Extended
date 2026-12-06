@@ -5885,6 +5885,10 @@ int k_format; /* WAC k_format is an int */
 		n *= 11;
 		n /= 10;
 	}
+	if (u.arti_carry_hollowpact) {
+		n *= 11;
+		n /= 10;
+	}
 	if (PlayerInBallHeels && !(uarmu && uarmu->oartifact == ART_MODELWALK) && !FemtrapActiveNaomi && !(uimplant && uimplant->oartifact == ART_TORSTEN_S_FEMININENESS && powerfulimplants()) && (P_MAX_SKILL(P_HIGH_HEELS) == P_ISRESTRICTED) ) {
 		n *= 3;
 		n /= 2;

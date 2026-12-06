@@ -1269,6 +1269,20 @@ check_carried_stuff()
 	u.arti_carry_satanspecial = FALSE;
 	u.arti_carry_anainsurance = FALSE;
 	u.arti_carry_breakpilot = FALSE;
+	u.arti_carry_amethystfaint = FALSE;
+	u.arti_carry_rosequartzbond = FALSE;
+	u.arti_carry_worldheartfrag = FALSE;
+	u.arti_carry_ashenstone = FALSE;
+	u.arti_carry_grimstone = FALSE;
+	u.arti_carry_unwantedomen = FALSE;
+	u.arti_carry_azrakarfragment = FALSE;
+	u.arti_carry_nyxarashard = FALSE;
+	u.arti_carry_hollowpact = FALSE;
+	u.arti_carry_thamiorshard = FALSE;
+	u.arti_carry_vermillionparanoia = FALSE;
+	u.arti_carry_malachorpebble = FALSE;
+	u.arti_carry_morgathcatalyst = FALSE;
+	u.arti_carry_obsidianfleck = FALSE;
 
 	u.item_carry_femjewel1 = FALSE;
 	u.item_carry_femjewel2 = FALSE;
@@ -1839,6 +1853,20 @@ check_carried_stuff()
 		if (otmp->oartifact == ART_SATAN_S_SPECIAL_CONDUCT) u.arti_carry_satanspecial = TRUE;
 		if (otmp->oartifact == ART_ANASTASIA_S_INSURANCE) u.arti_carry_anainsurance = TRUE;
 		if (otmp->oartifact == ART_BREAKCRASH_PILOT) u.arti_carry_breakpilot = TRUE;
+		if (otmp->oartifact == ART_AMETHYST_OF_FAINT_PREMONIT) u.arti_carry_amethystfaint = TRUE;
+		if (otmp->oartifact == ART_ROSE_QUARTZ_OF_TENDER_BOND) u.arti_carry_rosequartzbond = TRUE;
+		if (otmp->oartifact == ART_WORLDHEART_FRAGMENT_OF_RAG) u.arti_carry_worldheartfrag = TRUE;
+		if (otmp->oartifact == ART_ASHEN_STONE_OF_SILENT_HUNG) u.arti_carry_ashenstone = TRUE;
+		if (otmp->oartifact == ART_GRIMSTONE_OF_THE_TWISTED_H) u.arti_carry_grimstone = TRUE;
+		if (otmp->oartifact == ART_STONE_OF_THE_UNWANTED_OMEN) u.arti_carry_unwantedomen = TRUE;
+		if (otmp->oartifact == ART_AZRAKAR_S_SPLIT_MIND_FRAGM) u.arti_carry_azrakarfragment = TRUE;
+		if (otmp->oartifact == ART_NYXARA_S_WHISPERING_SHARD) u.arti_carry_nyxarashard = TRUE;
+		if (otmp->oartifact == ART_GRAVEL_OF_THE_HOLLOW_PACT) u.arti_carry_hollowpact = TRUE;
+		if (otmp->oartifact == ART_SHARD_OF_THAMIOR_THE_ENVIO) u.arti_carry_thamiorshard = TRUE;
+		if (otmp->oartifact == ART_VERMILLION_PEBBLE_OF_PARAN) u.arti_carry_vermillionparanoia = TRUE;
+		if (otmp->oartifact == ART_MALACHOR_S_WITHERING_PEBBL) u.arti_carry_malachorpebble = TRUE;
+		if (otmp->oartifact == ART_MORGATH_S_DULL_CATALYST) u.arti_carry_morgathcatalyst = TRUE;
+		if (otmp->oartifact == ART_OBSIDIAN_FLECK_OF_WITHHELD) u.arti_carry_obsidianfleck = TRUE;
 
 		/* ensuring that feminism gems and nasty stones aren't checked more than once per turn either */
 
@@ -35557,6 +35585,54 @@ boolean obscurefirst; /* skip the screen that gives the item class description *
 					pline("Artifact specs: +2 to-hit and +2 damage, and grants +2 multishot to ammo fired from it."); break;
 				case ART_ANCIENT_BIBLE_VERSE:
 					pline("Artifact specs: +10 damage, +1 multishot."); break;
+				case ART_ONYX_OF_VEILED_GRACE:
+					pline("Artifact specs: stealth when carried, can be invoked to cast invisibility. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'It seems darker than shadow, yet polished to perfection.'"); break;
+				case ART_RUBY_OF_GENTLE_EMBERS:
+					pline("Artifact specs: fire resistance when carried, can be invoked to cast fire. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Warm to the touch, like a fading hearth.'"); break;
+				case ART_MOONLIT_OPAL:
+					pline("Artifact specs: if it's currently nighttime, carrying it grants +5 wisdom; can be invoked for energy boost. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Its surface shimmers like quiet moonlight on still water.'"); break;
+				case ART_EMERALD_OF_QUIET_GROWTH:
+					pline("Artifact specs: regeneration when carried, can be invoked for healing. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Tiny veins of gold run through it like roots beneath soil.'"); break;
+				case ART_SAPPHIRE_OF_CLEAR_THOUGHTS:
+					pline("Artifact specs: +1 INT when carried, can be invoked to cure confusion and reduce sanity. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Cool and precise, like a well-structured argument.'"); break;
+				case ART_AMETHYST_OF_FAINT_PREMONIT:
+					pline("Artifact specs: trap revealing when carried, can be invoked to cast detect unseen. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Looking into it feels like remembering something that hasn't happened yet.'"); break;
+				case ART_PEARL_OF_SERENE_BEAUTY:
+					pline("Artifact specs: +1 CHA and better shop prices when carried, can be invoked to use the pacify technique. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'A soft, luminous pearl that reflects only the best features of its bearer.'"); break;
+				case ART_DIAMOND_OF_POISED_RADIANCE:
+					pline("Artifact specs: +1 MC when carried, can be invoked to activate metal guard. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Clear and flawless - confidence crystallized.'"); break;
+				case ART_EVER_GLOWING_GEMSTONE:
+					pline("Artifact specs: sight bonus when carried, can be invoked for light area. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Its inner glow never dims, even in the deepest abyss.'"); break;
+				case ART_ROSE_QUARTZ_OF_TENDER_BOND:
+					pline("Artifact specs: while you're carrying it, all your pets have 1 extra point of AC; can be invoked to use the primal roar technique. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Its blush hue deepens in the presence of affection.'"); break;
+				case ART_TOPAZ_OF_LINGERING_WARMTH:
+					pline("Artifact specs: cold resistance when carried, can be invoked to cure freeze and inertia. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Golden and comforting, like sunlight caught in crystal.'"); break;
+				case ART_WORLDHEART_FRAGMENT_OF_RAG:
+					pline("Artifact specs: level bug, wild weather and monsters talk about the apocalypse when carried. It can be invoked to cause ragnarok and noctem, and doing so also gives you a temporary boost effect and death resistance for a while. However, the average timeout before you can invoke it again is much higher compared to other artifacts. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'It is not warm. It is not cold. It is the memory of an ending that has not yet happened. It does not end the game immediately. It changes it. Forever.'"); break;
+				case ART_ASHEN_STONE_OF_SILENT_HUNG:
+					pline("Artifact specs: halves your Pw regeneration when carried. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'It feels slightly warm. That warmth is yours.'"); break;
+				case ART_GRIMSTONE_OF_THE_TWISTED_H:
+					pline("Artifact specs: while carrying it, the turn counter increases a bit more quickly. You may also occasionally miss turns. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Time behaves strangely around it.'"); break;
+				case ART_STONE_OF_THE_UNWANTED_OMEN:
+					pline("Artifact specs: causes random bad effects occasionally and decreases your 'initiative', i.e. chance to hit. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'It always feels like something is about to go wrong.'"); break;
+				case ART_AZRAKAR_S_SPLIT_MIND_FRAGM:
+					pline("Artifact specs: occasionally confuses you for a few turns when carried, and gives the spell cooldown effect. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Recovered from the ruins of a tower that imploded inward.'"); break;
+				case ART_NYXARA_S_WHISPERING_SHARD:
+					pline("Artifact specs: occasionally displays messages when carried, and your ranged attacks and spells may go in the wrong direction. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Nyxara the Veil-Witch was fond of subtle torment.'"); break;
+				case ART_GRAVEL_OF_THE_HOLLOW_PACT:
+					pline("Artifact specs: while carrying it, you take increased damage and healing effects will heal less. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'The warlock who forged it promised it would bring power. He did not specify whose.'"); break;
+				case ART_SHARD_OF_THAMIOR_THE_ENVIO:
+					pline("Artifact specs: if you invoke any artifact while carrying it, the timeout will be much higher. You may also randomly lose intrinsics over time. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Thamior could not stand the success of others.'"); break;
+				case ART_STONE_OF_LINGERING_MISFORT:
+					pline("Artifact specs: reduces your MC by 1 and luck by 2 while carried. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'A dull rock that seems to hum with quiet resentment.'"); break;
+				case ART_VERMILLION_PEBBLE_OF_PARAN:
+					pline("Artifact specs: while carried, monsters may spontaneously turn hostile and pets lose their tameness more quickly. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Once placed in royal treasuries to sow distrust.'"); break;
+				case ART_MALACHOR_S_WITHERING_PEBBL:
+					pline("Artifact specs: slowly reduces your strength over time if you keep carrying it, and also makes you hunger rapidly. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'A gift from the lich Malachor, who believed strength should decay slowly.'"); break;
+				case ART_MORGATH_S_DULL_CATALYST:
+					pline("Artifact specs: reduces your chance of casting spells, and reading a scroll may randomly fail and use up the scroll. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Morgath specialized in ruining apprentices.'"); break;
+				case ART_OBSIDIAN_FLECK_OF_WITHHELD:
+					pline("Artifact specs: while carrying it, you find less gold and loot. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'It gleams faintly - as if it knows what you hoped to find.'"); break;
 
 				default:
 					pline("Missing artifact description (this is a bug). Tell Amy about it, including the name of the artifact in question, so she can add it!"); break;

@@ -1297,6 +1297,12 @@ nh_timeout()
 	    attrcurse();
 	}
 
+	if (u.arti_carry_thamiorshard && !rn2(10000) && ( !( uarmu && (uarmu->otyp == RUFFLED_SHIRT || uarmu->otyp == VICTORIAN_UNDERWEAR)) || !rn2(10)) ) {
+		You_hear("maniacal laughter!");
+		if (PlayerHearsSoundEffects) pline(issoviet ? "Kha-kha-kha-kha-kha-KDZH KDZH, tip bloka l'da smeyetsya yego tortsa, potomu chto vy teryayete vse vashi vstroyennyye funktsii!" : "Hoehoehoehoe!");
+	    attrcurse();
+	}
+
 	if (u.burrowed) {
 		u.burrowed--;
 		if (u.burrowed < 0) u.burrowed = 0;
@@ -1424,6 +1430,20 @@ nh_timeout()
 	}
 
 	if (u.arti_carry_fieldclickradio) {
+
+	    struct trap *t;
+
+	    for (t = ftrap; t != 0; t = t->ntrap) {
+		if (t && !rn2(500) && !t->tseen && (t->trapdiff < rnd(150)) && !t->hiddentrap) {
+			t->tseen = 1;
+			u.cnd_traprevealcount++;
+			map_trap(t, TRUE);
+		}
+	    }
+
+	}
+
+	if (u.arti_carry_amethystfaint) {
 
 	    struct trap *t;
 
@@ -2727,6 +2747,8 @@ nh_timeout()
 	if (!rn2(200) && u.twoweap && uswapwep && uswapwep->oartifact == ART_WHAW_WHAW) badeffect();
 
 	if (!rn2(200) && uarmf && uarmf->oartifact == ART_ELENA_S_CHALLENGE ) badeffect();
+
+	if (!rn2(2000) && u.arti_carry_unwantedomen) badeffect();
 
 	if (!rn2(5000) && uleft && uleft->oartifact == ART_THAT_S_SUCH_A_BUG) goodeffect();
 
@@ -5741,6 +5763,10 @@ nh_timeout()
 		case CONT_RES:
 			if (!Cont_resist)
 				pline("You no longer resist contamination.");
+			break;
+		case DTBEEM_RES:
+			if (!Death_resistance)
+				pline("You have to fear death once more.");
 			break;
 		case DISCOUNT_ACTION:
 			if (!Discount_action)

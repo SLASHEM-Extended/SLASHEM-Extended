@@ -7385,6 +7385,7 @@ struct monst *mon;
 		if (uarm && uarm->otyp == NOPE_DRAGON_SCALES) armpro += 2;
 		if (uarmc && uarmc->oartifact == ART_EMIL_S_MANTLE_OF_RESOLVE) armpro += 2;
 		if (carryingarti(ART_LEGENDARIUM_PERCENTAGE)) armpro += 2;
+		if (carryingarti(ART_DIAMOND_OF_POISED_RADIANCE)) armpro += 1;
 		if (uarmc && uarmc->oartifact == ART_ADRIA_S_MIMICKING) armpro += 2;
 		if (uarmh && uarmh->oartifact == ART_GISELA_S_TRICK) armpro += 3;
 		if (uarm && uarm->oartifact == ART_EMSE_TRADE) armpro += 3;
@@ -7431,6 +7432,8 @@ struct monst *mon;
 		if (ACURR(A_WIS) == 1) armpro--;
 		if (uarmf && uarmf->oartifact == ART_GUELDRE_S_COIN_CLING) armpro--;
 		if (ublindf && ublindf->oartifact == ART_SYLBE_S_LACK) armpro--;
+
+		if (carryingarti(ART_STONE_OF_LINGERING_MISFORT)) armpro--;
 
 		if (uimplant && uimplant->oartifact == ART_ARABELLA_S_RECTIFIER) armpro *= 2;
 		if (uarmg && uarmg->oartifact == ART_EXTREMOPLAS) armpro *= 2;
@@ -20125,6 +20128,10 @@ register int n;
 		n /= 10;
 	}
 	if (uarmh && uarmh->oartifact == ART_HEAD_W) {
+		n *= 11;
+		n /= 10;
+	}
+	if (u.arti_carry_hollowpact) {
 		n *= 11;
 		n /= 10;
 	}
