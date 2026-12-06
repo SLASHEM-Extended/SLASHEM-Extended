@@ -892,6 +892,9 @@ static const char *actualshirtmessages[] = { /* Scott Bigham */
 	"I even have block heels, and they're very fleecy!",
 	"Well, do you like my sexy mary janes with treaded block heels? (y/y)",
 	"The name of the mascot in Danganronpa is Monobear. Yes, I know, the Japanese version calls him 'Monokuma', but 'kuma' is just Japanese for bear, and so his English name is and will always be Monobear.",
+	"Junko's special ability is that she's a Super High-School Level Junko Enoshima.",
+	"Junko Enoshima the SHSL Super Bundle",
+	"EAT WELL, SLEEP WELL, poo poo WELL! THERE'S YOUR ANSWER! (This is what the ridiculous censorship does to Nekomaru Nidai's motto, because someone is scared of the word 'SHIT'.)",
 
 };
 

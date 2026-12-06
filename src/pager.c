@@ -30845,6 +30845,7 @@ static NEARDATA const char * const fake_plines[] = {
 	"You feel like just flipping the bird to the annoying killer room on this level and leaving via the nearest staircase.",
 	"tax character spammage",
 	"The people want to be surveyed by the wing-tufted wing bundle and his fleecy-tender gentle Marie Thingamabobs.", /* based on something one of my colleagues said once; he doesn't care about shoes at all and therefore cannot even remember the simple term "Mary Janes" :-P --Amy */
+	"The only way Mia can defeat Edgeworth in her first trial (the one with Terry Fawles as the client) is by taking her high-heeled sexy leather pumps in the hand and slamming the massive stiletto heel on Edgeworth's smug head over and over.",
 
 };
 
