@@ -1268,6 +1268,11 @@ register xchar ox,oy;
 	    if (eshkp->robbed < 0L) eshkp->robbed = 0L;
 	    /* billct, debit, loan, and credit will be cleared by setpaid */
 	    setpaid(shkp);
+
+	    /* since this basically constitutes theft, we're calling the kops! --Amy */
+	    if (eshkp->robbed > 0) {
+		call_kops(shkp, FALSE);
+	    }
 	}
 
 	/* If you just used a wand of teleportation to send the shk away, you
@@ -1297,6 +1302,11 @@ register struct monst *shkp;
 	    if (eshkp->robbed < 0L) eshkp->robbed = 0L;
 	    /* billct, debit, loan, and credit will be cleared by setpaid */
 	    setpaid(shkp);
+
+	    /* since this basically constitutes theft, we're calling the kops! --Amy */
+	    if (eshkp->robbed > 0) {
+		call_kops(shkp, FALSE);
+	    }
 	}
 
 }
