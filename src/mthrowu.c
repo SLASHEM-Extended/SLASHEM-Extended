@@ -428,7 +428,7 @@ const char *name;	/* if null, then format `obj' */
 		if (uarms->spe < 0) shieldblockrate += (uarms->spe * 2);
 
 		if (uarm && uarm->oartifact == ART_WOODSTOCK) shieldblockrate += 5;
-		if (carryingarti(ART_HEMEPHEELE)) shieldblockrate += 10;
+		if (u.arti_carry_hemepheele) shieldblockrate += 10;
 		if (uarm && uarm->oartifact == ART_SEWERIC_OUTLOOKPOST) shieldblockrate += 20;
 		if (uamul && uamul->oartifact == ART_IMPROVED_SIGN) shieldblockrate += 10;
 		if (uwep && uwep->oartifact == ART_HOLD_IT_OUT) shieldblockrate += 20;
@@ -777,6 +777,12 @@ shieldblockboo:
 
 			if(Blind || !flags.verbose) You("brush off a projectile.");
 			else You("brush off %s.", onm);
+			return(0);
+
+	} else if (u.arti_carry_veinstonepulse && !rn2(33)) {
+
+			if(Blind || !flags.verbose) You("dodge a projectile.");
+			else You("dodge %s.", onm);
 			return(0);
 
 	} else if (powerfulimplants() && (!rn2(extrachance) || !rn2(extrachance) || !rn2(extrachance)) && uimplant && uimplant->oartifact == ART_GYMNASTIC_LOVE && !rn2(3)) {
@@ -2420,7 +2426,7 @@ struct monst *mtmp;
 		/* weaker monsters shouldn't spam you with thousands of arrows --Amy */
 		if (!rn2(2) && !strongmonst(mtmp->data) && !extra_nasty(mtmp->data) && !(mtmp->data->geno & G_UNIQ) && multishot > 1) multishot -= rnd(multishot / 2);
 
-		if (carryingarti(ART_THEY_KEEP_MISSING_EACH_OTH) && multishot > 1) multishot--;
+		if (u.arti_carry_theykeepmissing && multishot > 1) multishot--;
 
 	    if ((long)multishot > otmp->quan) multishot = (int)otmp->quan;
 

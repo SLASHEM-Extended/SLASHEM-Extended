@@ -2880,6 +2880,8 @@ age_spells()
 
 	if (uarm && uarm->oartifact == ART_FLEECELGIRL_FROM_THE_OLD_T && !rn2(2)) return;
 
+	if (u.arti_carry_pebbleinsight && !rn2(100)) return;
+
 	/* the spell color trap that causes your memory to decrease when casting shouldn't be too awfully harsh... --Amy
 	 * ATTENTION: cyan spells reduces memory when casting, please keep that synchronized!!! */
 	if (SpellColorCyan && rn2(10))
@@ -2895,6 +2897,8 @@ age_spells()
 	    if (spellknow(i) ) {
 
 		if (!(uarmc && itemhasappearance(uarmc, APP_GUILD_CLOAK) ) && !u.arti_carry_quantumbrain && !(uamul && uamul->oartifact == ART_SUPER_MEMORY) && !tech_inuse(T_SPELL_SPAM) ) {
+
+			/* !!! ATTENTION: keep cyan spells synchronized, and put artifacts above this check !!! --Amy */
 
 			/* 10000 turns is nothing compared to the length of the game; have it last longer, please! --Amy */
 			if (spellmemorize(i) && !rn2(2)) continue;
@@ -7619,6 +7623,11 @@ castanyway:
 		if ( spellknow(spell) >= 70000) {hungr *= 9; hungr /= 10;}
 
 		if (uarmh && uarmh->oartifact == ART_APOTHEOSIS_VEIL) hungr /= 2;
+
+		if (u.arti_carry_amberwarmth) {
+			hungr *= 9;
+			hungr /= 10;
+		}
 
 		/* higher XL should help, reducing it to 40% of the normal value at max XL --Amy */
 		if (u.ulevel > 10) {
@@ -15010,6 +15019,7 @@ rerollX:
 		if (uarms && uarms->oartifact == ART_UNUSUAL_ENCH && !rn2(5)) cyanwillgodown = FALSE;
 		if (uarm && uarm->oartifact == ART_FLEECELGIRL_FROM_THE_OLD_T && !rn2(2)) cyanwillgodown = FALSE;
 		if (rnd(urole.spelrete + 100) > 100) cyanwillgodown = FALSE;
+		if (u.arti_carry_pebbleinsight && !rn2(100)) cyanwillgodown = FALSE;
 
 		if (!rn2(2) && spellmemorize(spell)) cyanwillgodown = FALSE;
 
@@ -15963,7 +15973,7 @@ int spell;
 	    splcaster += (issoviet ? 2 : 1);
 
 	/* Robes are body armour in SLASH'EM */
-	if (uarm && !SpellColorMetal && !carryingarti(ART_TEALGLEAM) && (is_metallic(uarm) || is_filmitem(uarm)) && !is_etheritem(uarm) && !is_meteosteelitem(uarm)) {
+	if (uarm && !SpellColorMetal && !u.arti_carry_tealgleam && (is_metallic(uarm) || is_filmitem(uarm)) && !is_etheritem(uarm) && !is_meteosteelitem(uarm)) {
 
 		/* Amy grepping target: "materialeffect" */
 		/* baseline = 15, used by iron, alumen and sinnum */
@@ -16018,7 +16028,7 @@ int spell;
 		splcaster += (urole.spelarmr * armorpenalties / (issoviet ? 12 : 30));
 	}
 
-	if (uarmc && !SpellColorMetal && !carryingarti(ART_TEALGLEAM) && (is_metallic(uarmc) || is_filmitem(uarmc)) && !is_etheritem(uarmc) && !is_meteosteelitem(uarmc)) {
+	if (uarmc && !SpellColorMetal && !u.arti_carry_tealgleam && (is_metallic(uarmc) || is_filmitem(uarmc)) && !is_etheritem(uarmc) && !is_meteosteelitem(uarmc)) {
 
 		switch (objects[(uarmc)->otyp].oc_material) {
 			default: break;
@@ -16072,7 +16082,7 @@ int spell;
 
 	}
 
-	if (uarmu && !SpellColorMetal && !carryingarti(ART_TEALGLEAM) && (is_metallic(uarmu) || is_filmitem(uarmu)) && !is_etheritem(uarmu) && !is_meteosteelitem(uarmu)) {
+	if (uarmu && !SpellColorMetal && !u.arti_carry_tealgleam && (is_metallic(uarmu) || is_filmitem(uarmu)) && !is_etheritem(uarmu) && !is_meteosteelitem(uarmu)) {
 
 		switch (objects[(uarmu)->otyp].oc_material) {
 			default: break;
@@ -16126,7 +16136,7 @@ int spell;
 
 	}
 
-	if (uarms && !SpellColorMetal && !carryingarti(ART_TEALGLEAM)) {
+	if (uarms && !SpellColorMetal && !u.arti_carry_tealgleam) {
 		if (!is_metallic(uarms) || is_etheritem(uarms) || is_meteosteelitem(uarms)) shieldpenalties /= 3;
 
 		switch (objects[(uarms)->otyp].oc_material) {
@@ -16181,7 +16191,7 @@ int spell;
 
 	}
 
-	if (uarmh && !SpellColorMetal && !carryingarti(ART_TEALGLEAM) && (is_metallic(uarmh) || is_filmitem(uarmh)) && !is_etheritem(uarmh) && !is_meteosteelitem(uarmh) && uarmh->otyp != HELM_OF_BRILLIANCE) {
+	if (uarmh && !SpellColorMetal && !u.arti_carry_tealgleam && (is_metallic(uarmh) || is_filmitem(uarmh)) && !is_etheritem(uarmh) && !is_meteosteelitem(uarmh) && uarmh->otyp != HELM_OF_BRILLIANCE) {
 
 		switch (objects[(uarmh)->otyp].oc_material) {
 			default: break;
@@ -16235,7 +16245,7 @@ int spell;
 
 	}
 
-	if (uarmg && !SpellColorMetal && !carryingarti(ART_TEALGLEAM) && (is_metallic(uarmg) || is_filmitem(uarmg)) && !is_etheritem(uarmg) && !is_meteosteelitem(uarmg)) {
+	if (uarmg && !SpellColorMetal && !u.arti_carry_tealgleam && (is_metallic(uarmg) || is_filmitem(uarmg)) && !is_etheritem(uarmg) && !is_meteosteelitem(uarmg)) {
 
 		switch (objects[(uarmg)->otyp].oc_material) {
 			default: break;
@@ -16289,7 +16299,7 @@ int spell;
 
 	}
 
-	if (uarmf && !SpellColorMetal && !carryingarti(ART_TEALGLEAM) && (is_metallic(uarmf) || is_filmitem(uarmf)) && !is_etheritem(uarmf) && !is_meteosteelitem(uarmf)) {
+	if (uarmf && !SpellColorMetal && !u.arti_carry_tealgleam && (is_metallic(uarmf) || is_filmitem(uarmf)) && !is_etheritem(uarmf) && !is_meteosteelitem(uarmf)) {
 
 		switch (objects[(uarmf)->otyp].oc_material) {
 			default: break;
@@ -16634,6 +16644,7 @@ int spell;
 	if (uarm && uarm->oartifact == ART_OAR_SUPER_GRAPHICS_CARD_BU) chance += 15;
 	if (uarm && uarm->oartifact == ART_HELIOKOPIS_S_RAGEQUIT) chance += 20;
 	if (carryingarti(ART_ALBIE_S_WHITEOUT)) chance += 100;
+	if (u.arti_carry_pebbleinsight) chance += 1;
 	if (uarmf && uarmf->oartifact == ART_ROWALLAN_S_BALLING) chance += 10;
 	if (uarmg && uarmg->oartifact == ART_ERASMUS__SCRIPTED_GAUNTLET) chance += 30;
 	if (uimplant && uimplant->oartifact == ART_SPINAL_MATRIX_OF_RAISTLIN) chance += 20;

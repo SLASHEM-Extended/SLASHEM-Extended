@@ -5872,6 +5872,7 @@ register struct obj *otmp;
 	if (otmp && otmp->oartifact == ART_MASSIVITY_CUTEBLOCK) return FALSE;
 	if (otmp && otmp->oartifact == ART_BESTANDING_IN_THE_WEATHER) return FALSE;
 	if (otmp && otmp->oartifact == ART_MARTINA_S_SUPERFLEECE) return FALSE;
+	if (u.arti_carry_omenrock && !rn2(10)) return FALSE;
 
 	if (uarmg && uarmg->oartifact == ART_BRIGITTE_S_SAFETY_MITTENS) return FALSE;
 

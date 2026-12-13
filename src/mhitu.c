@@ -2499,7 +2499,7 @@ mattacku(mtmp)
 	if (u.twoweap && uswapwep && uswapwep->oartifact == ART_KARATE_KID && attacktype(mtmp->data, AT_KICK)) tmp += 20;
 	if (Race_if(PM_PLAYER_ZRUTY) && is_human(mtmp->data)) tmp += rnd(5);
 	if (uwep && uwep->oartifact == ART_PERFECT_UNIVERSE && MON_WEP(mtmp)) tmp -= 5;
-	if (carryingarti(ART_THEY_KEEP_MISSING_EACH_OTH)) tmp -= rnd(10);
+	if (u.arti_carry_theykeepmissing) tmp -= rnd(10);
 
 	/* farting monsters are simply more likely to hit you, except if you bash their sexy butts --Amy */
 	if (monstersoundtype(mtmp) == MS_FART_LOUD && !mtmp->butthurt) tmp += rnd(5);
@@ -5436,7 +5436,7 @@ newboss:
 		a->adtyp = AD_GLIB;
 		a->damn = 1;
 		a->damd = 1;
-		if (carryingarti(ART_HOPSCOTCH_CUP)) a->damd = (1 + (mtmp->m_lev));
+		if (u.arti_carry_hopscotchcup) a->damd = (1 + (mtmp->m_lev));
 
 		if(!range2 && (!MON_WEP(mtmp) || mtmp->mconf || Conflict ||
 				!touch_petrifies(youmonst.data))) {
@@ -7384,8 +7384,9 @@ struct monst *mon;
 		if (uarmf && uarmf->oartifact == ART_HANNAH_S_INNOCENCE) armpro += 2;
 		if (uarm && uarm->otyp == NOPE_DRAGON_SCALES) armpro += 2;
 		if (uarmc && uarmc->oartifact == ART_EMIL_S_MANTLE_OF_RESOLVE) armpro += 2;
-		if (carryingarti(ART_LEGENDARIUM_PERCENTAGE)) armpro += 2;
-		if (carryingarti(ART_DIAMOND_OF_POISED_RADIANCE)) armpro += 1;
+		if (u.arti_carry_cloudedgeode) armpro++;
+		if (u.arti_carry_legendariumpercent) armpro += 2;
+		if (u.arti_carry_diamondpoised) armpro += 1;
 		if (uarmc && uarmc->oartifact == ART_ADRIA_S_MIMICKING) armpro += 2;
 		if (uarmh && uarmh->oartifact == ART_GISELA_S_TRICK) armpro += 3;
 		if (uarm && uarm->oartifact == ART_EMSE_TRADE) armpro += 3;
@@ -7433,7 +7434,7 @@ struct monst *mon;
 		if (uarmf && uarmf->oartifact == ART_GUELDRE_S_COIN_CLING) armpro--;
 		if (ublindf && ublindf->oartifact == ART_SYLBE_S_LACK) armpro--;
 
-		if (carryingarti(ART_STONE_OF_LINGERING_MISFORT)) armpro--;
+		if (u.arti_carry_stonelingering) armpro--;
 
 		if (uimplant && uimplant->oartifact == ART_ARABELLA_S_RECTIFIER) armpro *= 2;
 		if (uarmg && uarmg->oartifact == ART_EXTREMOPLAS) armpro *= 2;
@@ -8107,7 +8108,7 @@ hitmu(mtmp, mattk)
 		/* hurt the player's hands --Amy */
 		pline("Your hands got hit hard!");
 		incr_itimeout(&Glib, dmg);
-		if (carryingarti(ART_HOPSCOTCH_CUP)) {
+		if (u.arti_carry_hopscotchcup) {
 			if (dmg > 0) playerbleed(dmg);
 		}
 		flags.botl = TRUE;

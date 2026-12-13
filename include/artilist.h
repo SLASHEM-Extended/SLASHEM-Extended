@@ -28799,6 +28799,46 @@ A("Gravestone of the Last Breath",				MAGIC_DEVICE_STONE, /* life saving (and is
 	(SPFX_RESTR|SPFX_EVIL), 0, 0,
 	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 8000L ),
 
+A("Grim Pebble of Last Chances",				ANTIPRAYER_STONE, /* 2% chance that if you would've been reduced below 1 HP, you survive with 1 HP left */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 2000L ),
+
+A("Iron-Dusted Omen Rock",				TRASH_STONE, /* +100 carry capacity and 10% chance for items to resist corrosion */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 2000L ),
+
+A("Ashgray Token of Quiet Resolve",				BATTERY_STONE, /* resist fear */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 2000L ),
+
+A("Veinstone of Quiet Pulse",				WEIGHT_STONE, /* 3% chance to avoid projectiles, +1 AC */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 2000L ),
+
+A("Stone of Faint Fortune",				DROPLESS_STONE, /* magic find when carried and 10% chance to not trigger traps */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 2000L ),
+
+A("Dull Amber of Lingering Warmth",				STONE_OF_MISFIRING, /* spellcasting uses 10% less nutrition */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, CARY(AD_COLD), 0, A_NONE, NON_PM, NON_PM, 2000L ),
+
+A("Clouded Geode of Uncertain Mercy",				LOW_STAT_STONE, /* +1 MC; stun, burn, freeze and blindness time out slightly faster */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 2000L ),
+
+A("Granite Shard of Patient Steps",				PET_AI_STONE, /* stun resistance */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 2000L ),
+
+A("Sootstone of Dim Vision",				SIMEOUT_STONE, /* improved vision */
+	(SPFX_RESTR|SPFX_EVIL), (SPFX_SEEK), 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 2000L ),
+
+A("Pebble of Reluctant Insight",				HIGHLEVEL_STONE, /* 1% better spellcasting chances, 1% chance for spells to not lose memory */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 2000L ),
+
 /* place new artifacts above this, and NOGEN or otherwise "special" artifacts below --Amy */
 
 A("Wendyhole",				BOULDER, /* 1 in 10000 randomly generated boulders should be this; if you push it, the boulder farts */

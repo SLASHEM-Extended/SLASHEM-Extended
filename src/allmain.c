@@ -2563,7 +2563,7 @@ moveloop()
 		    }
 
 			/* fluctuating speed - sadly jonadab never fully disclosed how that bug worked in fourk... */
-		    if ((FluctuatingSpeed || u.uprops[FLUCTUATING_SPEED].extrinsic || have_fluctuatingspeedstone() || carryingarti(ART_ANALEAH_S_CONTINUITY) ) && moveamt > 0) {
+		    if ((FluctuatingSpeed || u.uprops[FLUCTUATING_SPEED].extrinsic || have_fluctuatingspeedstone() || u.arti_carry_analeahcontin ) && moveamt > 0) {
 			if (FluctuatingSpeedXtra) {
 				if ((moves % 36) < 10) {
 					moveamt /= 12;
@@ -4513,6 +4513,14 @@ nyssaraend:
 
 			}
 
+		}
+
+		if (u.arti_carry_cloudedgeode && !rn2(10)) {
+			if (HStun > 2) HStun--;
+			if (HBurned > 2) HBurned--;
+			if (HFrozen > 2) HFrozen--;
+			if (Blinded > 2) Blinded--;
+			if (u.ucreamed > 2) u.ucreamed--;
 		}
 
 		if (uarmf && uarmf->oartifact == ART_END_OF_LEWDNESS && (HFast & (TIMEOUT | INTRINSIC)) ) {
@@ -10099,7 +10107,7 @@ newbossSUPERSING:
 
 		}
 
-		if (!rn2(25000) && carryingarti(ART_ADWAODITH_S_HERECOME) ) {
+		if (!rn2(25000) && u.arti_carry_adwaodithhere ) {
 
 			if (Aggravate_monster) {
 				u.aggravation = 1;

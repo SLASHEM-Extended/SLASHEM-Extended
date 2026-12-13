@@ -2090,7 +2090,7 @@ set_moreluck()
 	if (u.finalmercy2 > 0) u.moreluck -= u.finalmercy2;
 	if (uwep && uwep->oartifact == ART_LUCKLESS_FOLLY) u.moreluck -= 3;
 	if (u.twoweap && uswapwep && uswapwep->oartifact == ART_LUCKLESS_FOLLY) u.moreluck -= 3;
-	if (carryingarti(ART_STONE_OF_LINGERING_MISFORT)) u.moreluck -= 2;
+	if (u.arti_carry_stonelingering) u.moreluck -= 2;
 	if (uarm && uarm->oartifact == ART_AMMY_S_COMPLAINT) u.moreluck -= 5;
 	if (uamul && uamul->oartifact == ART_HIBA_CHIBA) u.moreluck += 5;
 	if (uarmc && uarmc->oartifact == ART_LYCIA_S_WUSH) u.moreluck += 5;

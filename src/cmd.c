@@ -6787,7 +6787,7 @@ boolean guaranteed;
 		if (uarms->spe < 0) shieldblockrate += (uarms->spe * 2);
 
 		if (uarm && uarm->oartifact == ART_WOODSTOCK) shieldblockrate += 5;
-		if (carryingarti(ART_HEMEPHEELE)) shieldblockrate += 10;
+		if (u.arti_carry_hemepheele) shieldblockrate += 10;
 		if (uarm && uarm->oartifact == ART_SEWERIC_OUTLOOKPOST) shieldblockrate += 20;
 		if (uamul && uamul->oartifact == ART_IMPROVED_SIGN) shieldblockrate += 10;
 		if (uwep && uwep->oartifact == ART_HOLD_IT_OUT) shieldblockrate += 20;
@@ -11580,7 +11580,7 @@ int final;
 		if (uarms->spe < 0) shieldblockrate += (uarms->spe * 2);
 
 		if (uarm && uarm->oartifact == ART_WOODSTOCK) shieldblockrate += 5;
-		if (carryingarti(ART_HEMEPHEELE)) shieldblockrate += 10;
+		if (u.arti_carry_hemepheele) shieldblockrate += 10;
 		if (uarm && uarm->oartifact == ART_SEWERIC_OUTLOOKPOST) shieldblockrate += 20;
 		if (uamul && uamul->oartifact == ART_IMPROVED_SIGN) shieldblockrate += 10;
 		if (uwep && uwep->oartifact == ART_HOLD_IT_OUT) shieldblockrate += 20;

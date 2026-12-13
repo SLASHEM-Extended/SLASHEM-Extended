@@ -9238,7 +9238,7 @@ resettechdone:
 			heelidentity = (PLASTEEL_BOOTS + rn2(LEVITATION_BOOTS - PLASTEEL_BOOTS + 1) );
 			trycnt = 0;
 
-			while (trycnt < 5000 && (!ishighheeledb(heelidentity) || (carryingarti(ART_IT_S_HER_DISEASE) && !isblockheeledb(heelidentity)) ) ) {
+			while (trycnt < 5000 && (!ishighheeledb(heelidentity) || (u.arti_carry_itsherdisease && !isblockheeledb(heelidentity)) ) ) {
 				heelidentity = (PLASTEEL_BOOTS + rn2(LEVITATION_BOOTS - PLASTEEL_BOOTS + 1) );
 				trycnt++;
 			}
@@ -9254,7 +9254,7 @@ resettechdone:
 				heelidentity = (PLASTEEL_BOOTS + rn2(LEVITATION_BOOTS - PLASTEEL_BOOTS + 1) );
 				trycnt = 0;
 
-				while (trycnt < 5000 && (!ishighheeledb(heelidentity) || (carryingarti(ART_IT_S_HER_DISEASE) && !isblockheeledb(heelidentity)) ) ) {
+				while (trycnt < 5000 && (!ishighheeledb(heelidentity) || (u.arti_carry_itsherdisease && !isblockheeledb(heelidentity)) ) ) {
 					heelidentity = (PLASTEEL_BOOTS + rn2(LEVITATION_BOOTS - PLASTEEL_BOOTS + 1) );
 					trycnt++;
 				}
@@ -9268,7 +9268,7 @@ resettechdone:
 				heelidentity = (PLASTEEL_BOOTS + rn2(LEVITATION_BOOTS - PLASTEEL_BOOTS + 1) );
 				trycnt = 0;
 
-				while (trycnt < 5000 && (!ishighheeledb(heelidentity) || (carryingarti(ART_IT_S_HER_DISEASE) && !isblockheeledb(heelidentity)) ) ) {
+				while (trycnt < 5000 && (!ishighheeledb(heelidentity) || (u.arti_carry_itsherdisease && !isblockheeledb(heelidentity)) ) ) {
 					heelidentity = (PLASTEEL_BOOTS + rn2(LEVITATION_BOOTS - PLASTEEL_BOOTS + 1) );
 					trycnt++;
 				}
@@ -9286,7 +9286,7 @@ resettechdone:
 				heelidentity = (PLASTEEL_BOOTS + rn2(LEVITATION_BOOTS - PLASTEEL_BOOTS + 1) );
 				trycnt = 0;
 
-				while (trycnt < 5000 && (!ishighheeledb(heelidentity) || (carryingarti(ART_IT_S_HER_DISEASE) && !isblockheeledb(heelidentity)) ) ) {
+				while (trycnt < 5000 && (!ishighheeledb(heelidentity) || (u.arti_carry_itsherdisease && !isblockheeledb(heelidentity)) ) ) {
 					heelidentity = (PLASTEEL_BOOTS + rn2(LEVITATION_BOOTS - PLASTEEL_BOOTS + 1) );
 					trycnt++;
 				}
@@ -9300,7 +9300,7 @@ resettechdone:
 				heelidentity = (PLASTEEL_BOOTS + rn2(LEVITATION_BOOTS - PLASTEEL_BOOTS + 1) );
 				trycnt = 0;
 
-				while (trycnt < 5000 && (!ishighheeledb(heelidentity) || (carryingarti(ART_IT_S_HER_DISEASE) && !isblockheeledb(heelidentity)) ) ) {
+				while (trycnt < 5000 && (!ishighheeledb(heelidentity) || (u.arti_carry_itsherdisease && !isblockheeledb(heelidentity)) ) ) {
 					heelidentity = (PLASTEEL_BOOTS + rn2(LEVITATION_BOOTS - PLASTEEL_BOOTS + 1) );
 					trycnt++;
 				}
@@ -9318,7 +9318,7 @@ resettechdone:
 				heelidentity = (PLASTEEL_BOOTS + rn2(LEVITATION_BOOTS - PLASTEEL_BOOTS + 1) );
 				trycnt = 0;
 
-				while (trycnt < 5000 && (!ishighheeledb(heelidentity) || (carryingarti(ART_IT_S_HER_DISEASE) && !isblockheeledb(heelidentity)) ) ) {
+				while (trycnt < 5000 && (!ishighheeledb(heelidentity) || (u.arti_carry_itsherdisease && !isblockheeledb(heelidentity)) ) ) {
 					heelidentity = (PLASTEEL_BOOTS + rn2(LEVITATION_BOOTS - PLASTEEL_BOOTS + 1) );
 					trycnt++;
 				}
@@ -9332,7 +9332,7 @@ resettechdone:
 				heelidentity = (PLASTEEL_BOOTS + rn2(LEVITATION_BOOTS - PLASTEEL_BOOTS + 1) );
 				trycnt = 0;
 
-				while (trycnt < 5000 && (!ishighheeledb(heelidentity) || (carryingarti(ART_IT_S_HER_DISEASE) && !isblockheeledb(heelidentity)) ) ) {
+				while (trycnt < 5000 && (!ishighheeledb(heelidentity) || (u.arti_carry_itsherdisease && !isblockheeledb(heelidentity)) ) ) {
 					heelidentity = (PLASTEEL_BOOTS + rn2(LEVITATION_BOOTS - PLASTEEL_BOOTS + 1) );
 					trycnt++;
 				}
@@ -9346,7 +9346,7 @@ resettechdone:
 				heelidentity = (PLASTEEL_BOOTS + rn2(LEVITATION_BOOTS - PLASTEEL_BOOTS + 1) );
 				trycnt = 0;
 
-				while (trycnt < 5000 && (!ishighheeledb(heelidentity) || (carryingarti(ART_IT_S_HER_DISEASE) && !isblockheeledb(heelidentity)) ) ) {
+				while (trycnt < 5000 && (!ishighheeledb(heelidentity) || (u.arti_carry_itsherdisease && !isblockheeledb(heelidentity)) ) ) {
 					heelidentity = (PLASTEEL_BOOTS + rn2(LEVITATION_BOOTS - PLASTEEL_BOOTS + 1) );
 					trycnt++;
 				}
@@ -9360,7 +9360,7 @@ resettechdone:
 				heelidentity = (PLASTEEL_BOOTS + rn2(LEVITATION_BOOTS - PLASTEEL_BOOTS + 1) );
 				trycnt = 0;
 
-				while (trycnt < 5000 && (!ishighheeledb(heelidentity) || (carryingarti(ART_IT_S_HER_DISEASE) && !isblockheeledb(heelidentity)) ) ) {
+				while (trycnt < 5000 && (!ishighheeledb(heelidentity) || (u.arti_carry_itsherdisease && !isblockheeledb(heelidentity)) ) ) {
 					heelidentity = (PLASTEEL_BOOTS + rn2(LEVITATION_BOOTS - PLASTEEL_BOOTS + 1) );
 					trycnt++;
 				}
@@ -9374,7 +9374,7 @@ resettechdone:
 				heelidentity = (PLASTEEL_BOOTS + rn2(LEVITATION_BOOTS - PLASTEEL_BOOTS + 1) );
 				trycnt = 0;
 
-				while (trycnt < 5000 && (!ishighheeledb(heelidentity) || (carryingarti(ART_IT_S_HER_DISEASE) && !isblockheeledb(heelidentity)) ) ) {
+				while (trycnt < 5000 && (!ishighheeledb(heelidentity) || (u.arti_carry_itsherdisease && !isblockheeledb(heelidentity)) ) ) {
 					heelidentity = (PLASTEEL_BOOTS + rn2(LEVITATION_BOOTS - PLASTEEL_BOOTS + 1) );
 					trycnt++;
 				}

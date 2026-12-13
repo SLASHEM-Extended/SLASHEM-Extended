@@ -1283,6 +1283,64 @@ check_carried_stuff()
 	u.arti_carry_malachorpebble = FALSE;
 	u.arti_carry_morgathcatalyst = FALSE;
 	u.arti_carry_obsidianfleck = FALSE;
+	u.arti_carry_omenrock = FALSE;
+	u.arti_carry_ashgraytoken = FALSE;
+	u.arti_carry_veinstonepulse = FALSE;
+	u.arti_carry_faintfortune = FALSE;
+	u.arti_carry_amberwarmth = FALSE;
+	u.arti_carry_cloudedgeode = FALSE;
+	u.arti_carry_graniteshard = FALSE;
+	u.arti_carry_sootstone = FALSE;
+	u.arti_carry_pebbleinsight = FALSE;
+	u.arti_carry_complexbuilded = FALSE;
+
+	u.arti_carry_analeahcontin = FALSE;
+	u.arti_carry_ruggeluu = FALSE;
+	u.arti_carry_climxian = FALSE;
+	u.arti_carry_prettyblond = FALSE;
+	u.arti_carry_itsherdisease = FALSE;
+	u.arti_carry_crashrecovery = FALSE;
+	u.arti_carry_caloryburn = FALSE;
+	u.arti_carry_nixbringing = FALSE;
+	u.arti_carry_sylviesee = FALSE;
+	u.arti_carry_smileysee = FALSE;
+	u.arti_carry_griftedcapa = FALSE;
+	u.arti_carry_sylvieopensecret = FALSE;
+	u.arti_carry_ricksecret = FALSE;
+	u.arti_carry_youmanenough = FALSE;
+	u.arti_carry_jonaheavyload = FALSE;
+	u.arti_carry_wheresit = FALSE;
+	u.arti_carry_firering = FALSE;
+	u.arti_carry_blinkhere = FALSE;
+	u.arti_carry_fliwit = FALSE;
+	u.arti_carry_fibribalm = FALSE;
+	u.arti_carry_jugibap = FALSE;
+	u.arti_carry_formeitalways = FALSE;
+	u.arti_carry_surroundview = FALSE;
+	u.arti_carry_everglowgem = FALSE;
+	u.arti_carry_sphingeneyes = FALSE;
+	u.arti_carry_clonedyke = FALSE;
+	u.arti_carry_coolhead = FALSE;
+	u.arti_carry_rebatates = FALSE;
+	u.arti_carry_meefmeef = FALSE;
+	u.arti_carry_frabulousfamish = FALSE;
+	u.arti_carry_eloportal = FALSE;
+	u.arti_carry_tealgleam = FALSE;
+	u.arti_carry_depthsurvive = FALSE;
+	u.arti_carry_undeadbecomehave = FALSE;
+	u.arti_carry_graciousswan = FALSE;
+	u.arti_carry_hopscotchcup = FALSE;
+	u.arti_carry_unstoprunner = FALSE;
+	u.arti_carry_hemepheele = FALSE;
+	u.arti_carry_suchacuddle = FALSE;
+	u.arti_carry_longbattle = FALSE;
+	u.arti_carry_theykeepmissing = FALSE;
+	u.arti_carry_legendariumpercent = FALSE;
+	u.arti_carry_diamondpoised = FALSE;
+	u.arti_carry_stonelingering = FALSE;
+	u.arti_carry_ticktocktrauma = FALSE;
+	u.arti_carry_thiloassholery = FALSE;
+	u.arti_carry_adwaodithhere = FALSE;
 
 	u.item_carry_femjewel1 = FALSE;
 	u.item_carry_femjewel2 = FALSE;
@@ -1867,6 +1925,64 @@ check_carried_stuff()
 		if (otmp->oartifact == ART_MALACHOR_S_WITHERING_PEBBL) u.arti_carry_malachorpebble = TRUE;
 		if (otmp->oartifact == ART_MORGATH_S_DULL_CATALYST) u.arti_carry_morgathcatalyst = TRUE;
 		if (otmp->oartifact == ART_OBSIDIAN_FLECK_OF_WITHHELD) u.arti_carry_obsidianfleck = TRUE;
+		if (otmp->oartifact == ART_IRON_DUSTED_OMEN_ROCK) u.arti_carry_omenrock = TRUE;
+		if (otmp->oartifact == ART_ASHGRAY_TOKEN_OF_QUIET_RES) u.arti_carry_ashgraytoken = TRUE;
+		if (otmp->oartifact == ART_VEINSTONE_OF_QUIET_PULSE) u.arti_carry_veinstonepulse = TRUE;
+		if (otmp->oartifact == ART_STONE_OF_FAINT_FORTUNE) u.arti_carry_faintfortune = TRUE;
+		if (otmp->oartifact == ART_DULL_AMBER_OF_LINGERING_WA) u.arti_carry_amberwarmth = TRUE;
+		if (otmp->oartifact == ART_CLOUDED_GEODE_OF_UNCERTAIN) u.arti_carry_cloudedgeode = TRUE;
+		if (otmp->oartifact == ART_GRANITE_SHARD_OF_PATIENT_S) u.arti_carry_graniteshard = TRUE;
+		if (otmp->oartifact == ART_SOOTSTONE_OF_DIM_VISION) u.arti_carry_sootstone = TRUE;
+		if (otmp->oartifact == ART_PEBBLE_OF_RELUCTANT_INSIGH) u.arti_carry_pebbleinsight = TRUE;
+		if (otmp->oartifact == ART_COMPLEX_BUILDED) u.arti_carry_complexbuilded = TRUE;
+
+		if (otmp->oartifact == ART_ANALEAH_S_CONTINUITY) u.arti_carry_analeahcontin = TRUE;
+		if (otmp->oartifact == ART_RUGGELUU_) u.arti_carry_ruggeluu = TRUE;
+		if (otmp->oartifact == ART_CLIMXIAN_WORSHIP) u.arti_carry_climxian = TRUE;
+		if (otmp->oartifact == ART_PRETTYBLOND) u.arti_carry_prettyblond = TRUE;
+		if (otmp->oartifact == ART_IT_S_HER_DISEASE) u.arti_carry_itsherdisease = TRUE;
+		if (otmp->oartifact == ART_CRASH_RECOVERY) u.arti_carry_crashrecovery = TRUE;
+		if (otmp->oartifact == ART_CALORYBURN) u.arti_carry_caloryburn = TRUE;
+		if (otmp->oartifact == ART_NIXBRINGING) u.arti_carry_nixbringing = TRUE;
+		if (otmp->oartifact == ART_SYLVIE_S_SEE) u.arti_carry_sylviesee = TRUE;
+		if (otmp->oartifact == ART_SMILEYSEE) u.arti_carry_smileysee = TRUE;
+		if (otmp->oartifact == ART_GRIFTED_CAPABILITY) u.arti_carry_griftedcapa = TRUE;
+		if (otmp->oartifact == ART_SYLVIE_S_OPEN_SECRET) u.arti_carry_sylvieopensecret = TRUE;
+		if (otmp->oartifact == ART_RICK_S_SECRET) u.arti_carry_ricksecret = TRUE;
+		if (otmp->oartifact == ART_ARE_YOU_MAN_ENOUGH_) u.arti_carry_youmanenough = TRUE;
+		if (otmp->oartifact == ART_JONADAB_S_HEAVYLOAD) u.arti_carry_jonaheavyload = TRUE;
+		if (otmp->oartifact == ART_WHERESIT) u.arti_carry_wheresit = TRUE;
+		if (otmp->oartifact == ART_FIRERING) u.arti_carry_firering = TRUE;
+		if (otmp->oartifact == ART_BLINK_HERE__WALK_THERE) u.arti_carry_blinkhere = TRUE;
+		if (otmp->oartifact == ART_FLIWITEERER) u.arti_carry_fliwit = TRUE;
+		if (otmp->oartifact == ART_FIBRIBALM) u.arti_carry_fibribalm = TRUE;
+		if (otmp->oartifact == ART_JUGIBAP) u.arti_carry_jugibap = TRUE;
+		if (otmp->oartifact == ART_FOR_ME_IT_ALWAYS_GOES_FORW) u.arti_carry_formeitalways = TRUE;
+		if (otmp->oartifact == ART_SURROUND_VIEW) u.arti_carry_surroundview = TRUE;
+		if (otmp->oartifact == ART_EVER_GLOWING_GEMSTONE) u.arti_carry_everglowgem = TRUE;
+		if (otmp->oartifact == ART_SPHINGEN_EYES) u.arti_carry_sphingeneyes = TRUE;
+		if (otmp->oartifact == ART_CLONE_DYKE_TREASURE) u.arti_carry_clonedyke = TRUE;
+		if (otmp->oartifact == ART_COOLHEAD_KEEPER) u.arti_carry_coolhead = TRUE;
+		if (otmp->oartifact == ART_ON_THE_REBATATES) u.arti_carry_rebatates = TRUE;
+		if (otmp->oartifact == ART_MEEFMEEF) u.arti_carry_meefmeef = TRUE;
+		if (otmp->oartifact == ART_FRABULOUS_FAMISH) u.arti_carry_frabulousfamish = TRUE;
+		if (otmp->oartifact == ART_ELOPORTAL) u.arti_carry_eloportal = TRUE;
+		if (otmp->oartifact == ART_TEALGLEAM) u.arti_carry_tealgleam = TRUE;
+		if (otmp->oartifact == ART_DEPTH_SURVIVE) u.arti_carry_depthsurvive = TRUE;
+		if (otmp->oartifact == ART_UNDEAD_BECOME_HAVE) u.arti_carry_undeadbecomehave = TRUE;
+		if (otmp->oartifact == ART_GRACIOUS_SWAN) u.arti_carry_graciousswan = TRUE;
+		if (otmp->oartifact == ART_HOPSCOTCH_CUP) u.arti_carry_hopscotchcup = TRUE;
+		if (otmp->oartifact == ART_UNSTOPPABLE_RUNNER) u.arti_carry_unstoprunner = TRUE;
+		if (otmp->oartifact == ART_HEMEPHEELE) u.arti_carry_hemepheele = TRUE;
+		if (otmp->oartifact == ART_SUCH_A_CUDDLE) u.arti_carry_suchacuddle = TRUE;
+		if (otmp->oartifact == ART_LONGBATTLE) u.arti_carry_longbattle = TRUE;
+		if (otmp->oartifact == ART_THEY_KEEP_MISSING_EACH_OTH) u.arti_carry_theykeepmissing = TRUE;
+		if (otmp->oartifact == ART_LEGENDARIUM_PERCENTAGE) u.arti_carry_legendariumpercent = TRUE;
+		if (otmp->oartifact == ART_DIAMOND_OF_POISED_RADIANCE) u.arti_carry_diamondpoised = TRUE;
+		if (otmp->oartifact == ART_STONE_OF_LINGERING_MISFORT) u.arti_carry_stonelingering = TRUE;
+		if (otmp->oartifact == ART_TICK_TOCK_TRAUMA) u.arti_carry_ticktocktrauma = TRUE;
+		if (otmp->oartifact == ART_THILO_S_ASSHOLERY) u.arti_carry_thiloassholery = TRUE;
+		if (otmp->oartifact == ART_ADWAODITH_S_HERECOME) u.arti_carry_adwaodithhere = TRUE;
 
 		/* ensuring that feminism gems and nasty stones aren't checked more than once per turn either */
 
@@ -35657,6 +35773,26 @@ boolean obscurefirst; /* skip the screen that gives the item class description *
 					pline("Artifact specs: can be invoked to try to pacify monsters in a 9x9 area around you (but they get a saving throw); every time you use this effect, all shops will overcharge you *permanently*, and that latter effect increases in magnitude every time you invoke it. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Royalty demands loyalty.'"); break;
 				case ART_GRAVESTONE_OF_THE_LAST_BRE:
 					pline("Artifact specs: life saving when carried. It is used up if it saves you, and when it does, all effects that heal you will heal you by less and all undead will deal more damage to you with their attacks. Those side effects are *permanent* and scale with the amount of times this artifact lifesaves you, so be careful. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Cold as the grave, patient as death.'"); break;
+				case ART_GRIM_PEBBLE_OF_LAST_CHANCE:
+					pline("Artifact specs: while carrying it, there's a very small chance that a normally deadly hit reduces you to 1 HP and lets you survive, but this should never be relied upon. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'It has been dropped before. Many times.'"); break;
+				case ART_IRON_DUSTED_OMEN_ROCK:
+					pline("Artifact specs: +100 carry capacity and gives your items a small chance to resist corrosion when carried. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Its surface is scratched with tiny runes.'"); break;
+				case ART_ASHGRAY_TOKEN_OF_QUIET_RES:
+					pline("Artifact specs: resist fear when carried. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'It seems heavier when you hesitate.'"); break;
+				case ART_VEINSTONE_OF_QUIET_PULSE:
+					pline("Artifact specs: +1 AC and gives a small chance to avoid projectiles when carried. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'It vibrates faintly when danger nears.'"); break;
+				case ART_STONE_OF_FAINT_FORTUNE:
+					pline("Artifact specs: magic find when carried, and allows you to occasionally avoid traps. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'A barely perceptible glimmer flickers within.'"); break;
+				case ART_DULL_AMBER_OF_LINGERING_WA:
+					pline("Artifact specs: cold resistance when carried and your spells require a bit less nutrition to cast. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'It feels comforting in cold hands.'"); break;
+				case ART_CLOUDED_GEODE_OF_UNCERTAIN:
+					pline("Artifact specs: boosts your MC by 1 and allows some status effects to time out slightly faster. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Something glitters inside, but you cannot quite see it.'"); break;
+				case ART_GRANITE_SHARD_OF_PATIENT_S:
+					pline("Artifact specs: stun resistance when carried. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Solid. Predictable. Almost reassuring.'"); break;
+				case ART_SOOTSTONE_OF_DIM_VISION:
+					pline("Artifact specs: searching bonus and improved vision when carried. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'It darkens the world... but sharpens outlines.'"); break;
+				case ART_PEBBLE_OF_RELUCTANT_INSIGH:
+					pline("Artifact specs: very slightly improves your spellcasting chances when carried, and their memory lasts a tiny little bit longer. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'It does not want to help you. But it does.'"); break;
 
 				default:
 					pline("Missing artifact description (this is a bug). Tell Amy about it, including the name of the artifact in question, so she can add it!"); break;

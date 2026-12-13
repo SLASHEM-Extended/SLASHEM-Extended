@@ -2337,7 +2337,7 @@ nh_timeout()
 		}
 	}
 
-	if (u.umoved && !rn2(flags.female ? 500 : 250) && !(uarmu && uarmu->oartifact == ART_MODELWALK) && (rnd(u.ulevel) < 11) && PlayerInBlockHeels && !carryingarti(ART_IT_S_HER_DISEASE) && !FemtrapActiveNaomi && !(uimplant && uimplant->oartifact == ART_TORSTEN_S_FEMININENESS && powerfulimplants()) && (P_MAX_SKILL(P_HIGH_HEELS) == P_ISRESTRICTED) && (P_MAX_SKILL(P_BLOCK_HEELS) == P_ISRESTRICTED) ) {
+	if (u.umoved && !rn2(flags.female ? 500 : 250) && !(uarmu && uarmu->oartifact == ART_MODELWALK) && (rnd(u.ulevel) < 11) && PlayerInBlockHeels && !u.arti_carry_itsherdisease && !FemtrapActiveNaomi && !(uimplant && uimplant->oartifact == ART_TORSTEN_S_FEMININENESS && powerfulimplants()) && (P_MAX_SKILL(P_HIGH_HEELS) == P_ISRESTRICTED) && (P_MAX_SKILL(P_BLOCK_HEELS) == P_ISRESTRICTED) ) {
 		if (uarmf && itemhasappearance(uarmf, APP_RETRACTABLE_BLOCK_HEELS)) {
 			; /* do nothing */
 		} else {
@@ -2366,7 +2366,7 @@ nh_timeout()
 			highheelfail = FALSE;
 		}
 
-		if (PlayerInBlockHeels && carryingarti(ART_IT_S_HER_DISEASE)) {
+		if (PlayerInBlockHeels && u.arti_carry_itsherdisease) {
 			highheelfail = FALSE;
 		}
 

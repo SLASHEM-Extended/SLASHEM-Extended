@@ -4039,6 +4039,8 @@ unsigned trflags;
 	/* Traps are 50% more likely to fail for a pickpocket */
 	if (!In_sokoban(&u.uz) && Role_if(PM_PICKPOCKET) && ttype != MAGIC_PORTAL && ttype != ONE_WAY_PORTAL && rn2(2)) return;
 
+	if (!In_sokoban(&u.uz) && u.arti_carry_faintfortune && ttype != MAGIC_PORTAL && ttype != ONE_WAY_PORTAL && !rn2(10)) return;
+
 	if (!In_sokoban(&u.uz) && uarmf && uarmf->oartifact == ART_OTMAR_S_PHANTOM_STEPS && ttype != MAGIC_PORTAL && ttype != ONE_WAY_PORTAL && rn2(2)) return;
 
 	if (!In_sokoban(&u.uz) && uarmf && uarmf->oartifact == ART_TRAPAVOIDER && !rn2(5) && ttype != MAGIC_PORTAL && ttype != ONE_WAY_PORTAL) {
@@ -26666,7 +26668,7 @@ register boolean force, here;
 		if ((obj->where != OBJ_FLOOR) && uarmf && uarmf->oartifact == ART_JESUS_FOOTWEAR) continue;
 		if ((obj->where != OBJ_FLOOR) && uarm && uarm->oartifact == ART_RHIANNON_S_RAINCLOUD) continue;
 		if ((obj->where != OBJ_FLOOR) && uarmf && uarmf->oartifact == ART_DIETER_S_BOOTS_OF_THE_DEEP) continue;
-		if ((obj->where != OBJ_FLOOR) && carryingarti(ART_DEPTH_SURVIVE)) continue;
+		if ((obj->where != OBJ_FLOOR) && u.arti_carry_depthsurvive) continue;
 		if ((obj->where != OBJ_FLOOR) && uarmf && uarmf->oartifact == ART_ALL_WEATHER_HEELS) continue;
 		if ((obj->where != OBJ_FLOOR) && uarmc && uarmc->oartifact == ART_SCHWUUUUUUUUUUH) continue;
 		if ((obj->where != OBJ_FLOOR) && uarm && uarm->oartifact == ART_DREHN_PIPE) continue;

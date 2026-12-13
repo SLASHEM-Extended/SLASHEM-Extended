@@ -564,7 +564,7 @@ moverock()
 	ry = u.uy + 2 * u.dy;
 	nomul(0, 0, FALSE);
 	/* if you combine levitator and sokosolver the game shouldn't be unwinnable --Amy */
-	if ((Levitation || Is_airlevel(&u.uz)) && !Race_if(PM_LEVITATOR) && !carryingarti(ART_FLIWITEERER) ) {
+	if ((Levitation || Is_airlevel(&u.uz)) && !Race_if(PM_LEVITATOR) && !u.arti_carry_fliwit ) {
 		if (Blind) feel_location(sx,sy);
 	    You("don't have enough leverage to push %s.", the(xname(otmp)));
 	    /* Give them a chance to climb over it? */
@@ -6246,6 +6246,7 @@ weight_cap() /* your current max carry cap (the one displayed on the bottom stat
 	if (uarmf && uarmf->oartifact == ART_ALRIC_S_MARCHING_BOOTS) carrcap += 500;
 	if (uarmc && uarmc->oartifact == ART_SI) carrcap += 1000;
 	if (uwep && uwep->oartifact == ART_LYSARITH_S_TIDEBREAKER) carrcap += 1000;
+	if (u.arti_carry_omenrock) carrcap += 100;
 	if (uarmg && uarmg->oartifact == ART_LIMIT_) {
 		carrcap += 2000;
 		carrcap += (u.ulevel * 100);
@@ -6338,7 +6339,7 @@ weight_cap() /* your current max carry cap (the one displayed on the bottom stat
 		if (EWounded_legs) carrcap -= 250;
 	}
 
-	if (carryingarti(ART_CLONE_DYKE_TREASURE)) carrcap -= 750;
+	if (u.arti_carry_clonedyke) carrcap -= 750;
 
 	if (u.martialstyle == MARTIALSTYLE_BUHURT) carrcap -= 1000;
 

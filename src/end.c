@@ -47,7 +47,7 @@ STATIC_DCL void disclose(int,BOOLEAN_P);
 STATIC_DCL void get_valuables(struct obj *);
 STATIC_DCL void sort_valuables(struct valuable_data *,int);
 STATIC_DCL void artifact_score(struct obj *,BOOLEAN_P,winid);
-STATIC_DCL void savelife(int);
+STATIC_DCL void savelife(int,BOOLEAN_P);
 STATIC_DCL boolean list_vanquished(CHAR_P, BOOLEAN_P);
 #ifdef DUMP_LOG
 extern void dump_spells(void);
@@ -694,9 +694,9 @@ boolean taken;
 }
 
 /* try to get the player back in a viable state after being killed */
-STATIC_OVL void
-	savelife(how)
+STATIC_OVL void savelife(how, willheal)
 int how;
+boolean willheal;
 {
 	pline("You %s because of %s, but didn't actually die.", ends[how], killer);
 
@@ -725,7 +725,9 @@ int how;
 	}
 
 	u.uswldtim = 0;
-	if (Second_chance) {
+	if (!willheal) {
+		u.uhp = 1;
+	} else if (Second_chance) {
 		u.uhp = u.uhplast;
 	} else {
 		u.uhp = u.uhpmax;
@@ -898,7 +900,7 @@ int how;
 
 	if (iflags.debug_fuzzer) {
 		if (!(program_state.panicking || how == PANICKED)) {
-			savelife(how);
+			savelife(how, TRUE);
 			killer = '\0';
 			killer_format = 0;
 			return;
@@ -974,7 +976,7 @@ int how;
 
 		(void) adjattrib(A_CON, -1, TRUE, TRUE);
 		if(u.uhpmax <= 0) u.uhpmax = 1;
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		killer = 0;
 		killer_format = 0;
@@ -1011,7 +1013,7 @@ symbiotedone:
 		uunstone();
 		(void) adjattrib(A_CON, -1, TRUE, TRUE);
 		if(u.uhpmax <= 0) u.uhpmax = 1;
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		killer = 0;
 		killer_format = 0;
@@ -1036,7 +1038,7 @@ stoningdone:
 		}
 
 		if(u.uhpmax <= 0) u.uhpmax = 1;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		killer = 0;
 		killer_format = 0;
@@ -1079,7 +1081,7 @@ cbldone:
 		}
 
 		if(u.uhpmax <= 0) u.uhpmax = 1;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		killer = 0;
 		killer_format = 0;
@@ -1104,7 +1106,7 @@ contingencydone:
 		}
 
 		if(u.uhpmax <= 0) u.uhpmax = 1;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		killer = 0;
 		killer_format = 0;
@@ -1129,7 +1131,7 @@ luxidone:
 		}
 
 		if(u.uhpmax <= 0) u.uhpmax = 1;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		killer = 0;
 		killer_format = 0;
@@ -1155,7 +1157,7 @@ erudone:
 		}
 
 		if(u.uhpmax <= 0) u.uhpmax = 1;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		killer = 0;
 		killer_format = 0;
@@ -1180,7 +1182,7 @@ ruffledone:
 		}
 
 		if(u.uhpmax <= 0) u.uhpmax = 1;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		killer = 0;
 		killer_format = 0;
@@ -1206,7 +1208,7 @@ kristindone:
 		}
 
 		if(u.uhpmax <= 0) u.uhpmax = 1;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		killer = 0;
 		killer_format = 0;
@@ -1231,7 +1233,7 @@ detectmonstersdone:
 		}
 
 		if(u.uhpmax <= 0) u.uhpmax = 1;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		killer = 0;
 		killer_format = 0;
@@ -1280,7 +1282,7 @@ persiadone:
 		}
 
 		if(u.uhpmax <= 0) u.uhpmax = 1;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		killer = 0;
 		killer_format = 0;
@@ -1328,7 +1330,7 @@ trolldone:
 		}
 
 		if(u.uhpmax <= 0) u.uhpmax = 1;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		killer = 0;
 		killer_format = 0;
@@ -1379,7 +1381,7 @@ elenadone:
 		}
 
 		if(u.uhpmax <= 0) u.uhpmax = 1;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		killer = 0;
 		killer_format = 0;
@@ -1405,7 +1407,7 @@ feliddone:
 		}
 
 		if(u.uhpmax <= 0) u.uhpmax = 1;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		u.extralives--;
 		killer = 0;
@@ -1457,7 +1459,7 @@ oneupdone:
 
 		(void) adjattrib(A_CON, -1, TRUE, TRUE);
 		if(u.uhpmax <= 0) u.uhpmax = 10;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 
 		if (genomold && (how == GENOCIDED)) {
@@ -1502,7 +1504,7 @@ lsdone:
 
 		(void) adjattrib(A_CON, -1, TRUE, TRUE);
 		if(u.uhpmax <= 0) u.uhpmax = 10;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		if (how == GENOCIDED)
 			pline("Unfortunately you are still genocided...");
@@ -1536,7 +1538,7 @@ flotationdone:
 
 		(void) adjattrib(A_CON, -1, TRUE, TRUE);
 		if(u.uhpmax <= 0) u.uhpmax = 10;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		if (how == GENOCIDED)
 			pline("Unfortunately you are still genocided...");
@@ -1569,7 +1571,7 @@ duewudone:
 
 		(void) adjattrib(A_CON, -1, TRUE, TRUE);
 		if(u.uhpmax <= 0) u.uhpmax = 10;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		if (how == GENOCIDED)
 			pline("Unfortunately you are still genocided...");
@@ -1602,7 +1604,7 @@ crudeliverdone:
 
 		(void) adjattrib(A_CON, -1, TRUE, TRUE);
 		if(u.uhpmax <= 0) u.uhpmax = 10;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		if (how == GENOCIDED)
 			pline("Unfortunately you are still genocided...");
@@ -1635,7 +1637,7 @@ undeathdone:
 
 		(void) adjattrib(A_CON, -1, TRUE, TRUE);
 		if(u.uhpmax <= 0) u.uhpmax = 10;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		if (how == GENOCIDED)
 			pline("Unfortunately you are still genocided...");
@@ -1668,7 +1670,7 @@ stellarisdone:
 
 		(void) adjattrib(A_CON, -1, TRUE, TRUE);
 		if(u.uhpmax <= 0) u.uhpmax = 10;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		if (how == GENOCIDED)
 			pline("Unfortunately you are still genocided...");
@@ -1701,7 +1703,7 @@ blackmarkdone:
 
 		(void) adjattrib(A_CON, -1, TRUE, TRUE);
 		if(u.uhpmax <= 0) u.uhpmax = 10;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		if (how == GENOCIDED)
 			pline("Unfortunately you are still genocided...");
@@ -1734,7 +1736,7 @@ tillmanndone:
 
 		(void) adjattrib(A_CON, -1, TRUE, TRUE);
 		if(u.uhpmax <= 0) u.uhpmax = 10;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		if (how == GENOCIDED)
 			pline("Unfortunately you are still genocided...");
@@ -1767,7 +1769,7 @@ postmandone:
 
 		(void) adjattrib(A_CON, -1, TRUE, TRUE);
 		if(u.uhpmax <= 0) u.uhpmax = 10;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		if (how == GENOCIDED)
 			pline("Unfortunately you are still genocided...");
@@ -1800,7 +1802,7 @@ bloblodone:
 
 		(void) adjattrib(A_CON, -1, TRUE, TRUE);
 		if(u.uhpmax <= 0) u.uhpmax = 10;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		if (how == GENOCIDED)
 			pline("Unfortunately you are still genocided...");
@@ -1833,7 +1835,7 @@ deathheaddone:
 
 		(void) adjattrib(A_CON, -1, TRUE, TRUE);
 		if(u.uhpmax <= 0) u.uhpmax = 10;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		if (how == GENOCIDED)
 			pline("Unfortunately you are still genocided...");
@@ -1879,7 +1881,7 @@ playgamedone:
 
 		(void) adjattrib(A_CON, -1, TRUE, TRUE);
 		if(u.uhpmax <= 0) u.uhpmax = 10;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		if (how == GENOCIDED)
 			pline("Unfortunately you are still genocided...");
@@ -1896,6 +1898,38 @@ playgamedone:
 		}
 	}
 gulpdone:
+
+	if (carryingarti(ART_GRIM_PEBBLE_OF_LAST_CHANCE) && !rn2(50) && u.uhp < 1 && how < GENOCIDED) {
+
+		pline("But wait...");
+		pline("You get another chance!");
+		if (how == CHOKING) You("vomit ...");
+		You_feel("much better!");
+
+		if (wanttodie) {
+			pline("Nyehehe-hehe-he, you would have lifesaved but you said you want your possessions identified! GAME OVER!");
+			goto grimpebbledone;
+		}
+
+		(void) adjattrib(A_CON, -1, TRUE, TRUE);
+		if(u.uhpmax <= 0) u.uhpmax = 10;	/* arbitrary */
+		savelife(how, FALSE);
+		u.lifesavepenalty++;
+		if (how == GENOCIDED)
+			pline("Unfortunately you are still genocided...");
+		else {
+
+			killer = 0;
+			killer_format = 0;
+#ifdef LIVELOGFILE
+			livelog_avert_death();
+#endif
+			u.youaredead = 0;
+
+			return;
+		}
+	}
+grimpebbledone:
 
 	if (carryingarti(ART_RUGGELUU_) && how < GENOCIDED) {
 
@@ -1925,7 +1959,7 @@ gulpdone:
 
 		(void) adjattrib(A_CON, -1, TRUE, TRUE);
 		if(u.uhpmax <= 0) u.uhpmax = 10;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		if (how == GENOCIDED)
 			pline("Unfortunately you are still genocided...");
@@ -1981,7 +2015,7 @@ ruggeldone:
 
 		(void) adjattrib(A_CON, -1, TRUE, TRUE);
 		if(u.uhpmax <= 0) u.uhpmax = 10;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		if (how == GENOCIDED)
 			pline("Unfortunately you are still genocided...");
@@ -2014,7 +2048,7 @@ thirddone:
 
 		(void) adjattrib(A_CON, -1, TRUE, TRUE);
 		if(u.uhpmax <= 0) u.uhpmax = 10;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		if (how == GENOCIDED)
 			pline("Unfortunately you are still genocided...");
@@ -2062,7 +2096,7 @@ versusinstadone:
 
 		(void) adjattrib(A_CON, -1, TRUE, TRUE);
 		if(u.uhpmax <= 0) u.uhpmax = 10;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		if (how == GENOCIDED)
 			pline("Unfortunately you are still genocided...");
@@ -2098,7 +2132,7 @@ gravestonedone:
 
 		(void) adjattrib(A_CON, -1, TRUE, TRUE);
 		if(u.uhpmax <= 0) u.uhpmax = 10;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		if (how == GENOCIDED)
 			pline("Unfortunately you are still genocided...");
@@ -2131,7 +2165,7 @@ disqualidone:
 
 		(void) adjattrib(A_CON, -1, TRUE, TRUE);
 		if(u.uhpmax <= 0) u.uhpmax = 10;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		if (how == GENOCIDED)
 			pline("Unfortunately you are still genocided...");
@@ -2164,7 +2198,7 @@ helmartidone:
 
 		(void) adjattrib(A_CON, -1, TRUE, TRUE);
 		if(u.uhpmax <= 0) u.uhpmax = 10;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		if (how == GENOCIDED)
 			pline("Unfortunately you are still genocided...");
@@ -2202,7 +2236,7 @@ helmsavingdone:
 
 			(void) adjattrib(A_CON, -1, TRUE, TRUE);
 			if(u.uhpmax <= 0) u.uhpmax = 10;	/* arbitrary */
-			savelife(how);
+			savelife(how, TRUE);
 			u.lifesavepenalty++;
 			if (how == GENOCIDED)
 				pline("Unfortunately you are still genocided...");
@@ -2235,7 +2269,7 @@ overshoedone:
 
 		(void) adjattrib(A_CON, -1, TRUE, TRUE);
 		if(u.uhpmax <= 0) u.uhpmax = 10;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		if (how == GENOCIDED)
 			pline("Unfortunately you are still genocided...");
@@ -2269,7 +2303,7 @@ implantdone:
 
 		(void) adjattrib(A_CON, -1, TRUE, TRUE);
 		if(u.uhpmax <= 0) u.uhpmax = 10;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		if (how == GENOCIDED)
 			pline("Unfortunately you are still genocided...");
@@ -2320,7 +2354,7 @@ implantdone2:
 
 		(void) adjattrib(A_CON, -1, TRUE, TRUE);
 		if(u.uhpmax <= 0) u.uhpmax = 10;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		u.lifesavepenalty++;
 		if (how == GENOCIDED)
 			pline("Unfortunately you are still genocided...");
@@ -2354,7 +2388,7 @@ omegadone:
 			    pline("You hit the 'exit' button to escape from the grave! There you are again, back from the dead...");
 			    if (uarmh && uarmh->oartifact == ART_BABY_JOYN_ME_IN_THERE) MenuBug |= FROMOUTSIDE;
 			    if(u.uhpmax <= 0) u.uhpmax = 1;	/* arbitrary */
-			    savelife(how);
+			    savelife(how, TRUE);
 			    killer = 0;
 			    killer_format = 0;
 
@@ -2424,7 +2458,7 @@ menunosedone:
 			    losexp("wendy's choice", TRUE, FALSE);
 			    pline("You made the conscious choice to rise from the dead!");
 			    if(u.uhpmax <= 0) u.uhpmax = 1;	/* arbitrary */
-			    savelife(how);
+			    savelife(how, TRUE);
 			    killer = 0;
 			    killer_format = 0;
 
@@ -2493,7 +2527,7 @@ wendydone:
 			    losexp("emergency rebooting", TRUE, FALSE);
 			    pline("You hit the 'exit' button to escape from the grave! There you are again, back from the dead...");
 			    if(u.uhpmax <= 0) u.uhpmax = 1;	/* arbitrary */
-			    savelife(how);
+			    savelife(how, TRUE);
 			    killer = 0;
 			    killer_format = 0;
 
@@ -2562,7 +2596,7 @@ emergencybootdone:
 			    losexp("Mr. High Heel", TRUE, FALSE);
 			    pline("You are the Mr. of high heels, and therefore don't die!");
 			    if(u.uhpmax <= 0) u.uhpmax = 1;	/* arbitrary */
-			    savelife(how);
+			    savelife(how, TRUE);
 			    killer = 0;
 			    killer_format = 0;
 
@@ -2631,7 +2665,7 @@ mrhighheeldone:
 			    losexp("totally stoned chiller", TRUE, FALSE);
 			    pline("You hit the 'exit' button to escape from the grave! There you are again, back from the dead...");
 			    if(u.uhpmax <= 0) u.uhpmax = 1;	/* arbitrary */
-			    savelife(how);
+			    savelife(how, TRUE);
 			    killer = 0;
 			    killer_format = 0;
 
@@ -2721,7 +2755,7 @@ perilousdone:
 			    losexp("Rodneyan resurrection", TRUE, FALSE);
 			    pline("You reappear in good health!");
 			    if(u.uhpmax <= 0) u.uhpmax = 1;	/* arbitrary */
-			    savelife(how);
+			    savelife(how, TRUE);
 			    killer = 0;
 			    killer_format = 0;
 
@@ -2788,7 +2822,7 @@ rodneydone:
 		pline("OK, so you don't %s.",
 			(how == CHOKING) ? "choke" : "die");
 		if(u.uhpmax <= 0) u.uhpmax = u.ulevel * 8;	/* arbitrary */
-		savelife(how);
+		savelife(how, TRUE);
 		killer = 0;
 		killer_format = 0;
 		u.youaredead = 0;
@@ -3113,7 +3147,7 @@ die:
 	      u.urexp -= 50L * (long)(deepest - 1);
 	      /* now do what is done when you refuse to die in explore mode */
 	      if (u.uhpmax <= 0) u.uhpmax = u.ulevel * 8;
-	      savelife(how);
+	      savelife(how, TRUE);
 	      killer = 0;
 	      killer_format = 0;
 	      vision_reset();
