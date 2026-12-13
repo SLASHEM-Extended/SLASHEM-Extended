@@ -7023,7 +7023,7 @@ aliasagain:
 
 		/* instead of trying to uncurse everything (which would make the effect scale with how much stuff you can cram into your inventory), a blessed
 		 * scroll will now allow you to do a target uncursing of a few choice items --Amy */
-		if (sobj->blessed) {
+		if (sobj->blessed && !confused) {
 			int cremovals = rnd(5);
 
 			register struct obj *secrem;
