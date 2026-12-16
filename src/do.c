@@ -2807,6 +2807,11 @@ rerollchaloc:
 
 		}
 
+		if (u.arti_carry_schroedingerpocket) {
+			if (rnd(5) > 2) badeffect();
+			else goodeffect();
+		}
+
 		if (isangbander || RngeAngband || (uarmc && itemhasappearance(uarmc, APP_ANGBAND_CLOAK)) ) { /* level feelings --Amy */
 
 			if (Aggravate_monster) {

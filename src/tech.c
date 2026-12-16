@@ -14613,6 +14613,7 @@ extrachargechoice:
 		}
 		if (timeoutamount >= 1 && (timeoutamount > rn2(1000))) use_skill(P_TECHNIQUES, 1);
 		u.cnd_techcount++;
+		if (u.arti_carry_stutterstone) u.tempstutterstone += 3;
 
 		if (uarmc && uarmc->oartifact == ART_EDNA_S_CALM) {
 			if (!uarmc->cursed) curse(uarmc);

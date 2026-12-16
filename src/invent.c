@@ -1341,6 +1341,16 @@ check_carried_stuff()
 	u.arti_carry_ticktocktrauma = FALSE;
 	u.arti_carry_thiloassholery = FALSE;
 	u.arti_carry_adwaodithhere = FALSE;
+	u.arti_carry_entropychip = FALSE;
+	u.arti_carry_wobblecore = FALSE;
+	u.arti_carry_schroedingerpocket = FALSE;
+	u.arti_carry_paradoxpebble = FALSE;
+	u.arti_carry_quantumgravel = FALSE;
+	u.arti_carry_glitchstoneminor = FALSE;
+	u.arti_carry_moonphasegravel = FALSE;
+	u.arti_carry_laughingbasalt = FALSE;
+	u.arti_carry_stutterstone = FALSE;
+	u.arti_carry_invertedomen = FALSE;
 
 	u.item_carry_femjewel1 = FALSE;
 	u.item_carry_femjewel2 = FALSE;
@@ -1983,6 +1993,16 @@ check_carried_stuff()
 		if (otmp->oartifact == ART_TICK_TOCK_TRAUMA) u.arti_carry_ticktocktrauma = TRUE;
 		if (otmp->oartifact == ART_THILO_S_ASSHOLERY) u.arti_carry_thiloassholery = TRUE;
 		if (otmp->oartifact == ART_ADWAODITH_S_HERECOME) u.arti_carry_adwaodithhere = TRUE;
+		if (otmp->oartifact == ART_ENTROPY_CHIP_OF_THE_UNFOCU) u.arti_carry_entropychip = TRUE;
+		if (otmp->oartifact == ART_WOBBLECORE_OF_SPATIAL_INDI) u.arti_carry_wobblecore = TRUE;
+		if (otmp->oartifact == ART_SCHROEDINGER_S_POCKET_STON) u.arti_carry_schroedingerpocket = TRUE;
+		if (otmp->oartifact == ART_PARADOX_PEBBLE_OF_TUESDAY) u.arti_carry_paradoxpebble = TRUE;
+		if (otmp->oartifact == ART_QUANTUM_GRAVEL_OF_ALMOST) u.arti_carry_quantumgravel = TRUE;
+		if (otmp->oartifact == ART_GLITCHSTONE_OF_MINOR_REALI) u.arti_carry_glitchstoneminor = TRUE;
+		if (otmp->oartifact == ART_MOONPHASE_GRAVEL) u.arti_carry_moonphasegravel = TRUE;
+		if (otmp->oartifact == ART_LAUGHING_BASALT_FRAGMENT) u.arti_carry_laughingbasalt = TRUE;
+		if (otmp->oartifact == ART_STUTTERSTONE_OF_DELAYED_CO) u.arti_carry_stutterstone = TRUE;
+		if (otmp->oartifact == ART_INVERTED_OMEN_ROCK) u.arti_carry_invertedomen = TRUE;
 
 		/* ensuring that feminism gems and nasty stones aren't checked more than once per turn either */
 
@@ -35793,6 +35813,30 @@ boolean obscurefirst; /* skip the screen that gives the item class description *
 					pline("Artifact specs: searching bonus and improved vision when carried. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'It darkens the world... but sharpens outlines.'"); break;
 				case ART_PEBBLE_OF_RELUCTANT_INSIGH:
 					pline("Artifact specs: very slightly improves your spellcasting chances when carried, and their memory lasts a tiny little bit longer. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'It does not want to help you. But it does.'"); break;
+				case ART_DICECARVED_SHALE_OF_IMPULS:
+					pline("Artifact specs: can be invoked to roll for a minor effect. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'It hums like it wants to roll.'"); break;
+				case ART_ENTROPY_CHIP_OF_THE_UNFOCU:
+					pline("Artifact specs: whenever you fire an elemental beam, there's a small chance for the element to be randomized. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Possibly dropped during a magical accident.'"); break;
+				case ART_WOBBLECORE_OF_SPATIAL_INDI:
+					pline("Artifact specs: boosts your AC by 3, but your movements will rarely go in the wrong direction and your projectiles also occasionally misfire. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'The air bends slightly around it.'"); break;
+				case ART_SCHROEDINGER_S_POCKET_STON:
+					pline("Artifact specs: whenever you enter a previously unvisited dungeon level, a random good or bad effect will happen. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'It is both cursed and blessed. Until observed.'"); break;
+				case ART_PARADOX_PEBBLE_OF_TUESDAY:
+					pline("Artifact specs: no explanation is provided, sorry. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'It feels slightly more powerful on days that are not Tuesday.'"); break;
+				case ART_QUANTUM_GRAVEL_OF_ALMOST:
+					pline("Artifact specs: healing effects may randomly either heal you by twice as much or heal your enemies instead. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'It never quite does what it says.'"); break;
+				case ART_GLITCHSTONE_OF_MINOR_REALI:
+					pline("Artifact specs: small chance for items to either spawn in higher quantities or not at all, and monsters rarely spawn in bigger amounts. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'It occasionally flickers.'"); break;
+				case ART_MOONPHASE_GRAVEL:
+					pline("Artifact specs: has a different effect depending on the current phase of the moon. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'It feels different each time you look at it.'"); break;
+				case ART_LAUGHING_BASALT_FRAGMENT:
+					pline("Artifact specs: boosts the power of critical hits, both yours and those of monsters. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'You swear it giggles when something goes wrong.'"); break;
+				case ART_STUTTERSTONE_OF_DELAYED_CO:
+					pline("Artifact specs: techniques have delayed extra effects. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'It does not believe in immediate feedback.'"); break;
+				case ART_CATASTROPHE_SEED_OF_THE_AM:
+					pline("Artifact specs: can be invoked to roll a random effect. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'This was a learning experience.'"); break;
+				case ART_INVERTED_OMEN_ROCK:
+					pline("Artifact specs: can invert good and bad effects sometimes. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Up feels wrong when holding it.'"); break;
 
 				default:
 					pline("Missing artifact description (this is a bug). Tell Amy about it, including the name of the artifact in question, so she can add it!"); break;

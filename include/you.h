@@ -860,6 +860,7 @@ struct you {
 	int temptohitmeleed20;	/* temporary +d20 melee to-hit */
 	int tempeclipseritegd;	/* temporary double melee/ranged damage; turns into the next effect once it ends */
 	int tempeclipseritebd;	/* temporary AIDS and inertia */
+	int tempstutterstone;	/* after 3 turns have passed, a random effect (can be good or bad) happens */
 
 	int tempnukaeffect;	/* temporary feminism trap effect that corresponds to a bottle of Nuka Cola */
 	int tempnukaefftype;	/* the type of temporary feminism trap effect for the above */
@@ -2685,6 +2686,17 @@ struct you {
 	boolean arti_carry_ticktocktrauma;
 	boolean arti_carry_thiloassholery;
 	boolean arti_carry_adwaodithhere;
+
+	boolean arti_carry_entropychip;
+	boolean arti_carry_wobblecore;
+	boolean arti_carry_schroedingerpocket;
+	boolean arti_carry_paradoxpebble;
+	boolean arti_carry_quantumgravel;
+	boolean arti_carry_glitchstoneminor;
+	boolean arti_carry_moonphasegravel;
+	boolean arti_carry_laughingbasalt;
+	boolean arti_carry_stutterstone;
+	boolean arti_carry_invertedomen;
 
 	boolean item_carry_femjewel1; /* these are for checking whether you have specific feminism gems in your inventory, keyword "marlena" */
 	boolean item_carry_femjewel2;

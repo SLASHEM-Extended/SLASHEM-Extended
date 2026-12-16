@@ -442,6 +442,16 @@ nh_timeout()
 		if (!u.tempeclipseritebd) You("feel less lethargic.");
 	}
 
+	if (u.tempstutterstone) {
+		u.tempstutterstone--;
+		if (u.tempstutterstone < 0) u.tempstutterstone = 0; /* fail safe */
+
+		if ((u.tempstutterstone % 3) == 0) {
+			if (rnd(5) > 2) badeffect();
+			else goodeffect();
+		}
+	}
+
 	if (u.tempithranel) {
 		u.tempithranel--;
 		if (u.tempithranel < 0) u.tempithranel = 0; /* fail safe */

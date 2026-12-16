@@ -1078,6 +1078,7 @@ rndcurse()			/* curse a few inventory items at random! */
 	}
 
 	if (isfriday) verymanyitems *= 2;
+	if (u.arti_carry_moonphasegravel && flags.moonphase == NEW_MOON) verymanyitems *= 2;
 	if (StrongAntimagic && verymanyitems > 1) verymanyitems /= 2;
 	if (StrongHalf_spell_damage && verymanyitems > 1) verymanyitems /= 2;
 

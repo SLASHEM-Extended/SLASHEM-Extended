@@ -8966,6 +8966,11 @@ newbossJANI:
 			}
 		}
 
+		if (!rn2(5000) && u.arti_carry_paradoxpebble) {
+			if (rn2(2)) statdrain(FALSE);
+			else adjattrib(rn2(A_MAX), 1, FALSE, TRUE);
+		}
+
 		if (uright && uright->otyp == RIN__G && !rn2(1000)) {
 			if (uright->spe < 0) {
 				drain_alla(abs(uright->spe));
@@ -23199,6 +23204,8 @@ timebasedlowerchance()
 	if (u.temptimebasefail75 && rn2(4)) return FALSE;
 
 	if (u.arti_carry_obsidianfleck && rn2(2)) return FALSE;
+
+	if (u.arti_carry_glitchstoneminor && !rn2(20)) return FALSE;
 
 	if (u.vorpalitytempt) { /* serves you right for abusing an obviously OP item instead of realizing what variant you're playing! */
 		if (u.vorpalitytempt > rn2(100)) return FALSE;

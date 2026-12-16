@@ -2074,6 +2074,7 @@ int thrown;
 	if (obj->otyp == FLIMSY_DART) {
 		if (!rn2(7)) misfire = TRUE;
 	}
+	if (u.arti_carry_wobblecore && !rn2(20)) misfire = TRUE;
 	if (ACURR(A_DEX) == 1) {
 		if (!rn2(7)) misfire = TRUE;
 	}

@@ -10498,6 +10498,13 @@ register int dx,dy;
     struct monst *mblamed = m_at(sx, sy);	/* Apparent aggressor */
     int spell_type = 0;
 
+    if (u.arti_carry_entropychip && !rn2(20)) {
+	if (type >= 0 && type <= 9) type = 0 + rn2(10);
+	if (type >= 10 && type <= 19) type = 10 + rn2(10);
+	if (type >= 20 && type <= 29) type = 20 + rn2(10);
+	if (type >= 30 && type <= 39) type = 30 + rn2(10);
+    }
+
       /* LSZ/WWA The Wizard Patch July 96
        * If its a Hero Spell then get its SPE_TYPE
        */

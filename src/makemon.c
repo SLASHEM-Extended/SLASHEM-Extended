@@ -30137,6 +30137,10 @@ register int	mmflags;
 	    }
 	}
 
+	if (u.arti_carry_glitchstoneminor && !rn2(100) && allow_special && mndx != PM_SHOPKEEPER && mndx != PM_MASTER_SHOPKEEPER && mndx != PM_EXPERIENCED_SHOPKEEPER && mndx != PM_EXCEPTIONAL_SHOPKEEPER && mndx != PM_ELITE_SHOPKEEPER && mndx != PM_BLACK_MARKETEER && mndx != PM_ALIGNED_PRIEST && mndx != PM_MASTER_PRIEST && mndx != PM_EXPERIENCED_PRIEST && mndx != PM_EXCEPTIONAL_PRIEST && mndx != PM_ELITE_PRIEST && mndx != PM_HIGH_PRIEST && mndx != PM_DNETHACK_ELDER_PRIEST_TM_ && mndx != PM_GUARD && mndx != PM_MASTER_GUARD && mndx != PM_EXPERIENCED_GUARD && mndx != PM_EXCEPTIONAL_GUARD && mndx != PM_ELITE_GUARD && mndx != PM_CROUPIER && mndx != PM_MASTER_CROUPIER && mndx != PM_EXPERIENCED_CROUPIER && mndx != PM_EXCEPTIONAL_CROUPIER && mndx != PM_ELITE_CROUPIER && mndx != quest_info(MS_NEMESIS) ) {
+		m_initsgrp(mtmp, mtmp->mx, mtmp->my);
+	}
+
 	if (allow_minvent) {
 	    if(is_armed(ptr))
 		m_initweap(mtmp);	/* equip with weapons / armor */

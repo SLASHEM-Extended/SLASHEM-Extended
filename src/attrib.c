@@ -3772,6 +3772,7 @@ int x;
 		if (x == A_WIS && uwep && uwep->oartifact == ART_HOLY_RANCE) tmp += 6;
 		if (x == A_WIS && uarmh && uarmh->oartifact == ART_CAP_OF_THENGEL) tmp += 3;
 		if (x == A_INT && Race_if(PM_MAZIN)) tmp += 2;
+		if (u.arti_carry_moonphasegravel && flags.moonphase >= 5 && flags.moonphase <= 7) tmp += 1;
 		if (x == A_INT && carryingarti(ART_ARE_YOU_SO_UNABLE_)) tmp += 2;
 		if (x == A_INT && carryingarti(ART_HAHAHA_NOW_YOU_NEED_TO_BE_)) tmp += 2;
 		if (x == A_INT && ublindf && ublindf->oartifact == ART_BERIT_S_SAGE) tmp += 10;

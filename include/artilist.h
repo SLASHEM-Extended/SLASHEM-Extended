@@ -28839,6 +28839,54 @@ A("Pebble of Reluctant Insight",				HIGHLEVEL_STONE, /* 1% better spellcasting c
 	(SPFX_RESTR|SPFX_EVIL), 0, 0,
 	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 2000L ),
 
+A("Dicecarved Shale of Impulse",				BUTTERFINGER_STONE, /* invoke will roll one of the following effects at random: teleport player, reset HP to full, teleport to first monster in the monster list, summon familiar, summon monster or fire explosion centered on the player */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 2500L ),
+
+A("Entropy Chip of the Unfocused Archmage",				MISCASTING_STONE, /* if you fire a beam, there's a 5% chance that the element is randomized */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 5000L ),
+
+A("Wobblecore of Spatial Indifference",				DEPROVEMENT_STONE, /* +3 AC, 1% chance that your movement goes in a random direction, 5% chance for your projectiles to misfire */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 1000L ),
+
+A("Schroedinger's Pocket Stone",				EGOSTONE, /* whenever you enter a previously unvisited dungeon level, there is either a good (40%) or bad (60%) effect */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 2000L ),
+
+A("Paradox Pebble of Tuesday",				DROPBUG_STONE, /* 1 in 5000 chance per turn to either increase or decrease a random stat (the decrease is permanent) and the description intentionally doesn't mention any of that */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 3000L ),
+
+A("Quantum Gravel of Almost",				REBEL_STONE, /* healup effects have 30% chance to heal twice as much and 30% chance to not heal you at all; in the latter case, hostile monsters in a 7x7 area around you are healed instead */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 2000L ),
+
+A("Glitchstone of Minor Reality Errors",				SCREW_STONE, /* 1% chance that an item which can have its quantity increased will have double the normal quantity (mkobj.c); 5% chance for timebasedlowerchance to unconditionally not create an item; 1% chance for monsters to spawn in larger groups */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 1000L ),
+
+A("Moonphase Gravel",				PETHATE_STONE, /* waxing moon: +2 AC; full moon: you have in- and extrinsic speed; waning moon: +1 INT and WIS; new moon: if the curse items effect triggers, it curses twice as many items */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 5000L ),
+
+A("Laughing Basalt Fragment",				SCALING_STONE, /* critical hits deal double the normal critical hit damage, but enemies have a 10% chance of dealing double damage to you with their attacks */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 2500L ),
+
+A("Stutterstone of Delayed Consequences",				COLORSHIFT_STONE, /* whenever you use a technique, a 3-turn timer is set and if that runs out, there's a random good (40%) or bad (60%) effect */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 1000L ),
+
+A("Catastrophe Seed of the Amateur Sorcerer",				DARKMODE_STONE, /* invoke rolls one of the following effects at random: fire explosion on the position of the first monster in the monster list; fire explosion on the player; +rn1(500,500) gold; summon 3-5 frenzied monsters around the player; time stop for 2-5 turns; replicate the effect of reading a scare monster scroll */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 10000L ),
+
+A("Inverted Omen Rock",				STATCREASE_STONE, /* good effects have a 20% chance to become bad effects, while bad effects have a 10% chance to become good effects */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 1500L ),
+
 /* place new artifacts above this, and NOGEN or otherwise "special" artifacts below --Amy */
 
 A("Wendyhole",				BOULDER, /* 1 in 10000 randomly generated boulders should be this; if you push it, the boulder farts */

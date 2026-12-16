@@ -8886,6 +8886,99 @@ chargingchoice:
 			break;
 		}
 
+		if (obj->oartifact == ART_DICECARVED_SHALE_OF_IMPULS) {
+			switch (rnd(6)) {
+				case 1:
+				default:
+					tele();
+					break;
+				case 2:
+					u.uhp = u.uhpmax;
+					if (Upolyd) u.mh = u.mhmax;
+					You_feel("restored to health!");
+					flags.botl = TRUE;
+					break;
+				case 3:
+					castspecificspell(SPE_TRACKER);
+					break;
+				case 4:
+					(void) make_familiar((struct obj *)0, u.ux, u.uy, FALSE, FALSE);
+					break;
+				case 5:
+					(void) makemon((struct permonst *)0, u.ux, u.uy, 0);
+					break;
+				case 6:
+					castspecificspell(SPE_FIRE);
+					break;
+			}
+
+			break;
+		}
+
+		if (obj->oartifact == ART_CATASTROPHE_SEED_OF_THE_AM) {
+			switch (rnd(6)) {
+				case 1:
+				default:
+					{
+						register struct monst *nexusmon;
+						for(nexusmon = fmon; nexusmon; nexusmon = nexusmon->nmon) {
+							if (nexusmon) break;
+						}
+
+						if (!nexusmon) {
+							pline("Apparently, the effect fizzled.");
+							break;
+						}
+
+						You_hear("an explosion!");
+						explode(nexusmon->mx, nexusmon->my, ZT_SPELL(ZT_FIRE), 5, SCROLL_CLASS, EXPL_FIERY);
+					}
+
+					break;
+				case 2:
+					castspecificspell(SPE_FIRE);
+					break;
+				case 3:
+					u.ugold += rn1(500,500);
+					pline(FunnyHallu ? "Bribe money! Yay!" : "Your budget is extended!");
+					flags.botl = TRUE;
+					break;
+				case 4:
+					(void) makemon((struct permonst *)0, u.ux, u.uy, MM_XFRENZIED);
+					(void) makemon((struct permonst *)0, u.ux, u.uy, MM_XFRENZIED);
+					(void) makemon((struct permonst *)0, u.ux, u.uy, MM_XFRENZIED);
+					if (rn2(3)) (void) makemon((struct permonst *)0, u.ux, u.uy, MM_XFRENZIED);
+					if (!rn2(4)) (void) makemon((struct permonst *)0, u.ux, u.uy, MM_XFRENZIED);
+					break;
+				case 5:
+					pline((Role_if(PM_SAMURAI) || Role_if(PM_NINJA)) ? "Jikan ga teishi shimashita." : "Time has stopped.");
+					TimeStopped += (1 + rnd(4));
+					break;
+				case 6:
+					{
+						register int ct = 0;
+						register struct monst *mtmp;
+
+						for(mtmp = fmon; mtmp; mtmp = mtmp->nmon) {
+						    if (DEADMONSTER(mtmp)) continue;
+						    if (distu(mtmp->mx,mtmp->my) > 100) continue;
+						    if(cansee(mtmp->mx,mtmp->my)) {
+							monflee(mtmp, rnd(10), FALSE, FALSE, FALSE);
+							if(!mtmp->mtame) ct++;	/* pets don't laugh at you */
+						    }
+						}
+						if(!ct)
+						      You_hear("maniacal laughter in the distance.");
+						else 
+							You_hear("maniacal laughter close by.");
+
+					}
+					break;
+
+			}
+			break;
+		}
+
 		if (obj->oartifact == ART_YOUR_BLACK_HAND) {
 			use_temporary_tech(T_DRAINING_PUNCH);
 			break;

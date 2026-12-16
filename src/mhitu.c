@@ -20144,6 +20144,8 @@ register int n;
 	if (uamul && uamul->otyp == AMULET_OF_VULNERABILITY) n *= rnd(4);
 	if (RngeFrailness) n = n * 2;
 
+	if (u.arti_carry_laughingbasalt && !rn2(10)) n *= 2;
+
 	if (Race_if(PM_SHELL) && !Upolyd && n > 1) n /= 2;
 
 	if (u.martialstyle == MARTIALSTYLE_SILAT && !rn2(5) && !uwep && (!u.twoweap || !uswapwep) && n > 1) n /= 2;

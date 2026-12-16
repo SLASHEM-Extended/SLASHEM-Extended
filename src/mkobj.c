@@ -863,6 +863,8 @@ struct obj *box;
 
 			}
 
+			if (u.arti_carry_glitchstoneminor && !rn2(100)) otmp->quan *= 2;
+
 			if (uimplant && uimplant->oartifact == ART_SCROOGE_S_MONEY_MEMORY) {
 				otmp->quan *= 2;
 				if (powerfulimplants()) otmp->quan *= 2;
@@ -2799,6 +2801,8 @@ boolean shopinit;
 
 		if (otmp->otyp == MINI_NUKE) otmp->quan = 1;
 
+		if (u.arti_carry_glitchstoneminor && !rn2(100)) otmp->quan *= 2;
+
 		if (uarmc && uarmc->oartifact == ART_ARABELLA_S_WEAPON_STORAGE && (is_ammo(otmp) || is_missile(otmp) || is_grenade(otmp)) ) otmp->quan *= 2;
 
 		/* In Soviet Russia, it's completely unthinkable to find a stack of more than the standard rn1(12,12) arrows.
@@ -3027,6 +3031,8 @@ boolean shopinit;
 			otmp->quan += rnd(otmp->quan);
 		}
 
+		if (u.arti_carry_glitchstoneminor && !rn2(100)) otmp->quan *= 2;
+
 		blessorcurse_on_creation(otmp, 10);
 		break;
 	    case APPLE:
@@ -3055,6 +3061,8 @@ boolean shopinit;
 		if (uarmc && uarmc->oartifact == ART_GOODFOOD && !rn2(3) ) {
 			otmp->quan += rnd(otmp->quan);
 		}
+
+		if (u.arti_carry_glitchstoneminor && !rn2(100)) otmp->quan *= 2;
 
 		blessorcurse_on_creation(otmp, 10);
 		break;
@@ -3188,6 +3196,8 @@ boolean shopinit;
 			otmp->quan += rnd(otmp->quan);
 		}
 
+		if (u.arti_carry_glitchstoneminor && !rn2(100)) otmp->quan *= 2;
+
 		if(!rn2(ishaxor ? 4 : 8)) {
 			otmp->spe = rne(Race_if(PM_LISTENER) ? 3 : 2);
 			if (rn2(2)) otmp->blessed = rn2(2);
@@ -3313,6 +3323,9 @@ boolean shopinit;
 						if (!rn2(20)) otmp->quan += rnz(otmp->quan + 3);
 						if (!rn2(50)) otmp->quan += rnz( rnd( (otmp->quan * 2) + 3) );
 					}
+
+					if (u.arti_carry_glitchstoneminor && !rn2(100)) otmp->quan *= 2;
+
 					blessorcurse_on_creation(otmp, 5);
 					break;
 	        case TORCH:	        otmp->spe = 0;
@@ -3342,6 +3355,9 @@ boolean shopinit;
 						if (!rn2(20)) otmp->quan += rnz(otmp->quan + 3);
 						if (!rn2(50)) otmp->quan += rnz( rnd( (otmp->quan * 2) + 3) );
 					}
+
+					if (u.arti_carry_glitchstoneminor && !rn2(100)) otmp->quan *= 2;
+
 					blessorcurse_on_creation(otmp, 5);
 					break;
 		case BRASS_LANTERN:
@@ -3960,6 +3976,8 @@ boolean shopinit;
 			otmp->quan += rnd(otmp->quan);
 		}
 
+		if (u.arti_carry_glitchstoneminor && !rn2(100)) otmp->quan *= 2;
+
 		if (!rn2(achieve.get_amulet ? 100 : 400)) otmp->oerodeproof = 1;
 		if (!rn2(400)) {
 			if (!rn2(3)) otmp->oeroded = rnd(3);
@@ -4151,6 +4169,8 @@ boolean shopinit;
 			if (!rn2(20)) otmp->quan += rnz(otmp->quan + 3);
 			if (!rn2(50)) otmp->quan += rnz( rnd( (otmp->quan * 2) + 3) );
 		}
+
+		if (u.arti_carry_glitchstoneminor && !rn2(100)) otmp->quan *= 2;
 
 		if (powerfulimplants() && uimplant && uimplant->oartifact == ART_CRANIAL_PRISM_OF_MERLIN && (let == SCROLL_CLASS) ) {
 			otmp->known = otmp->bknown = otmp->rknown = otmp->dknown = TRUE;

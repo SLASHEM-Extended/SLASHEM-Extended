@@ -2545,7 +2545,7 @@ playerextrinsicspeed()
 	if ( (uarmf && uarmf->oartifact == ART_HERMES_S_SANDALS) || (uarmf && uarmf->oartifact == ART_BRIGHT_AURORA) || (uarmf && uarmf->oartifact == ART_FENG_HUO_LUN) || (uwep && uwep->oartifact == ART_HEAVY_CROSSBOW_OF_ETERNITY) || (uarmf && uarmf->oartifact == ART_FIGHTBOOST) || (uwep && uwep->oartifact == ART_TURNINGIKE) || (uwep && uwep->oartifact == ART_DAEMEL) || autismringcheck(ART_CERBERUS_BAND) || (uarm && uarm->oartifact == ART_NATAS_IS_BACK) || autismringcheck(ART_GOD_STAT) || (uarm && uarm->oartifact == ART_AGILITATE) || (uwep && uwep->oartifact == ART_HECTIC_OH_YEAH) ) return TRUE;
 	if ( (uarmg && uarmg->oartifact == ART_TSUNAMI_FISTS) || (uarm && uarm->oartifact == ART_FOR_ONCE_MOVING_SWIFTLY) || (uarm && uarm->oartifact == ART_GO_MIEFTLY_THEN_QUEUE__DAE) || autismringcheck(ART_WILDFIST) || (uarm && uarm->oartifact == ART_GAYIFIED) || (uwep && uwep->oartifact == ART_UNIQUE_WIND_BOW) || (uwep && uwep->oartifact == ART_BOW_SURROUNDED_BY_WIND) || (uwep && uwep->oartifact == ART_PLANTAR_NO) || (uwep && uwep->oartifact == ART_EORLINGAS) || (uarmg && uarmg->oartifact == ART_ELARA_S_AGILITY) || (uamul && uamul->oartifact == ART_HUMBLE_STUMBLE) || (uarmh && uarmh->oartifact == ART_VIGERIUN_) || (uamul && uamul->oartifact == ART_COMPLETELY_PUMPED) || (uamul && uamul->oartifact == ART_GREETINGS_FROM_EVI) || (uarmc && uarmc->oartifact == ART_JENNELLE_S_IMMEDIATIVITY) || (uarms && uarms->oartifact == ART_MOVERET) || (uarmc && uarmc->oartifact == ART_PHEWHAUNCH) || (uarm && uarm->oartifact == ART_SPEEDSTERSUIT) ) return TRUE;
 	if ( (youmonst.data->msound == MS_ARMORER && !Upolyd && (u.uhp < (u.uhpmax / 3))) || (youmonst.data->msound == MS_ARMORER && Upolyd && (u.mh < (u.mhmax / 3))) ) return TRUE;
-	if ( (uchain && uchain->oartifact == ART_JORMUNGANDR_S_COIL) || (uimplant && uimplant->oartifact == ART_GIULY_AH) || (uarm && uarm->oartifact == ART_MOTA_ROLA) || u.tempveryfastspeed || (uarmc && uarmc->oartifact == ART_CLARA_S_WINDCLOAK) || bmwride(ART_KERSTIN_S_PROJECTION_LEAD) || (uarmc && uarmc->oartifact == ART_HUNTING_TIME_HINT) || (uarmf && uarmf->oartifact == ART_ADHS_DIAGNOSIS) || (uarmg && uarmg->oartifact == ART_GLENNIS_DOWNS) || (uamul && uamul->oartifact == ART_ADELAIDE_S_RACING) || bmwride(ART_MARLOWE_S_CAMEL) || (uarmf && uarmf->oartifact == ART_MAREN_S_GALE_BOOTS) || autismringcheck(ART_TANGO_ALPHA_BRAVO) || (uarmf && uarmf->oartifact == ART_DARIUS_S_STORMWALKERS) || u.arti_carry_formeitalways || u.arti_carry_unstoprunner || (uwep && uwep->oartifact == ART_PIPPA_S_URGE) ) return TRUE;
+	if ( (uchain && uchain->oartifact == ART_JORMUNGANDR_S_COIL) || (uimplant && uimplant->oartifact == ART_GIULY_AH) || (uarm && uarm->oartifact == ART_MOTA_ROLA) || u.tempveryfastspeed || (uarmc && uarmc->oartifact == ART_CLARA_S_WINDCLOAK) || bmwride(ART_KERSTIN_S_PROJECTION_LEAD) || (uarmc && uarmc->oartifact == ART_HUNTING_TIME_HINT) || (uarmf && uarmf->oartifact == ART_ADHS_DIAGNOSIS) || (uarmg && uarmg->oartifact == ART_GLENNIS_DOWNS) || (uamul && uamul->oartifact == ART_ADELAIDE_S_RACING) || bmwride(ART_MARLOWE_S_CAMEL) || (uarmf && uarmf->oartifact == ART_MAREN_S_GALE_BOOTS) || autismringcheck(ART_TANGO_ALPHA_BRAVO) || (uarmf && uarmf->oartifact == ART_DARIUS_S_STORMWALKERS) || u.arti_carry_formeitalways || (u.arti_carry_moonphasegravel && flags.moonphase == FULL_MOON) || u.arti_carry_unstoprunner || (uwep && uwep->oartifact == ART_PIPPA_S_URGE) ) return TRUE;
 
 	return FALSE;
 }
@@ -2932,8 +2932,11 @@ devil_misbehavior()
 
 void
 badeffect()
-
 {
+	if (u.arti_carry_invertedomen && !rn2(10)) {
+		goodeffect();
+		return;
+	}
 
 	if (ReallyBadTrapEffect || u.uprops[REALLY_BAD_TRAP_EFFECT].extrinsic || Race_if(PM_ARTIFINDER) || have_reallybadstone()) {
 		/* turns bad effects into really bad ones, so we're calling reallybadeffect() and returning --Amy */
@@ -5956,6 +5959,11 @@ newoffmonX:
 void
 goodeffect()
 {
+	if (u.arti_carry_invertedomen && !rn2(5)) {
+		badeffect();
+		return;
+	}
+
 	if (isfriday && !rn2(5)) return;
 
 	u.cnd_goodeffectcount++;
@@ -16696,6 +16704,29 @@ healup(nhp, nxtra, curesick, cureblind)
 	if (u.gravestonebreath > 0) {
 		nhp *= 7;
 		nhp /= (9 + u.gravestonebreath);
+	}
+
+	if (u.arti_carry_quantumgravel) {
+		int quantumroll = rnd(10);
+		if (quantumroll < 4) {
+			nhp *= 2;
+		} else if (quantumroll < 7) {
+
+			register struct monst *nexusmon;
+			int i, j, bd = 3;
+
+			for(i = -bd; i <= bd; i++) for(j = -bd; j <= bd; j++) {
+				if (!isok(u.ux + i, u.uy + j)) continue;
+				if ((nexusmon = m_at(u.ux + i, u.uy + j)) != 0) {
+					if (DEADMONSTER(nexusmon)) continue;
+					nexusmon->mhp += nhp;
+					if (nexusmon->mhp > nexusmon->mhpmax) nexusmon->mhp = nexusmon->mhpmax;
+					pline("%s seems healthier.", Monnam(nexusmon));
+				}
+			}
+
+			return;
+		}
 	}
 
 	if (nhp) {

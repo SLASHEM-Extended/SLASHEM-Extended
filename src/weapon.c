@@ -2860,7 +2860,9 @@ struct monst *mon;
 	if (willcriticalhit) {
 		pline("Critical hit!");
 		u.cnd_criticalcount++;
-		tmp *= 2;
+
+		if (u.arti_carry_laughingbasalt) tmp *= 3;
+		else tmp *= 2;
 	}
 
 	if (otmp && otmp->enchantment == WEAPEGO_SHARP) {
