@@ -8179,6 +8179,7 @@ find_ac()
 	if (uarmh && uarmh->oartifact == ART_COLONEL_BASTARD_S_BALLISTI) uac -= 2;
 	if (uarmh && uarmh->oartifact == ART_SARAH_S_AWE_INVITATION) uac -= 5;
 	if (uarm && uarm->oartifact == ART_THA_WALL) uac -= 9;
+	if (u.arti_carry_solitudegravel && ((moves - u.lastchattime) > 5000) ) uac -= 10;
 	if (u.arti_carry_moonphasegravel && flags.moonphase >= 1 && flags.moonphase <= 3) uac -= 2;
 	if (u.arti_carry_wobblecore) uac -= 3;
 	if (u.arti_carry_veinstonepulse) uac -= 1;

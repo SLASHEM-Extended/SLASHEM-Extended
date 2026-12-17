@@ -452,6 +452,18 @@ nh_timeout()
 		}
 	}
 
+	if (u.tempdebtlifesave) {
+		u.tempdebtlifesave--;
+		if (u.tempdebtlifesave < 0) u.tempdebtlifesave = 0; /* fail safe */
+
+		if (u.tempdebtlifesave == 0 && u.tempdebtamount > 0) {
+			pline("Suddenly, the pain overwhelms you with full force.");
+			losehp(u.tempdebtamount, "a delayed death mechanic", KILLED_BY);
+			u.tempdebtamount = 0;
+		}
+
+	}
+
 	if (u.tempithranel) {
 		u.tempithranel--;
 		if (u.tempithranel < 0) u.tempithranel = 0; /* fail safe */
@@ -728,8 +740,15 @@ nh_timeout()
 	if (PlayerBleeds && !(u.uinvulnerable)) {
 		int bleedingdamage = 1;
 		if (PlayerBleeds > 4) bleedingdamage = rnd(PlayerBleeds / 5);
+		if (u.arti_carry_accelshard) bleedingdamage *= 2;
 		losehp(bleedingdamage, (PlayerBleeds > 100) ? "a hemorrhage" : (PlayerBleeds > 50) ? "profuse bleedout" : "bleedout", KILLED_BY);
-		if (!rn2(10)) pline((PlayerBleeds > 100) ? "You're squirting blood everywhere!" : (PlayerBleeds > 50) ? "You're bleeding severely!" : "You're bleeding!");
+		if (!rn2(10)) {
+			if (FunnyHallu) {
+				pline((PlayerBleeds > 100) ? "Wow, what a funny pink fountain, and it's coming straight out of your body!" : (PlayerBleeds > 50) ? "A lot of pink liquid flows out of your body!" : "Pink liquid seeps from your body!");
+			} else {
+				pline((PlayerBleeds > 100) ? "You're squirting blood everywhere!" : (PlayerBleeds > 50) ? "You're bleeding severely!" : "You're bleeding!");
+			}
+		}
 		if (bleedingdamage > 1) {
 
 			/* bad luck makes your wounds heal more slowly --Amy */
@@ -1463,6 +1482,20 @@ nh_timeout()
 
 	    for (t = ftrap; t != 0; t = t->ntrap) {
 		if (t && !rn2(1000) && !t->tseen && (t->trapdiff < rnd(150)) && !t->hiddentrap) {
+			t->tseen = 1;
+			u.cnd_traprevealcount++;
+			map_trap(t, TRUE);
+		}
+	    }
+
+	}
+
+	if (u.arti_carry_whisperslate) {
+
+	    struct trap *t;
+
+	    for (t = ftrap; t != 0; t = t->ntrap) {
+		if (t && !rn2(500) && !t->tseen && (t->trapdiff < rnd(150)) && !t->hiddentrap) {
 			t->tseen = 1;
 			u.cnd_traprevealcount++;
 			map_trap(t, TRUE);

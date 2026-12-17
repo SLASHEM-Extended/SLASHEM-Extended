@@ -862,8 +862,13 @@ struct you {
 	int tempeclipseritebd;	/* temporary AIDS and inertia */
 	int tempstutterstone;	/* after 3 turns have passed, a random effect (can be good or bad) happens */
 
+	int tempdebtlifesave;	/* after 5 turns have passed, you take damage */
+	int tempdebtamount;	/* amount of damage to take by the above */
+
 	int tempnukaeffect;	/* temporary feminism trap effect that corresponds to a bottle of Nuka Cola */
 	int tempnukaefftype;	/* the type of temporary feminism trap effect for the above */
+
+	int lastchattime;		/* turn on which you last used #chat, for solitude gravel artifact */
 
 	int trilightningdelay;	/* for tri-delay lightning artifact: performs certain techs at certain timeouts */
 
@@ -2041,6 +2046,9 @@ struct you {
 	int dachacombostrike;
 	boolean dachacomboactive;
 
+	int momentumcombostrike;
+	boolean momentumcomboactive;
+
 	int booyacombostrike;
 	boolean booyacomboactive;
 
@@ -2697,6 +2705,32 @@ struct you {
 	boolean arti_carry_laughingbasalt;
 	boolean arti_carry_stutterstone;
 	boolean arti_carry_invertedomen;
+
+	boolean arti_carry_greatermagicresister;
+	boolean arti_carry_bloodcountpebble;
+	boolean arti_carry_speedupresel;
+	boolean arti_carry_whisperslate;
+	boolean arti_carry_hoarderflint;
+	boolean arti_carry_paranoiapebble;
+	boolean arti_carry_solitudegravel;
+	boolean arti_carry_narrativedrift;
+	boolean arti_carry_hourglasschip;
+	boolean arti_carry_fogcore;
+	boolean arti_carry_suddenagedust;
+	boolean arti_carry_futureecho;
+	boolean arti_carry_socialmaskstone;
+	boolean arti_carry_momentumshale;
+	boolean arti_carry_chronosplinter;
+	boolean arti_carry_accelshard;
+	boolean arti_carry_antishockrock;
+	boolean arti_carry_echoheart;
+	boolean arti_carry_specialowiz;
+	boolean arti_carry_stasisgravel;
+	boolean arti_carry_watcherfragment;
+	boolean arti_carry_doubtstone;
+	boolean arti_carry_cowardcrag;
+	boolean arti_carry_mirrorshard;
+	boolean arti_carry_obsessioncore;
 
 	boolean item_carry_femjewel1; /* these are for checking whether you have specific feminism gems in your inventory, keyword "marlena" */
 	boolean item_carry_femjewel2;

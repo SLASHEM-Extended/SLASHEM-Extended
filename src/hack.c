@@ -4859,6 +4859,16 @@ maybe_wail()
     if (u.uhp == 1) {
 	u.cnd_bansheecount++;
 
+	if (u.arti_carry_cowardcrag) {
+		if (u.uhpmax > 1) u.uhpmax--;
+		if (u.uhp > u.uhpmax) u.uhp = u.uhpmax;
+		if (Upolyd) {
+			if (u.mhmax > 1) u.mhmax--;
+			if (u.mh > u.mhmax) u.mh = u.mhmax;
+		}
+		use_temporary_tech(T_BLINK);
+	}
+
 	if (uarm && uarm->oartifact == ART_FUCK_UGGHH_THAT_S_HEAVY_) {
 		buzz(23, 10, u.ux, u.uy, -1, 0);
 		buzz(23, 10, u.ux, u.uy, 1, 0);
@@ -4897,6 +4907,16 @@ maybe_wail()
 	}
     } else {
 	u.cnd_cwnannwncount++;
+
+	if (u.arti_carry_cowardcrag) {
+		if (u.uhpmax > 1) u.uhpmax--;
+		if (u.uhp > u.uhpmax) u.uhp = u.uhpmax;
+		if (Upolyd) {
+			if (u.mhmax > 1) u.mhmax--;
+			if (u.mh > u.mhmax) u.mh = u.mhmax;
+		}
+		use_temporary_tech(T_BLINK);
+	}
 
 	if (uarm && uarm->oartifact == ART_FUCK_UGGHH_THAT_S_HEAVY_) {
 		buzz(21, 6, u.ux, u.uy, -1, 0);

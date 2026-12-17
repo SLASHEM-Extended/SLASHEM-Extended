@@ -5479,6 +5479,12 @@ int x, y;
 	if (powerfulimplants() && uimplant && uimplant->oartifact == ART_LAURENA_S_ALTERNATIVE) amount += amtdbl;
 	if (uarmg && uarmg->oartifact == ART_HOBART_THE_GOLDEN) amount += (amtdbl * 2);
 
+	if (u.arti_carry_hoarderflint) {
+		if (u.uac < -80) amount += amtdbl;
+		else if (u.uac < -50) amount += (amtdbl / 2);
+		else if (u.uac < -20) amount += (amtdbl / 5);
+	}
+
 	if (RngeWealth) { /* 2.5 times as much gold on average --Amy */
 		if (rn2(3)) amount += (amtdbl * rnd(2));
 	}

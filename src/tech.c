@@ -14658,13 +14658,13 @@ extrachargechoice:
 
 	if (!u.temptechhack) { /* don't try to set a timeout for the temp tech! --Amy */
 
-        if (!can_limitbreak())
-	    techtout(tech_no) = (t_timeout * (100 - min(techlevX(tech_no), 50)) / 100);
-	  else if (!rn2(3))
-	    techtout(tech_no) = (t_timeout * (100 - min(techlevX(tech_no), 50)) / 300);
-	  else if (!rn2(2))
-	    techtout(tech_no) = (t_timeout * (100 - min(techlevX(tech_no), 50)) / 1000);
-	/* limit break can be used for endless exploits, so this fix was urgently necessary... --Amy */
+		if (!can_limitbreak())
+			techtout(tech_no) = (t_timeout * (100 - min(techlevX(tech_no), 50)) / 100);
+		else if (!rn2(3))
+			techtout(tech_no) = (t_timeout * (100 - min(techlevX(tech_no), 50)) / 300);
+		else if (!rn2(2))
+			techtout(tech_no) = (t_timeout * (100 - min(techlevX(tech_no), 50)) / 1000);
+		/* limit break can be used for endless exploits, so this fix was urgently necessary... --Amy */
 
 		if (uimplant && uimplant->oartifact == ART_EARCLIP_OF_BEOWULF) techtout(tech_no) *= 2;
 
@@ -14673,6 +14673,10 @@ extrachargechoice:
 		if (RngeTechReuse && techtout(tech_no) > 1) { /* 10% reduction --Amy */
 			techtout(tech_no) *= 9;
 			techtout(tech_no) /= 10;
+		}
+
+		if (u.arti_carry_hourglasschip && techtout(tech_no) > 1) {
+			techtout(tech_no) /= 2;
 		}
 
 		if (u.emynluincomplete && techtout(tech_no) > 99) { /* 2% reduction --Amy */
@@ -15111,6 +15115,10 @@ tech_timeout()
 			techtout(i)--;
 		    }
 		    if (uarmc && uarmc->oartifact == ART_ARTIFICIAL_FAKE_DIFFICULTY && techtout(i) > 0) {
+			if (techtout(i) == 1) pline("Your %s technique is ready to be used!", techname(i));
+			techtout(i)--;
+		    }
+		    if (u.arti_carry_accelshard && !rn2(3) && techtout(i) > 0) {
 			if (techtout(i) == 1) pline("Your %s technique is ready to be used!", techname(i));
 			techtout(i)--;
 		    }

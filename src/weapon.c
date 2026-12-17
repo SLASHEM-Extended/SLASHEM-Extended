@@ -2858,11 +2858,15 @@ struct monst *mon;
 	}
 
 	if (willcriticalhit) {
+		int criticalhitbonus = 100;
+		if (u.arti_carry_laughingbasalt) criticalhitbonus += 100;
+		if (u.arti_carry_doubtstone) criticalhitbonus /= 2;
+
 		pline("Critical hit!");
 		u.cnd_criticalcount++;
 
-		if (u.arti_carry_laughingbasalt) tmp *= 3;
-		else tmp *= 2;
+		tmp *= (100 + criticalhitbonus);
+		tmp /= 100;
 	}
 
 	if (otmp && otmp->enchantment == WEAPEGO_SHARP) {

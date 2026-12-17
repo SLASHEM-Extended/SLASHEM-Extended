@@ -28887,6 +28887,126 @@ A("Inverted Omen Rock",				STATCREASE_STONE, /* good effects have a 20% chance t
 	(SPFX_RESTR|SPFX_EVIL), 0, 0,
 	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 1500L ),
 
+A("Greater Magic Resister",				SPEEDBUG_STONE, /* +3 MC, +4 WIS */
+	(SPFX_RESTR|SPFX_EVIL), (SPFX_HSPDAM), 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 8000L ),
+
+A("Temporal Debt Stone",				FREE_HAND_BUG_STONE, /* if you run out of HP, lifesaves you (with 1 HP left) and is used up in the process; it then sets a timer of 5 turns and once that runs out, you take the amount of damage by which you've been overkilled */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 7000L ),
+
+A("Bloodcount Pebble",				STONE_OF_THIRST, /* whenever you kill something, you recover 1 Pw */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 3000L ),
+
+A("Speedupresel",				STATUS_STONE, /* increases your speed like 3x real speed devil */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 7000L ),
+
+A("Whispering Slate",				FARLOOK_STONE, /* 1 in 100 chance to get a random pline; trap revealing */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 5000L ),
+
+A("Hoarder's Flint",				LOW_EFFECT_STONE, /* if your AC is better than -20, random gold spawns have 20% more gold in them; better than -50 and they have 50% more; better than -80 and they have 100% more */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 4000L ),
+
+A("ReflectScreen",				INVISO_STONE,
+	(SPFX_RESTR|SPFX_EVIL), (SPFX_REFLECT|SPFX_HSPDAM), 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 15000L ),
+
+A("Paranoia Pebble",				DIRECTIONAL_SWAP_STONE, /* see invisible, 1 in 5000 chance per turn to replicate the illusion trap effect */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 2500L ),
+
+A("Solitude Gravel",				NONINTRINSICAL_STONE, /* if it's more than 5k turns since the last time you used the #chat command, you have +10 AC */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 5000L ),
+
+A("Stone of Narrative Drift",				SHIT_STONE, /* 1 in 50000 chance per turn for alter reality effect, 1 in 100 chance in pline.c to replace messages by random ones */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 3000L ),
+
+A("Hourglass Chip",				BIGSCRIPT_STONE, /* using a technique gives half the usual cooldown; heavy status effect */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 3000L ),
+
+A("Mercyshard",				BANK_STONE, /* can be invoked to perform the pacify technique */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 1500L ),
+
+A("Fogcore",				MUTENESS_STONE, /* weak sight, dark mode, monsters are short-sighted */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 4000L ),
+
+A("Dust of Sudden Age",				LEVEL_STONE, /* +3 WIS, 10% better spellcasting chances, 1 in 5000 chance per turn to lose a maximum HP */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 2000L ),
+
+A("Future Echo Stone",				BAD_EFFECT_STONE, /* farlooking a monster will show its current spell timeout; 10% chance that a monster with a timeout of zero displays rnz(10) as the value or one with a nonzero timeout displays zero */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 1000L ),
+
+A("Maskstone of Social Static",				WEAK_SIGHT_STONE, /* monsters have 10% unconditional chance to spawn hostile, 1 in 2000 chance per turn to use the pacify technique */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 2000L ),
+
+A("Momentum Shale",				SPELL_MEMORY_STONE, /* while carrying it, you have a combo system in melee where every successive hit deals more damage, but if you ever fail to hit something it'll reset to zero */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 7000L ),
+
+A("Chrono-Splinter",				PET_LASHOUT_STONE, /* every turn you either have double speed or zero speed */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 1500L ),
+
+A("Accelerant Shard",				DUSTBIN_STONE, /* techniques have 1 in 3 chance per turn to time out faster; if you're bleeding, you take double bleeding damage and the bleeding timeout also declines twice as fast */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 2500L ),
+
+A("AntiShockRock",				TRAP_KNOWLEDGE_STONE, /* lightning immunity when carried */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 15000L ),
+
+A("Echoheart Fragment",				INFOFUCK_STONE, /* 1 in 100 chance to get a random pline */
+	(SPFX_RESTR|SPFX_EVIL), (SPFX_WARN), 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 3000L ),
+
+A("Specialo-Wizardry",				INITIALIZATION_STONE, /* double spellboost, double magic find and double resistance piercing */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 6000L ),
+
+A("Stasis Gravel",				MISCOLOR_STONE, /* fainting effect; 1 in 100 chance to try to paralyze all adjacent hostile monsters for rn1(3,3) turns (but they get a saving throw) */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 1500L ),
+
+A("Watcher's Fragment",				STEAL_DEGRADE_STONE, /* whenever you open your inventory, there's a 1 in 20 chance for a random bad effect */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 200L ),
+
+A("Doubtstone",				LEFT_INVENTORY_STONE, /* your critical hits only deal 50% (instead of 100%) more damage; 1 in 20 chance when you attack in melee that your to-hit is reduced by 20 */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 10L ),
+
+A("Groundgravel",				POKELIE_STONE,
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, CARY(AD_ELEC), 0, A_NONE, NON_PM, NON_PM, 3000L ),
+
+A("Coward's Crag",				AUTOPICKUP_STONE, /* if you hear the banshee or cwnannwn, activates the blink technique and reduces max HP by one */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 2000L ),
+
+A("Mirrorshard",				NOWNSIBLE_STONE, /* 2% chance when you cast a spell that the spell fizzles and you take 20% of your maximum HP as damage */
+	(SPFX_RESTR|SPFX_EVIL), (SPFX_REFLECT), 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 8000L ),
+
+A("Obsession Core",				TEZ_STONE, /* actions that train a stat have 50% chance of training it by double the normal amount, but all four trainable stats are abused with a 1 in 2000 chance per turn */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 2500L ),
+
+A("Rewind Pebble",				MONSTER_MULTISHOT_STONE, /* can be invoked to reset your HP back to full and use the phase door technique, but adds rnz(10000) to the invoke timeout */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 7000L ),
+
 /* place new artifacts above this, and NOGEN or otherwise "special" artifacts below --Amy */
 
 A("Wendyhole",				BOULDER, /* 1 in 10000 randomly generated boulders should be this; if you push it, the boulder farts */

@@ -299,6 +299,18 @@ lookat(x, y, buf, monbuf)
 	    if (Hallu_party && Hallucination)
 		    sprintf(eos(buf), ", real color: %s", (mtmp->data->mcolor == CLR_BLACK) ? "black" : (mtmp->data->mcolor == CLR_RED) ? "red" : (mtmp->data->mcolor == CLR_GREEN) ? "green" : (mtmp->data->mcolor == CLR_BROWN) ? "brown" : (mtmp->data->mcolor == CLR_BLUE) ? "blue" : (mtmp->data->mcolor == CLR_MAGENTA) ? "magenta" : (mtmp->data->mcolor == CLR_CYAN) ? "cyan" : (mtmp->data->mcolor == CLR_GRAY) ? "gray" : (mtmp->data->mcolor == NO_COLOR) ? "colorless" : (mtmp->data->mcolor == CLR_ORANGE) ? "orange" : (mtmp->data->mcolor == CLR_BRIGHT_GREEN) ? "bright green" : (mtmp->data->mcolor == CLR_YELLOW) ? "yellow" : (mtmp->data->mcolor == CLR_BRIGHT_BLUE) ? "bright blue" : (mtmp->data->mcolor == CLR_BRIGHT_CYAN) ? "bright cyan" : (mtmp->data->mcolor == CLR_BRIGHT_MAGENTA) ? "bright magenta" : (mtmp->data->mcolor == CLR_WHITE) ? "white" : (mtmp->data->mcolor == CLR_MAX) ? "max" : "unknown" );
 
+	    if (u.arti_carry_futureecho) {
+		if (!rn2(10)) {
+			if (mtmp->mspec_used) {
+				sprintf(eos(buf), ", spell timeout 0");
+			} else {
+				sprintf(eos(buf), ", spell timeout %d", rnz(10));
+			}
+		} else {
+			sprintf(eos(buf), ", spell timeout %d", mtmp->mspec_used);
+		}
+	    }
+
 	    if (mon_wounds(mtmp)) { 
 		strcat(buf, ", "); 
 		strcat(buf, mon_wounds(mtmp)); 
@@ -30846,6 +30858,9 @@ static NEARDATA const char * const fake_plines[] = {
 	"tax character spammage",
 	"The people want to be surveyed by the wing-tufted wing bundle and his fleecy-tender gentle Marie Thingamabobs.", /* based on something one of my colleagues said once; he doesn't care about shoes at all and therefore cannot even remember the simple term "Mary Janes" :-P --Amy */
 	"The only way Mia can defeat Edgeworth in her first trial (the one with Terry Fawles as the client) is by taking her high-heeled sexy leather pumps in the hand and slamming the massive stiletto heel on Edgeworth's smug head over and over.",
+	"Suddenly, the pain overwhelms you with full force.",
+	"Suddenly, the pain overwhelms you with full force. You're about to give birth to a child!",
+	"Suddenly, the pain overwhelms you with full force. It seems that you managed to break your pubic bone.",
 
 };
 

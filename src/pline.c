@@ -112,6 +112,14 @@ pline VA_DECL(const char *, line)
 
 ) line = fauxmessage();
 
+	if (u.arti_carry_narrativedrift && !rn2(100) && !program_state.in_impossible && !program_state.in_paniclog && !program_state.panicking && !program_state.gameover && !u.captchahack
+
+#if defined(WIN32)
+&& !program_state.exiting
+#endif
+
+) line = fauxmessage();
+
 	if (SpellColorRed && !rn2(10) && !program_state.in_impossible && !program_state.in_paniclog && !program_state.panicking && !program_state.gameover && !u.captchahack
 
 #if defined(WIN32)

@@ -7834,6 +7834,18 @@ castanyway:
 
 	}
 
+	if (u.arti_carry_mirrorshard && !rn2(50)) {
+		int mirrordamage = u.uhp / 5;
+		if (mirrordamage < 1) mirrordamage = 1;
+
+		You("cast the wrong formula! The spell fizzles and magical energy surges through your body!");
+		if (flags.moreforced && !MessagesSuppressed) display_nhwindow(WIN_MESSAGE, TRUE);    /* --More-- */
+
+		losehp(mirrordamage, "a spellcasting mishap", KILLED_BY);
+
+		return(1);
+	}
+
 	/* Players could cheat if they had just barely enough mana for casting a spell without the increased drain.
 	 * They'd just need to keep trying until the extra mana costs are randomly very low.
 	 * Prevent players from abusing this by calculating the extra drain _after_ the other checks. --Amy */
@@ -16639,6 +16651,7 @@ int spell;
 	if (Role_if(PM_CELLAR_CHILD) && uarm && uarm->otyp == MAGE_PLATE_MAIL) chance += 20;
 	if (uarmh && uarmh->oartifact == ART_ZERO_PERCENT_FAILURE) chance += 10;
 	if (uarmf && uarmf->oartifact == ART_SPELLBOOTS) chance += 10;
+	if (u.arti_carry_suddenagedust) chance += 10;
 	if (uarmc && uarmc->oartifact == ART_HENRIETTA_S_HEAVY_CASTER) chance += 15;
 	if (carryingarti(ART_CHAUNDRA_POKA)) chance += 15;
 	if (uarm && uarm->oartifact == ART_OAR_SUPER_GRAPHICS_CARD_BU) chance += 15;

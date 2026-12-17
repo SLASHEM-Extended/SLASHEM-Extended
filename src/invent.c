@@ -1352,6 +1352,32 @@ check_carried_stuff()
 	u.arti_carry_stutterstone = FALSE;
 	u.arti_carry_invertedomen = FALSE;
 
+	u.arti_carry_greatermagicresister = FALSE;
+	u.arti_carry_bloodcountpebble = FALSE;
+	u.arti_carry_speedupresel = FALSE;
+	u.arti_carry_whisperslate = FALSE;
+	u.arti_carry_hoarderflint = FALSE;
+	u.arti_carry_paranoiapebble = FALSE;
+	u.arti_carry_solitudegravel = FALSE;
+	u.arti_carry_narrativedrift = FALSE;
+	u.arti_carry_hourglasschip = FALSE;
+	u.arti_carry_fogcore = FALSE;
+	u.arti_carry_suddenagedust = FALSE;
+	u.arti_carry_futureecho = FALSE;
+	u.arti_carry_socialmaskstone = FALSE;
+	u.arti_carry_momentumshale = FALSE;
+	u.arti_carry_chronosplinter = FALSE;
+	u.arti_carry_accelshard = FALSE;
+	u.arti_carry_antishockrock = FALSE;
+	u.arti_carry_echoheart = FALSE;
+	u.arti_carry_specialowiz = FALSE;
+	u.arti_carry_stasisgravel = FALSE;
+	u.arti_carry_watcherfragment = FALSE;
+	u.arti_carry_doubtstone = FALSE;
+	u.arti_carry_cowardcrag = FALSE;
+	u.arti_carry_mirrorshard = FALSE;
+	u.arti_carry_obsessioncore = FALSE;
+
 	u.item_carry_femjewel1 = FALSE;
 	u.item_carry_femjewel2 = FALSE;
 	u.item_carry_femjewel3 = FALSE;
@@ -2003,6 +2029,32 @@ check_carried_stuff()
 		if (otmp->oartifact == ART_LAUGHING_BASALT_FRAGMENT) u.arti_carry_laughingbasalt = TRUE;
 		if (otmp->oartifact == ART_STUTTERSTONE_OF_DELAYED_CO) u.arti_carry_stutterstone = TRUE;
 		if (otmp->oartifact == ART_INVERTED_OMEN_ROCK) u.arti_carry_invertedomen = TRUE;
+
+		if (otmp->oartifact == ART_GREATER_MAGIC_RESISTER) u.arti_carry_greatermagicresister = TRUE;
+		if (otmp->oartifact == ART_BLOODCOUNT_PEBBLE) u.arti_carry_bloodcountpebble = TRUE;
+		if (otmp->oartifact == ART_SPEEDUPRESEL) u.arti_carry_speedupresel = TRUE;
+		if (otmp->oartifact == ART_WHISPERING_SLATE) u.arti_carry_whisperslate = TRUE;
+		if (otmp->oartifact == ART_HOARDER_S_FLINT) u.arti_carry_hoarderflint = TRUE;
+		if (otmp->oartifact == ART_PARANOIA_PEBBLE) u.arti_carry_paranoiapebble = TRUE;
+		if (otmp->oartifact == ART_SOLITUDE_GRAVEL) u.arti_carry_solitudegravel = TRUE;
+		if (otmp->oartifact == ART_STONE_OF_NARRATIVE_DRIFT) u.arti_carry_narrativedrift = TRUE;
+		if (otmp->oartifact == ART_HOURGLASS_CHIP) u.arti_carry_hourglasschip = TRUE;
+		if (otmp->oartifact == ART_FOGCORE) u.arti_carry_fogcore = TRUE;
+		if (otmp->oartifact == ART_DUST_OF_SUDDEN_AGE) u.arti_carry_suddenagedust = TRUE;
+		if (otmp->oartifact == ART_FUTURE_ECHO_STONE) u.arti_carry_futureecho = TRUE;
+		if (otmp->oartifact == ART_MASKSTONE_OF_SOCIAL_STATIC) u.arti_carry_socialmaskstone = TRUE;
+		if (otmp->oartifact == ART_MOMENTUM_SHALE) u.arti_carry_momentumshale = TRUE;
+		if (otmp->oartifact == ART_CHRONO_SPLINTER) u.arti_carry_chronosplinter = TRUE;
+		if (otmp->oartifact == ART_ACCELERANT_SHARD) u.arti_carry_accelshard = TRUE;
+		if (otmp->oartifact == ART_ANTISHOCKROCK) u.arti_carry_antishockrock = TRUE;
+		if (otmp->oartifact == ART_ECHOHEART_FRAGMENT) u.arti_carry_echoheart = TRUE;
+		if (otmp->oartifact == ART_SPECIALO_WIZARDRY) u.arti_carry_specialowiz = TRUE;
+		if (otmp->oartifact == ART_STASIS_GRAVEL) u.arti_carry_stasisgravel = TRUE;
+		if (otmp->oartifact == ART_WATCHER_S_FRAGMENT) u.arti_carry_watcherfragment = TRUE;
+		if (otmp->oartifact == ART_DOUBTSTONE) u.arti_carry_doubtstone = TRUE;
+		if (otmp->oartifact == ART_COWARD_S_CRAG) u.arti_carry_cowardcrag = TRUE;
+		if (otmp->oartifact == ART_MIRRORSHARD) u.arti_carry_mirrorshard = TRUE;
+		if (otmp->oartifact == ART_OBSESSION_CORE) u.arti_carry_obsessioncore = TRUE;
 
 		/* ensuring that feminism gems and nasty stones aren't checked more than once per turn either */
 
@@ -9443,6 +9495,8 @@ ddoinv()
 {
 	/*(void) display_inventory((char *)0, FALSE);
 	return 0;*/
+
+	if (u.arti_carry_watcherfragment && !rn2(20)) badeffect();
 
 	char c;
 	struct obj *otmp;
@@ -35837,6 +35891,66 @@ boolean obscurefirst; /* skip the screen that gives the item class description *
 					pline("Artifact specs: can be invoked to roll a random effect. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'This was a learning experience.'"); break;
 				case ART_INVERTED_OMEN_ROCK:
 					pline("Artifact specs: can invert good and bad effects sometimes. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Up feels wrong when holding it.'"); break;
+				case ART_GREATER_MAGIC_RESISTER:
+					pline("Artifact specs: +3 MC, +4 wisdom and half spell damage when carried."); break;
+				case ART_TEMPORAL_DEBT_STONE:
+					pline("Artifact specs: if you run out of HP while carrying it, you are lifesaved with 1 HP left and the stone is used up in the process. Five turns later, you take a heap of damage, so you'd better heal up until then. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Delayed death mechanic.'"); break;
+				case ART_BLOODCOUNT_PEBBLE:
+					pline("Artifact specs: if you kill a monster, you recover 1 point of mana. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Greed escalation mechanic.'"); break;
+				case ART_SPEEDUPRESEL:
+					pline("Artifact specs: while carrying it, you're quite a bit faster. This stacks with other speed bonuses."); break;
+				case ART_WHISPERING_SLATE:
+					pline("Artifact specs: trap revealing and displays random messages when carried. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Player must learn what to trust.'"); break;
+				case ART_HOARDER_S_FLINT:
+					pline("Artifact specs: if your AC is very good, you'll find more gold. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Classic greed trap.'"); break;
+				case ART_REFLECTSCREEN:
+					pline("Artifact specs: reflection and half spell damage when carried."); break;
+				case ART_PARANOIA_PEBBLE:
+					pline("Artifact specs: see invisible when carried, but occasionally a bunch of illusory monsters spawn on the current dungeon level. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Good luck.'"); break;
+				case ART_SOLITUDE_GRAVEL:
+					pline("Artifact specs: if you don't chat for a while, your AC is boosted by 10. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Introvert artifact.'"); break;
+				case ART_STONE_OF_NARRATIVE_DRIFT:
+					pline("Artifact specs: occasionally replaces messages with random ones, and very rarely alters reality while carried. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'It makes the game feel... unstable.'"); break;
+				case ART_HOURGLASS_CHIP:
+					pline("Artifact specs: heavy status effect while carried, and using a technique gives only half the usual cooldown so you can use them again more quickly. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Mixed blessing.'"); break;
+				case ART_MERCYSHARD:
+					pline("Artifact specs: can be invoked to perform the pacify technique. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Encourages non-lethal play.'"); break;
+				case ART_FOGCORE:
+					pline("Artifact specs: weak sight and dark mode while carried but monsters are also short-sighted. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Ambush tool.'"); break;
+				case ART_DUST_OF_SUDDEN_AGE:
+					pline("Artifact specs: +3 wisdom and slightly better spellcasting chances when carried, but your maximum HP slowly decrease over time. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Power for mortality.'"); break;
+				case ART_FUTURE_ECHO_STONE:
+					pline("Artifact specs: farlooking a monster displays its current spell cooldown, but the displayed value isn't always accurate. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'False confidence mechanic.'"); break;
+				case ART_MASKSTONE_OF_SOCIAL_STATIC:
+					pline("Artifact specs: monsters spawn hostile more often, and occasionally you can pacify nearby ones. This artifact was designed by honorary SLEX devteam member ChatGPT, who didn't actually create a comment though."); break;
+				case ART_MOMENTUM_SHALE:
+					pline("Artifact specs: while carrying it, hitting monsters in melee gives you a combo system where if you keep hitting things every turn, you deal more and more damage. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Aggression reward system.'"); break;
+				case ART_CHRONO_SPLINTER:
+					pline("Artifact specs: every turn, you randomly have either double speed or lose the turn entirely. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Trade future for present.'"); break;
+				case ART_ACCELERANT_SHARD:
+					pline("Artifact specs: technique cooldowns are a bit faster, but if you're bleeding you take the bleeding damage more quickly. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Time affects everything.'"); break;
+				case ART_ANTISHOCKROCK:
+					pline("Artifact specs: lightning immunity when carried."); break;
+				case ART_ECHOHEART_FRAGMENT:
+					pline("Artifact specs: warning while carried, and sometimes displays random messages. This artifact was designed by honorary SLEX devteam member ChatGPT, who didn't actually create a comment though."); break;
+				case ART_SPECIALO_WIZARDRY:
+					pline("Artifact specs: double spellboost, double magic find and double resistance piercing when carried."); break;
+				case ART_STASIS_GRAVEL:
+					pline("Artifact specs: fainting effect, adjacent hostile monsters may randomly be paralyzed. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Fairness optional.'"); break;
+				case ART_WATCHER_S_FRAGMENT:
+					pline("Artifact specs: while carrying it, opening your inventory has a small chance of causing a random bad effect. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Meta-commentary stone.'"); break;
+				case ART_DOUBTSTONE:
+					pline("Artifact specs: while carrying it, your critical hits are less effective and your melee attacks have a small chance of being very inaccurate. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Confidence dampener.'"); break;
+				case ART_GROUNDGRAVEL:
+					pline("Artifact specs: shock resistance when carried."); break;
+				case ART_COWARD_S_CRAG:
+					pline("Artifact specs: if you hear the CwnAnnwn or banshee, the blink technique is activated but at the cost of a point of maximum HP. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'It 'learns' that you rely on panic.'"); break;
+				case ART_MIRRORSHARD:
+					pline("Artifact specs: reflection when carried, but your spells can rarely backfire and deal damage to you. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Reflective self-harm potential.'"); break;
+				case ART_OBSESSION_CORE:
+					pline("Artifact specs: allows you to exercise your stats faster, but they get abused if you don't train them regularly. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Build specialization enforced.'"); break;
+				case ART_REWIND_PEBBLE:
+					pline("Artifact specs: can be invoked to heal your HP back to full and activate the phase door technique. The timeout of this artifact invocation is quite a bit higher than that of other artifacts. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Sometimes helpful. Sometimes horrifying.'"); break;
 
 				default:
 					pline("Missing artifact description (this is a bug). Tell Amy about it, including the name of the artifact in question, so she can add it!"); break;

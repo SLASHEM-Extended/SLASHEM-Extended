@@ -4438,13 +4438,20 @@ altarfound:
 	if (mtmp->mconf || (uarmh && !rn2(10) && itemhasappearance(uarmh, APP_INKCOAT_HELMET) ) || (uarmh && uarmh->oartifact == ART_RADAR_NOT_WORKING) || (u.uswallow && mtmp == u.ustuck))
 		appr = 0;
 	else {
+		int sightdistance = 100;
+
+		if (level.flags.shortsighted || u.arti_carry_fogcore || u.tempradiusto || (uwep && uwep->oartifact == ART_BLACK_SUN_ORB && !rn2(3)) || (uwep && uwep->oartifact == ART_ERYNDREL_S_ECLIPSE) || u.arti_carry_personintheveil || (ublindf && ublindf->oartifact == ART_IT_BE_NITE) || (u.currentweather == WEATHER_FOG && !rn2(5)) ) {
+			sightdistance *= 36;
+			sightdistance /= 100;
+		}
+
 #ifdef GOLDOBJ
 		struct obj *lepgold, *ygold;
 #endif
 		boolean should_see = (couldsee(omx, omy) &&
 				      (levl[gx][gy].lit ||
 				       !levl[omx][omy].lit) &&
-				      (dist2(omx, omy, gx, gy) <= (level.flags.shortsighted ? 36 : u.tempradiusto ? 36 : (uwep && uwep->oartifact == ART_BLACK_SUN_ORB && !rn2(3)) ? 36 : (uwep && uwep->oartifact == ART_ERYNDREL_S_ECLIPSE) ? 36 : u.arti_carry_personintheveil ? 36 : (ublindf && ublindf->oartifact == ART_IT_BE_NITE) ? 36 : (u.currentweather == WEATHER_FOG && !rn2(5)) ? 36 : 100) ));
+				      (dist2(omx, omy, gx, gy) <= sightdistance) );
 
 		if (astralspecial) should_see = TRUE;
 
@@ -4724,7 +4731,7 @@ altarfound:
 	    chi = -1;
 	    nidist = dist2(nix,niy,gx,gy);
 	    /* allow monsters be shortsighted on some levels for balance */
-	    if(!mtmp->mpeaceful && (level.flags.shortsighted || u.tempradiusto || (u.currentweather == WEATHER_FOG && !rn2(5)) || (uwep && uwep->oartifact == ART_ERYNDREL_S_ECLIPSE) || (ublindf && ublindf->oartifact == ART_IT_BE_NITE) || u.arti_carry_personintheveil || (uwep && uwep->oartifact == ART_BLACK_SUN_ORB && !rn2(3)) || (uarmf && uarmf->oartifact == ART_UPWARD_HEELS) || (uarm && uarm->oartifact == ART_THEY_WON_T_SEE_ME___ && !rn2(4)) || (uarm && uarm->oartifact == ART_DARK_L) || (rn2(10) && RngeLightAbsorption) || (rn2(10) && uarmc && itemhasappearance(uarmc, APP_ABSORBING_CLOAK) ) ) &&
+	    if(!mtmp->mpeaceful && (level.flags.shortsighted || u.arti_carry_fogcore || u.tempradiusto || (u.currentweather == WEATHER_FOG && !rn2(5)) || (uwep && uwep->oartifact == ART_ERYNDREL_S_ECLIPSE) || (ublindf && ublindf->oartifact == ART_IT_BE_NITE) || u.arti_carry_personintheveil || (uwep && uwep->oartifact == ART_BLACK_SUN_ORB && !rn2(3)) || (uarmf && uarmf->oartifact == ART_UPWARD_HEELS) || (uarm && uarm->oartifact == ART_THEY_WON_T_SEE_ME___ && !rn2(4)) || (uarm && uarm->oartifact == ART_DARK_L) || (rn2(10) && RngeLightAbsorption) || (rn2(10) && uarmc && itemhasappearance(uarmc, APP_ABSORBING_CLOAK) ) ) &&
 	       nidist > (couldsee(nix,niy) ? 144 : 36) && appr == 1) appr = 0;
 
 		/* special coding for "homing" giant wasps from the hunger games --Amy */

@@ -8886,6 +8886,15 @@ chargingchoice:
 			break;
 		}
 
+		if (obj->oartifact == ART_REWIND_PEBBLE) {
+			obj->invoketimer += rnz(10000);
+			u.uhp = u.uhpmax;
+			if (Upolyd) u.mh = u.mhmax;
+			flags.botl = TRUE;
+			use_temporary_tech(T_PHASE_DOOR);
+			break;
+		}
+
 		if (obj->oartifact == ART_DICECARVED_SHALE_OF_IMPULS) {
 			switch (rnd(6)) {
 				case 1:
@@ -8985,6 +8994,11 @@ chargingchoice:
 		}
 
 		if (obj->oartifact == ART_PEARL_OF_SERENE_BEAUTY) {
+			use_temporary_tech(T_PACIFY);
+			break;
+		}
+
+		if (obj->oartifact == ART_MERCYSHARD) {
 			use_temporary_tech(T_PACIFY);
 			break;
 		}

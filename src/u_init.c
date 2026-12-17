@@ -11864,6 +11864,7 @@ u_init()
 	u.mushroompoles = 0;
 	u.grenadoninlauncher = 0;
 	u.nataljetrapturns = 0;
+	u.lastchattime = 0;
 	u.nmbfturns = 0;
 	u.cryopancaketurns = 0;
 	u.reddamamount = rne(2);
@@ -32442,6 +32443,7 @@ register struct trobj *trop;
  * -1 = never give a message
  * 0 = "The power of Eru flows through you"
  * 1 = 90% chance of no message, 10% chance of "Suddenly, the reality is altered"
+ * 2 = "Suddenly, the reality is altered"
  */
 void
 alter_reality(realityflag)
@@ -47679,6 +47681,10 @@ polyinitredoX:
 	}
 
 	if (realityflag == 1 && !rn2(10)) {
+		pline("Suddenly, the reality is altered!");
+	}
+
+	if (realityflag == 2) {
 		pline("Suddenly, the reality is altered!");
 	}
 

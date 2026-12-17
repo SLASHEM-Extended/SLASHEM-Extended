@@ -5816,6 +5816,7 @@ newbossSING:
 		u.uhpmax += rnd(3);
 		u.uenmax += rnd(3);
 		if (Upolyd) u.mhmax += rnd(3);
+		flags.botl = TRUE;
 	}
 
 	if (mtmp->data == &mons[PM_SUMATRA_CHIEF]) {
@@ -7720,20 +7721,27 @@ xkilled(mtmp, dest)
 
 	if (uarmf && itemhasappearance(uarmf, APP_RED_SNEAKERS)) healup( (mtmp->m_lev / 3), 0, FALSE, FALSE);
 
+	if (u.arti_carry_bloodcountpebble && (u.uen < u.uenmax)) {
+		u.uen++;
+		flags.botl = TRUE;
+	}
+
 	if (Manaleech && !rn2(3) ) { /* leech mana from killed monsters */
 		u.uen += rno(mtmp->m_lev + 1); /* rno instead of rnd, and added rn2 above, due to this property being too unbalanced --Amy */
 		if (u.uen > u.uenmax) u.uen = u.uenmax;
+		flags.botl = TRUE;
 	}
 
 	if (StrongManaleech && !rn2(3) ) { /* leech mana from killed monsters */
 		u.uen += rno(mtmp->m_lev + 1); /* rno instead of rnd, and added rn2 above, due to this property being too unbalanced --Amy */
 		if (u.uen > u.uenmax) u.uen = u.uenmax;
+		flags.botl = TRUE;
 	}
 
 	if (uarmc && itemhasappearance(uarmc, APP_ENERGIZER_CLOAK) && !rn2(3) ) {
 		u.uen += rno((mtmp->m_lev + 5) / 5);
 		if (u.uen > u.uenmax) u.uen = u.uenmax;
-
+		flags.botl = TRUE;
 	}
 
 	if (dest & 1) {

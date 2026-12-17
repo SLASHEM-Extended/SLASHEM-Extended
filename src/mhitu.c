@@ -7382,6 +7382,7 @@ struct monst *mon;
 		if (uarmu && uarmu->oartifact == ART_COVER_THE_SEXY_BUTT) armpro += 2;
 		if (uarmc && uarmc->oartifact == ART_TRINSER_SMILEY) armpro++;
 		if (uarmf && uarmf->oartifact == ART_HANNAH_S_INNOCENCE) armpro += 2;
+		if (u.arti_carry_greatermagicresister) armpro += 3;
 		if (uarm && uarm->otyp == NOPE_DRAGON_SCALES) armpro += 2;
 		if (uarmc && uarmc->oartifact == ART_EMIL_S_MANTLE_OF_RESOLVE) armpro += 2;
 		if (u.arti_carry_cloudedgeode) armpro++;

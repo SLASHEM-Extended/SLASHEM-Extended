@@ -9320,6 +9320,7 @@ dochat()
 	   any objects other than just gold.
 	*/
 	price_quote(otmp);
+	u.lastchattime = moves;
 	return(1);
     }
 
@@ -9328,8 +9329,11 @@ dochat()
 	return(0);
     }
 
-    if (u.usteed && u.dz > 0)
+    if (u.usteed && u.dz > 0) {
+	u.lastchattime = moves;
 	return (domonnoise(u.usteed));
+    }
+
     if (u.dz) {
 	pline("They won't hear you %s there.", u.dz < 0 ? "up" : "down");
 	return(0);
@@ -9356,6 +9360,8 @@ dochat()
 		mtmp->m_ap_type == M_AP_FURNITURE ||
 		mtmp->m_ap_type == M_AP_OBJECT)
 	return(0);
+
+    u.lastchattime = moves;
 
     if (mtmp->shinymonst && !mtmp->mfrenzied && !mtmp->mtame && (u.alla > 100)) {
 

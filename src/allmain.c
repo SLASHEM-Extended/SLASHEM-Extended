@@ -223,6 +223,13 @@ moveloop()
 			pline("Since you failed to hit something in your last action, your combo ends!");
 		}
 
+		if (u.momentumcomboactive) {
+			u.momentumcomboactive = FALSE;
+		} else if (u.momentumcombostrike > 0) {
+			u.momentumcombostrike = 0;
+			pline("Since you failed to hit something in your last action, your combo ends!");
+		}
+
 		if (u.booyacomboactive) {
 			u.booyacomboactive = FALSE;
 		} else if (u.booyacombostrike > 0) {
@@ -2381,8 +2388,9 @@ moveloop()
 
 			if (uarmh && uarmh->oartifact == ART_REAL_SPEED_DEVIL && !rn2(10)) moveamt += speedbonus(moveamt / 2, NORMAL_SPEED / 2);
 			if (uarm && uarm->oartifact == ART_LESS_PROTECTED_GLASS_CANNO && !rn2(2)) moveamt += speedbonus(moveamt / 2, NORMAL_SPEED / 2);
-			if (uamul && uamul->oartifact == ART_ADELAIDE_S_RACING && (rnd(10) > 3) ) moveamt += speedbonus(moveamt / 2, NORMAL_SPEED / 2);
-			if (carryingarti(ART_RALF_S_HIGHWAY) && (rnd(10) > 3) ) moveamt += speedbonus(moveamt / 2, NORMAL_SPEED / 2);
+			if (uamul && uamul->oartifact == ART_ADELAIDE_S_RACING && (rnd(10) < 4) ) moveamt += speedbonus(moveamt / 2, NORMAL_SPEED / 2);
+			if (u.arti_carry_speedupresel && (rnd(10) < 4) ) moveamt += speedbonus(moveamt / 2, NORMAL_SPEED / 2);
+			if (carryingarti(ART_RALF_S_HIGHWAY) && (rnd(10) < 4) ) moveamt += speedbonus(moveamt / 2, NORMAL_SPEED / 2);
 			if (uarmf && uarmf->oartifact == ART_MAREN_S_GALE_BOOTS && !rn2(10)) moveamt += speedbonus(moveamt / 2, NORMAL_SPEED / 2);
 			if (uimplant && uimplant->oartifact == ART_COMBAT_NODE_OF_THARION_BLA && !rn2(10)) moveamt += speedbonus(moveamt / 2, NORMAL_SPEED / 2);
 			if (uimplant && uimplant->oartifact == ART_CORELINK_OF_CU_CHULAINN && !rn2(10)) moveamt += speedbonus(moveamt / 2, NORMAL_SPEED / 2);
@@ -2390,8 +2398,8 @@ moveloop()
 			if (powerfulimplants() && uimplant && uimplant->oartifact == ART_PAYBACK_TO_THEM && !rn2(5)) moveamt += speedbonus(moveamt / 2, NORMAL_SPEED / 2);
 			if (uamul && uamul->oartifact == ART_GREETINGS_FROM_EVI && !rn2(10)) moveamt += speedbonus(moveamt / 2, NORMAL_SPEED / 2);
 			if (uwep && uwep->oartifact == ART_DAEMEL && !rn2(10) ) moveamt += speedbonus(moveamt / 2, NORMAL_SPEED / 2);
-			if (powerfulimplants() && uimplant && uimplant->oartifact == ART_GIULY_AH && (rnd(10) > 3) ) moveamt += speedbonus(moveamt / 2, NORMAL_SPEED / 2);
-			if (uwep && uwep->oartifact == ART_MAMBO_NUMBER_NINE && (rnd(10) > 3) ) moveamt += speedbonus(moveamt / 2, NORMAL_SPEED / 2);
+			if (powerfulimplants() && uimplant && uimplant->oartifact == ART_GIULY_AH && (rnd(10) < 4) ) moveamt += speedbonus(moveamt / 2, NORMAL_SPEED / 2);
+			if (uwep && uwep->oartifact == ART_MAMBO_NUMBER_NINE && (rnd(10) < 4) ) moveamt += speedbonus(moveamt / 2, NORMAL_SPEED / 2);
 			if (uchain && uchain->oartifact == ART_RACE_ALONG_THE_HIGHWAY && !rn2(5) && uball && uwep && (uwep == uball)) moveamt += speedbonus(moveamt / 2, NORMAL_SPEED / 2);
 			if (uarmf && u.uinwater && (uarmf->oartifact == ART_PECTORAL_HEEL) && !rn2(10)) moveamt += speedbonus(moveamt / 2, NORMAL_SPEED / 2);
 			if (uwep && uwep->oartifact == ART_JUMP_HURRIES && !rn2(10)) moveamt += speedbonus(moveamt / 2, NORMAL_SPEED / 2);
@@ -2591,6 +2599,15 @@ moveloop()
 					moveamt /= 12;	
 					if (moveamt < 1) moveamt = 1;
 				}
+			}
+		    }
+
+		    /* chrono-splinter: randomly have either double speed or no speed at all --Amy */
+		    if (u.arti_carry_chronosplinter && (moveamt > 0)) {
+			if (rn2(2)) {
+				moveamt = 0;
+			} else {
+				moveamt *= 2;
 			}
 		    }
 
@@ -5250,6 +5267,16 @@ newbossAEFDE:
 			}
 		}
 
+		if (u.arti_carry_echoheart && !rn2(100)) {
+			pline("%s", fauxmessage());
+			u.cnd_plineamount++;
+		}
+
+		if (u.arti_carry_whisperslate && !rn2(100)) {
+			pline("%s", fauxmessage());
+			u.cnd_plineamount++;
+		}
+
 		if (u.arti_carry_nyxarashard && !rn2(100)) {
 			pline("%s", fauxmessage());
 			u.cnd_plineamount++;
@@ -5887,6 +5914,41 @@ newbossS:
 			else nomul(-(rn1(4,1) ), "fainted from exertion", TRUE);
 			nomovemsg = "You regain consciousness.";
 			afternmv = unfaintX;
+
+		}
+
+		if (u.arti_carry_stasisgravel && !rn2(100) && multi >= 0) {
+
+			You("faint from exertion.");
+			flags.soundok = 0;
+			if (isstunfish) nomul(-(rnz(5) ), "fainted from exertion", TRUE);
+			else nomul(-(rn1(4,1) ), "fainted from exertion", TRUE);
+			nomovemsg = "You regain consciousness.";
+			afternmv = unfaintX;
+
+		}
+
+		if (u.arti_carry_stasisgravel && !rn2(100)) {
+			register struct monst *frostmon, *nxtmon;
+
+			for(frostmon = fmon; frostmon; frostmon = nxtmon) {
+			    nxtmon = frostmon->nmon; /* trap might kill mon */
+			    if (DEADMONSTER(frostmon)) continue;
+			    if (!monnear(frostmon, u.ux, u.uy)) continue;
+			    if (frostmon->mpeaceful || frostmon->mtame) continue;
+
+			    if (!(dmgtype(frostmon->data, AD_PLYS)) && frostmon->mcanmove && !resist(frostmon, SPBOOK_CLASS, 0, NOTELL) ) {
+
+				if (canseemon(frostmon) ) {
+					pline("%s is put in stasis!", Monnam(frostmon) );
+				}
+				frostmon->mcanmove = 0;
+				frostmon->mfrozen = rn1(3,3);
+				frostmon->mstrategy &= ~STRAT_WAITFORU;
+
+			    }
+
+			}
 
 		}
 
@@ -8988,9 +9050,69 @@ newbossJANI:
 			}
 		}
 
+		if (u.arti_carry_paranoiapebble && !rn2(5000)) {
+
+			if (Aggravate_monster) {
+				u.aggravation = 1;
+				reset_rndmonst(NON_PM);
+			}
+
+			coord cc, dd;
+			int cx,cy;
+			int randsp;
+
+			cx = rn2(COLNO);
+			cy = rn2(ROWNO);
+
+			randsp = rno(14);
+			if (!rn2(10)) randsp += rno(2);
+			if (!rn2(100)) randsp += rno(5);
+			if (!rn2(1000)) randsp += rno(10);
+			if (!rn2(10000)) randsp += rno(20);
+
+			for (i = 0; i < randsp; i++) {
+
+				if (!enexto(&cc, u.ux, u.uy, (struct permonst *)0) ) continue;
+
+				(void) makemon(illusionmon(), cx, cy, MM_ADJACENTOK); /* illusory monster */
+			}
+
+			if (wizard || !rn2(10)) pline("There is a stained glass wall that seems to come ever closer. Wait, it surely must be a mimic, walls cannot move on their own.");
+
+			u.aggravation = 0;
+
+		}
+
 		if (FemtrapActiveJulietta && !rn2(SuperFemtrapJulietta ? 1000 : 2000)) {
 			pline("Julietta rolls the dice to randomly select a punishment for you...");
 			randomfeminismtrap(rnz( (level_difficulty() + 2) * rnd(50)));
+		}
+
+		if (u.arti_carry_obsessioncore && !rn2(2000)) {
+			exercise(A_STR, FALSE);
+			exercise(A_DEX, FALSE);
+			exercise(A_WIS, FALSE);
+			exercise(A_CON, FALSE);
+		}
+
+		if (u.arti_carry_socialmaskstone && !rn2(2000)) {
+			You("can pacify nearby monsters!");
+			if (flags.moreforced && !MessagesSuppressed) display_nhwindow(WIN_MESSAGE, TRUE);    /* --More-- */
+			use_temporary_tech(T_PACIFY);
+		}
+
+		if (u.arti_carry_suddenagedust && !rn2(5000)) {
+			You_feel("older...");
+			if (u.uhpmax > 1) {
+				u.uhpmax--;
+				if (u.uhp > u.uhpmax) u.uhp = u.uhpmax;
+				flags.botl = TRUE;
+			}
+			if (Upolyd && (u.mhmax > 1)) {
+				u.mhmax--;
+				if (u.mh > u.mhmax) u.mh = u.mhmax;
+				flags.botl = TRUE;
+			}
 		}
 
 		if (uarmf && uarmf->oartifact == ART_ARMY_CAMO && !uarmf->oerodeproof) uarmf->oerodeproof = TRUE;
@@ -9013,6 +9135,11 @@ newbossJANI:
 			nomul(-2, "vomiting", TRUE);
 			vomit();
 			morehungry(250);
+		}
+
+		if (u.arti_carry_narrativedrift && !rn2(50000)) {
+			alter_reality(2);
+			if (flags.moreforced && !MessagesSuppressed) display_nhwindow(WIN_MESSAGE, TRUE);    /* --More-- */
 		}
 
 		if (autismweaponcheck(ART_AMALGAMATED_SKIES)) {

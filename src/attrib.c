@@ -2222,6 +2222,7 @@ boolean	inc_or_dec;
 
 		AEXE(i) += (inc_or_dec) ? (( (rn2(19) > ACURR(i) ) || !rn2(10) ) && !(PlayerCannotExerciseStats || (uarms && uarms->oartifact == ART_NULL_) || u.uprops[EXERCISE_DEACTIVATED].extrinsic || have_exercisestone()) ) : -rn2(2);
 
+		if (u.arti_carry_obsessioncore && inc_or_dec && !rn2(2)) AEXE(i) += 1;
 		if (uarms && uarms->oartifact == ART_HIGHER_TRAINING && inc_or_dec && !rn2(2)) AEXE(i) += 1;
 		if (uarmf && uarmf->oartifact == ART_BRITTA_S_MURDER_STORY && inc_or_dec) AEXE(i) += 2;
 
@@ -3781,6 +3782,7 @@ int x;
 		if (uarmf && uarmf->oartifact == ART_SEE_BY_LAKE) tmp += 1;
 		if (x == A_INT && carryingarti(ART_CHAUNDRA_POKA)) tmp += 4;
 		if (x == A_WIS && carryingarti(ART_CHAUNDRA_POKA)) tmp += 2;
+		if (x == A_WIS && u.arti_carry_suddenagedust) tmp += 3;
 		if (uarmh && uarmh->oartifact == ART_SENOBIA_S_CROWN) tmp += 3;
 		if (x == A_INT && bmwride(ART_KERSTIN_S_CLEARSOUND)) tmp += 2;
 		if (x == A_INT && uball && uball->oartifact == ART_NUCULATE) tmp += 2;
@@ -3805,6 +3807,7 @@ int x;
 		if (FemtrapActiveNora && u.uhs == FAINTED) tmp += 10;
 		if (FemtrapActiveNora && u.uhs == STARVED) tmp += 25;
 		if (u.tempithranel) tmp += 15;
+		if (x == A_WIS && u.arti_carry_greatermagicresister) tmp += 4;
 		if (uwep && uwep->oartifact == ART_DJANGO_S_CHAIN) tmp += 5;
 		if (uchain && uchain->oartifact == ART_DJANGO_S_CHAIN) tmp += 5;
 		if (uamul && uamul->oartifact == ART_ROCHELLE_S_SEY) tmp += 3;

@@ -36648,6 +36648,8 @@ register struct permonst *ptr;
 
 	if (uarmc && itemhasappearance(uarmc, APP_POLITICIAN_CLOAK) ) return FALSE;
 
+	if (u.arti_carry_socialmaskstone && !rn2(10)) return FALSE;
+
 	if (Race_if(PM_PLAYER_ZRUTY) && is_human(ptr)) {
 		return FALSE;
 	}

@@ -511,6 +511,8 @@ register struct monst *mtmp;
 
 	if (Feared) tmp -= rn2(21); /* being feared reduces to-hit by something between 0 and 20 --Amy */
 
+	if (u.arti_carry_doubtstone && !rn2(20)) tmp -= 20;
+
 	if (!(PlayerCannotUseSkills)) {
 		switch (P_SKILL(P_GENERAL_COMBAT)) {
 			default: break;
@@ -4372,6 +4374,19 @@ int dieroll;
 			You("start your combo.");
 			u.dachacombostrike++;
 			u.dachacomboactive = TRUE;
+		}
+	}
+
+	if (u.arti_carry_momentumshale) {
+		tmp += u.momentumcombostrike;
+		if (u.momentumcombostrike) {
+			pline("+%d combo!", u.momentumcombostrike);
+			u.momentumcombostrike++;
+			u.momentumcomboactive = TRUE;
+		} else {
+			You("start your combo.");
+			u.momentumcombostrike++;
+			u.momentumcomboactive = TRUE;
 		}
 	}
 
