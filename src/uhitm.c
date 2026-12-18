@@ -511,6 +511,15 @@ register struct monst *mtmp;
 
 	if (Feared) tmp -= rn2(21); /* being feared reduces to-hit by something between 0 and 20 --Amy */
 
+	if (uwep && uwep->oartifact == ART_MI_BOMBO && rnd(100)) { /* silly artifact by maxlunar that's basically unusable --Amy */
+		tmp -= 100;
+		pline("MI BOMBO");
+	}
+	if (u.twoweap && uswapwep && uswapwep->oartifact == ART_MI_BOMBO && rnd(100)) {
+		tmp -= 100;
+		pline("MI BOMBO");
+	}
+
 	if (u.arti_carry_doubtstone && !rn2(20)) tmp -= 20;
 
 	if (!(PlayerCannotUseSkills)) {
@@ -706,7 +715,7 @@ register struct monst *mtmp;
 
 	if(Role_if(PM_MONK) && !Upolyd) {
 		if(!uwep && (!u.twoweap || !uswapwep) && (!uarms || (uarms && uarms->oartifact == ART_KUNGHEAVEN) || (u.martialstyle == MARTIALSTYLE_MARSHALARTS)) && 
-		  (!uarm || (u.martialstyle == MARTIALSTYLE_MARSHALARTS) || (uarm->oartifact == ART_HA_MONK) || (uarm->oartifact == ART_BOBAIS) || (uarm->oartifact == ART_AMMY_S_RETRIBUTION) || (uarm && uarm->otyp >= ELVEN_TOGA && 
+		  (!uarm || (u.martialstyle == MARTIALSTYLE_MARSHALARTS) || (uarm->oartifact == ART_HA_MONK) || (uarm->oartifact == ART_DODGENMONK) || (uarm->oartifact == ART_BOBAIS) || (uarm->oartifact == ART_AMMY_S_RETRIBUTION) || (uarm && uarm->otyp >= ELVEN_TOGA && 
 		  	uarm->otyp <= ROBE_OF_WEAKNESS)))
 		  	
 		  tmp += (GushLevel / 3) + 2;
@@ -721,7 +730,7 @@ register struct monst *mtmp;
 		tmp -= 20;
 	}
 
-	if(Role_if(PM_HEDDERJEDI) && uarm && !(uarm->oartifact == ART_HA_MONK) && !(uarm->oartifact == ART_JEDE_BLADE_HOLD) && !(uarm->oartifact == ART_BOBAIS) && !(uarm->oartifact == ART_AMMY_S_RETRIBUTION) && ((uarm->otyp < ELVEN_TOGA) || (uarm->otyp > ROBE_OF_WEAKNESS)) ) {
+	if(Role_if(PM_HEDDERJEDI) && uarm && !(uarm->oartifact == ART_HA_MONK) && !(uarm->oartifact == ART_DODGENMONK) && !(uarm->oartifact == ART_JEDE_BLADE_HOLD) && !(uarm->oartifact == ART_BOBAIS) && !(uarm->oartifact == ART_AMMY_S_RETRIBUTION) && ((uarm->otyp < ELVEN_TOGA) || (uarm->otyp > ROBE_OF_WEAKNESS)) ) {
 		pline("Your armor is rather cumbersome...");
 		tmp -= 20;
 	}
@@ -817,7 +826,7 @@ register struct monst *mtmp;
 	if( (Role_if(PM_JEDI) || Role_if(PM_SHADOW_JEDI) || Role_if(PM_HEDDERJEDI) || Race_if(PM_BORG)) && !Upolyd) {
 		if (((uwep && is_lightsaber(uwep) && uwep->lamplit) ||
 		    (uswapwep && u.twoweap && is_lightsaber(uswapwep) && uswapwep->lamplit)) &&
-		   (uarm && !(uarm->oartifact == ART_HA_MONK) && !(uarm->oartifact == ART_JEDE_BLADE_HOLD) && !(uarm->oartifact == ART_BOBAIS) && !(uarm->oartifact == ART_AMMY_S_RETRIBUTION) &&
+		   (uarm && !(uarm->oartifact == ART_HA_MONK) && !(uarm->oartifact == ART_DODGENMONK) && !(uarm->oartifact == ART_JEDE_BLADE_HOLD) && !(uarm->oartifact == ART_BOBAIS) && !(uarm->oartifact == ART_AMMY_S_RETRIBUTION) &&
 		   (uarm->otyp < ELVEN_TOGA || uarm->otyp > ROBE_OF_WEAKNESS))){
 		    char yourbuf[BUFSZ];
 		    You("can't use %s %s effectively in this armor...", shk_your(yourbuf, uwep), xname(uwep));
@@ -4947,6 +4956,10 @@ int dieroll;
 			if (monstersoundtype(mon) == MS_CONVERT) tmp += rn1(5,5);
 		}
 
+		if (obj && obj->oartifact == ART_VICTORIA_S_FORTITUDE && (mon->m_lev <= (u.ulevel / 2)) ) {
+			tmp += 20;
+		}
+
 		if (thrown && obj && obj->oartifact == ART_MESHERABANE && is_elonamonster(mon->data)) {
 			tmp += rnd(40);
 		}
@@ -6554,7 +6567,7 @@ melatechoice:
 
 	/* Special monk strikes */
 	if ( (Role_if(PM_MONK) || (u.martialstyle == MARTIALSTYLE_JUDO && !uwep && (!u.twoweap || !uswapwep)) ) && !Upolyd && !thrown && no_obj &&
-		(!uarm || (u.martialstyle == MARTIALSTYLE_MARSHALARTS) || (uarm && uarm->oartifact == ART_HA_MONK) || (uarm && uarm->oartifact == ART_BOBAIS) || (uarm->oartifact == ART_AMMY_S_RETRIBUTION) || (uarm && uarm->otyp >= ELVEN_TOGA &&
+		(!uarm || (u.martialstyle == MARTIALSTYLE_MARSHALARTS) || (uarm && uarm->oartifact == ART_HA_MONK) || (uarm && uarm->oartifact == ART_DODGENMONK) || (uarm && uarm->oartifact == ART_BOBAIS) || (uarm->oartifact == ART_AMMY_S_RETRIBUTION) || (uarm && uarm->otyp >= ELVEN_TOGA &&
 		 uarm->otyp <= ROBE_OF_WEAKNESS)) && (!uarms || (uarms && uarms->oartifact == ART_KUNGHEAVEN) || (u.martialstyle == MARTIALSTYLE_MARSHALARTS)) &&
 		 distu(mon->mx, mon->my) <= 2) {
 	    /* just so we don't need another variable ... */

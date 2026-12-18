@@ -1824,6 +1824,16 @@ adjattrib(ndx, incr, msgflg, canresist)
 			return FALSE;
 		}
 
+		if (uarmg && uarmg->oartifact == ART_WORLD_S_WEIGHT && (ndx == A_STR) && rn2(20)) {
+			Your("gauntlets prevent the strength loss!");
+			return FALSE;
+		}
+
+		if (uarmf && uarmf->oartifact == ART_JANE_S_ATTRACTIVENESS && (ndx == A_CHA)) {
+			pline("You're too attractive to have your charisma drained!");
+			return FALSE;
+		}
+
 		if (ublindf && ublindf->oartifact == ART_LEANDRA_S_WORD && !rn2(2)) {
 			Your("lenses prevent the stat loss!");
 			return FALSE;
@@ -3239,6 +3249,10 @@ int x;
 		if (uright && uright->oartifact == ART_CROQUE_FORD) tmp += 4;
 		if (uarmf && uarmf->oartifact == ART_INGRID_S_IRONHOOF_BOOTS) tmp += 3;
 		if (uleft && uleft->oartifact == ART_FISFIS) tmp += 3;
+		if (uarmg && uarmg->oartifact == ART_WORLD_S_WEIGHT) {
+			if (ABASE(A_STR) < 18) tmp += 3;
+			else tmp += 30;
+		}
 		if (uimplant && uimplant->oartifact == ART_EARCLIP_OF_BEOWULF) tmp += 1;
 		if (uamul && uamul->oartifact == ART_ROCHELLE_S_SEY) tmp += 3;
 		if (uright && uright->oartifact == ART_FISFIS) tmp += 3;
@@ -3443,6 +3457,7 @@ int x;
 		if (uarmf && uarmf->oartifact == ART_MAURAH_S_ABSOLUTE_HEART_SH) tmp += 10;
 		if (uarmf && uarmf->oartifact == ART_LITTLE_ICE_BLOCK_WITH_THE_) tmp += 2;
 		if (carryingarti(ART_SPORTAL_FIGHTER)) tmp += 1;
+		if (uarmf && uarmf->oartifact == ART_JANE_S_ATTRACTIVENESS) tmp += 5;
 		if (carryingarti(ART_PEARL_OF_SERENE_BEAUTY)) tmp += 1;
 		if (uarmf && uarmf->oartifact == ART_YVONNE_S_MODEL_AMBITION) tmp += 2;
 		if (uarm && uarm->oartifact == ART_DONNICA_S_SUPERLATIVE) tmp += 5;
@@ -3450,6 +3465,7 @@ int x;
 		if (uarm && uarm->oartifact == ART_ZURA_S_DRESSCODE) tmp += 5;
 		if (ublindf && ublindf->oartifact == ART_LEANDRA_S_WORD) tmp += 2;
 		if (uarmh && uarmh->oartifact == ART_BIG_REAR_END) tmp += 3;
+		if (uarmf && uarmf->oartifact == ART_MADELEINE_S_SUPER_CUTENESS) tmp += 10;
 		if (uimplant && uimplant->oartifact == ART_USELESS_STAT) tmp += (powerfulimplants() ? 10 : 5);
 		if (uarmf && uarmf->oartifact == ART_KOKYO_NO_PAFOMANSUU_OKU) tmp += (5 + uarmf->spe);
 		if (uarmf && uarmf->oartifact == ART_EVA_S_INCONSPICUOUS_CHARM) tmp += (uarmf->spe);
@@ -3822,6 +3838,7 @@ int x;
 		if (x == A_WIS && uright && uright->oartifact == ART_SUPER_WISE) tmp += (uright->cursed ? -10 : 10);
 		if (x == A_WIS && uarmf && uarmf->oartifact == ART_SEVER_SAVER) tmp += 8;
 		if (uball && uball->oartifact == ART_MAREA_S_EXALTITUDE) tmp += 2;
+		if (x == A_INT && uarmh && uarmh->oartifact == ART_EVERYONE_CAN_BE_A_WIZARD_) tmp += 3;
 		if (x == A_INT && uwep && uwep->oartifact == ART_SPECIFI_X_) tmp += 10;
 		if (x == A_INT && uwep && uwep->oartifact == ART_SHIVERING_STAFF) tmp += 4;
 		if (x == A_INT && uwep && uwep->oartifact == ART_STAFF_OF_INSANITY) tmp += 4;

@@ -10495,6 +10495,11 @@ int dmgamount; /* original amount of damage, which can be reduced */
 			if (dmgamount < 1) dmgamount = 1;
 		}
 
+		if ( (bmwride(ART_ALIGNMENT_GOLDEN) && u.ualign.type == A_CHAOTIC && mtmp->data->maligntyp < 0) || (bmwride(ART_ALIGNMENT_GOLDEN) && u.ualign.type == A_NEUTRAL && mtmp->data->maligntyp == 0) || (bmwride(ART_ALIGNMENT_GOLDEN) && u.ualign.type == A_LAWFUL && mtmp->data->maligntyp > 0) ) {
+			dmgamount /= 2;
+			if (dmgamount < 1) dmgamount = 1;
+		}
+
 		if (!PlayerCannotUseSkills && u.petdmgreduced) { /* only if you didn't turn the damage reduction off */
 			switch (P_SKILL(P_RIDING)) {
 				default: break;

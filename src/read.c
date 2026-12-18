@@ -5619,7 +5619,7 @@ register struct obj	*sobj;
 	case SCR_ENCHANT_ARMOR:
 	    {
 		register schar s;
-		boolean special_armor, super_special_armor;
+		boolean special_armor, super_special_armor, specialto10armor;
 		boolean same_color;
 
 		if (CannotSelectItemsInPrompts) break;
@@ -5688,6 +5688,7 @@ enchantarmorchoice:
 		  (Role_if(PM_VANILLA_VALK) && otmp->otyp == GAUNTLETS_OF_POWER) ||
 		  (Role_if(PM_VALKYRIE) && otmp->otyp == GAUNTLETS_OF_POWER);
 		super_special_armor = (is_droven_armor(otmp) || (otmp->oartifact == ART_MENDAPAU));
+		specialto10armor = (otmp->oartifact == ART_MEDIEVAL_MELENNIN_FARE);
 
 		if (sobj->cursed)
 		    same_color =
@@ -5703,7 +5704,7 @@ enchantarmorchoice:
 		/* KMH -- catch underflow */
 		s = sobj->cursed ? -otmp->spe : otmp->spe;
 
-		if (s > (super_special_armor ? 8 : special_armor ? 5 : 3) && rn2(s) && !rn2(3) )  {
+		if (s > (specialto10armor ? 9 : super_special_armor ? 8 : special_armor ? 5 : 3) && rn2(s) && !rn2(3) )  {
 
 			if (otmp->oartifact) {
 				otmp->spe = 0;
@@ -5843,7 +5844,7 @@ enchantarmorchoice:
 
 		}
 
-		if ((otmp->spe > (super_special_armor ? 8 : special_armor ? 5 : 3)) &&
+		if ((otmp->spe > (specialto10armor ? 9 : super_special_armor ? 8 : special_armor ? 5 : 3)) &&
 		    (special_armor || !rn2(7)))
 			Your("%s suddenly %s %s.",
 				xname(otmp), otense(otmp, "vibrate"),
@@ -5861,7 +5862,7 @@ enchantarmorchoice:
 	case SCR_GREATER_ENCHANT_ARMOR:
 	    {
 		register schar s;
-		boolean special_armor, super_special_armor;
+		boolean special_armor, super_special_armor, specialto10armor;
 		boolean same_color;
 
 		if (CannotSelectItemsInPrompts) break;
@@ -5935,6 +5936,7 @@ enchantarmorchoiceX:
 		  (Role_if(PM_VANILLA_VALK) && otmp->otyp == GAUNTLETS_OF_POWER) ||
 		  (Role_if(PM_VALKYRIE) && otmp->otyp == GAUNTLETS_OF_POWER);
 		super_special_armor = (is_droven_armor(otmp) || (otmp->oartifact == ART_MENDAPAU));
+		specialto10armor = (otmp->oartifact == ART_MEDIEVAL_MELENNIN_FARE);
 
 		    same_color =
 			(otmp->otyp == SILVER_DRAGON_SCALE_MAIL ||
@@ -5945,7 +5947,7 @@ enchantarmorchoiceX:
 		/* KMH -- catch underflow */
 		s = otmp->spe;
 
-		if (s > (super_special_armor ? 8 : special_armor ? 5 : 3) && rn2(s) && !rn2(3) )  {
+		if (s > (specialto10armor ? 9 : super_special_armor ? 8 : special_armor ? 5 : 3) && rn2(s) && !rn2(3) )  {
 
 			if (otmp->oartifact) {
 				otmp->spe = 0;
@@ -6075,7 +6077,7 @@ enchantarmorchoiceX:
 
 		}
 
-		if ((otmp->spe > (super_special_armor ? 8 : special_armor ? 5 : 3)) &&
+		if ((otmp->spe > (specialto10armor ? 9 : super_special_armor ? 8 : special_armor ? 5 : 3)) &&
 		    (special_armor || !rn2(7)))
 			Your("%s suddenly %s %s.",
 				xname(otmp), otense(otmp, "vibrate"),

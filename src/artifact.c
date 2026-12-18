@@ -639,6 +639,10 @@ init_randarts()
 	artilist[ART_RNG_S_EMBRACE].otyp = randartcloak();
 	artilist[ART_RNG_S_GRIMACE].otyp = randarthelm();
 	artilist[ART_JUBELJUBIJEEAH].otyp = randartspellbook();
+	artilist[ART_IF_I____HEAVEN_GOT_YOU_].otyp = randartspellbook();
+	artilist[ART_KITCHI_KITCHI_JAJA_SADSA].otyp = randartspellbook();
+	artilist[ART_SEVE_BEFORE__SEVE_BEFINE].otyp = randartspellbook();
+	artilist[ART_SHE_S_PUSH_IS_SO_PUSH].otyp = randartspellbook();
 	artilist[ART_DOUBLE_U_BAEIBAE].otyp = randartspellbook();
 	artilist[ART_MY_SIGHT_IS_VITAL].otyp = randartspellbook();
 	artilist[ART_LOOKING_FOR_A_CURE_FOR_MAD].otyp = randartspellbook();
@@ -676,6 +680,9 @@ init_randarts()
 	artilist[ART_UPSIDE_DOWN_PLAYING_CARD].otyp = randartscroll();
 	artilist[ART_BERRYBREW].otyp = randartpotion();
 	artilist[ART_CURSED_WITH_THE_WORST].otyp = randartbadgraystone();
+	artilist[ART_USELESS_THING_BECOMES_USEF].otyp = randartbadgraystone();
+	artilist[ART_WOE_AKUET_AAAAAAA].otyp = randartbadgraystone();
+	artilist[ART_MI_AKUS_NEEEEEE].otyp = randartbadgraystone();
 	artilist[ART_ONE_IN_FOUR].otyp = randartbadgraystone();
 	artilist[ART_HAVE_IT_ALL_BUT_NOT_GET].otyp = randartbadgraystone();
 	artilist[ART_DOUBLESHELL].otyp = randartfeminismjewel();
@@ -697,6 +704,7 @@ init_randarts()
 	artilist[ART_TSCHEND_FOR_ETERNITY].otyp = randartchain();
 	artilist[ART_CHAINS_OF_MALCANTHET].otyp = randartchain();
 	artilist[ART_MACHINE_THAT_GOES_PLING].otyp = randartgem();
+	artilist[ART_BURTHYST___DO_THIS].otyp = randartgem();
 	artilist[ART_COCKBANGER_ARMOR].otyp = randartsuit();
 	artilist[ART_WHILEHOLD].otyp = randartlightsaber();
 	artilist[ART_TAVION_S_CHARGE].otyp = randartlightsaber();
@@ -726,6 +734,7 @@ init_randarts()
 	artilist[ART_PHOENIX_LANCE].otyp = randartlance();
 	artilist[ART_FINAL_DEATH].otyp = randartwhip();
 	artilist[ART_MANEATER].otyp = randartshortsword();
+	artilist[ART_HOMICIDE___].otyp = randartshortsword();
 	artilist[ART_DIABLO_S_COLD_SMACKAGE].otyp = randartshortsword();
 	artilist[ART_SKULL_SWORD].otyp = randartshortsword();
 	artilist[ART_UNATTAINABLE_NINETEEN].otyp = randartshortsword();
@@ -743,6 +752,7 @@ init_randarts()
 	artilist[ART_LOOKS_LIKE_A_DILDO].otyp = randartmace();
 	artilist[ART_INDOBURDENIA_VIRII].otyp = randartmace();
 	artilist[ART_KLOEB].otyp = randartclub();
+	artilist[ART_SERRATE_STRIKE_ON_IT].otyp = randartclub();
 	artilist[ART_BLOOD_MOON].otyp = randartclub();
 	artilist[ART_NOOBY_BONUS_STYLE].otyp = randartaxe();
 	artilist[ART_SEA_ANGERANCHOR].otyp = randartaxe();
@@ -760,6 +770,7 @@ init_randarts()
 	artilist[ART_PENDULUM_OF_BALANCE].otyp = randartmace();
 	artilist[ART_BLOODY_MACE].otyp = randartmace();
 	artilist[ART_POLAR_STAR].otyp = randartmorningstar();
+	artilist[ART_WHAT_A_BEAUTIFUL_MORNING].otyp = randartmorningstar();
 	artilist[ART_OGRE_AND_GIANTSLAYER].otyp = randartmorningstar();
 	artilist[ART_PARRYINGSTAFF].otyp = randartquarterstaff();
 	artilist[ART_STONEBITER].otyp = randartpickaxe();
@@ -809,6 +820,7 @@ init_randarts()
 	artilist[ART_REGROWN_RESOURCE].otyp = randartjavelin();
 	artilist[ART_NINJINGY].otyp = randartshuriken();
 	artilist[ART_LET_IT_STAY].otyp = randartdragonscales();
+	artilist[ART_PALATINO_S_CHOICE].otyp = randartdragonscales();
 	artilist[ART_MENGHETA_MATIC].otyp = randartdragonscales();
 	artilist[ART_HANGING_THREAD].otyp = randartdragonscales();
 	artilist[ART_JACINTA_S_PRECIOUS].otyp = randartdragonscales();
@@ -816,6 +828,7 @@ init_randarts()
 	artilist[ART_CLEAR_FIRST].otyp = randartdragonscales();
 	artilist[ART_ICE_FROM_THE_NORTH].otyp = randartdragonscales();
 	artilist[ART_PROTPOW].otyp = randartdragonscalemail();
+	artilist[ART_PHILIPPO_S_VEST].otyp = randartdragonscalemail();
 	artilist[ART_PARADOX_PUZZLE].otyp = randartdragonscalemail();
 	artilist[ART_STRONG_SECOND].otyp = randartdragonscalemail();
 	artilist[ART_IMPORTANT_DESIGN].otyp = randartdragonscalemail();
@@ -824,6 +837,7 @@ init_randarts()
 	artilist[ART_CUDDLE_CHALLENGE].otyp = randartdragonscalemail();
 	artilist[ART_PRISMATIC_DRAGON_PLATE].otyp = randartdragonscalemail();
 	artilist[ART_POFFGO].otyp = randartdragonscaleshield();
+	artilist[ART_QUENTIN_S_WARD].otyp = randartdragonscaleshield();
 	artilist[ART_LOW_SURPRISE].otyp = randartdragonscaleshield();
 	artilist[ART_DISTANT_THIRD].otyp = randartdragonscaleshield();
 	artilist[ART_MYSTERIOUS_SYMBOL].otyp = randartdragonscaleshield();
@@ -871,6 +885,7 @@ init_randarts()
 	artilist[ART_HOHO_DINGO].otyp = randartbootsX();
 	artilist[ART_HIGHWAY_FIGHTER].otyp = randartbootsX();
 	artilist[ART_SESDERIRO].otyp = randartmeleeweaponX();
+	artilist[ART_JASIEEN_S_MESSING].otyp = randartmeleeweaponX();
 	artilist[ART_BALL_SHOT_].otyp = randartmeleeweaponX();
 	artilist[ART_ALL_IN_ALL_IS_THE_BEST_BAC].otyp = randartmeleeweaponX();
 	artilist[ART_VORPALITY_TEMPTATION].otyp = randartmeleeweaponX();
@@ -898,6 +913,9 @@ init_randarts()
 	artilist[ART_SPECIAL_LACK].otyp = randartmeleeweaponX();
 	artilist[ART_WING_WING].otyp = randartmeleeweaponX();
 	artilist[ART_CARMOUFALSCH].otyp = randartspellbookX();
+	artilist[ART_UUUUUU_UUU____FRIEND_WOULD].otyp = randartspellbookX();
+	artilist[ART_COMUNDA_TRAENENGABE].otyp = randartspellbookX();
+	artilist[ART_MARIA_MAGDALENA_AMONG_THE_].otyp = randartspellbookX();
 	artilist[ART_AISHA__E_CU_TE_MOIR].otyp = randartspellbookX();
 	artilist[ART_ABISIMIBAALA_].otyp = randartspellbookX();
 	artilist[ART_YEAH__YEAH__ON_BARAKTO_N_G].otyp = randartspellbookX();
@@ -1080,6 +1098,7 @@ init_randarts()
 	artilist[ART_ND_D___N_NDMNN_ND___NDMN_N].otyp = randartimplantX();
 	artilist[ART_WHOOSHZAP].otyp = randartwandX();
 	artilist[ART_CLOUDYBAND].otyp = randartshirtX();
+	artilist[ART_UNDERWEAR_OF_CARMEN_ELEKTR].otyp = randartshirtX();
 	artilist[ART_STOCKTON_BRAND].otyp = randartshirtX();
 	artilist[ART_DAMAGO_KLARA].otyp = randartshirtX();
 	artilist[ART_GUAH_AVERT_SUEUE].otyp = randartshirtX();
@@ -1201,6 +1220,7 @@ init_randarts()
 	artilist[ART_CROSSBOW_OF_THE_GNOLL_LORD].otyp = randartcrossbowX();
 	artilist[ART_HOWLING_FLAIL].otyp = randartflailX();
 	artilist[ART_WARBOEMMEN].otyp = randartmaceX();
+	artilist[ART_CLOPPING_RHYTHM].otyp = randartmaceX();
 	artilist[ART_MACE_OF_ORCUS].otyp = randartmaceX();
 	artilist[ART_MACE_OF_THE_EVANGELIST].otyp = randartmaceX();
 	artilist[ART_UNWIELDYTINE].otyp = randarttridentX();
@@ -1224,6 +1244,7 @@ init_randarts()
 	artilist[ART_FAMOUS_LANCE].otyp = randartlanceX();
 	artilist[ART_HOLY_RANCE].otyp = randartlanceX();
 	artilist[ART_SERPENT_RING_OF_SET].otyp = randartringX();
+	artilist[ART_TRUE_SPEED_RING].otyp = randartringX();
 	artilist[ART_HOLY_GRAIL].otyp = randartquarterstaffX();
 	artilist[ART_FEEBILITY].otyp = randartflailX();
 	artilist[ART_LIBRA_OF_JUSTICE].otyp = randartflailX();
@@ -1246,6 +1267,7 @@ init_randarts()
 	artilist[ART_EN_GARDE____TOUCHE_].otyp = randartdaggerX();
 	artilist[ART_GEB_ME_ALL_YOUR_MONEY].otyp = randartdaggerX();
 	artilist[ART_NOCLAF].otyp = randartscimitarX();
+	artilist[ART_BETTER_HALF_MOON].otyp = randartscimitarX();
 	artilist[ART_BLUE_CORSAR_SWIMMING].otyp = randartscimitarX();
 	artilist[ART_FONLAUSCHI].otyp = randartpolearmX();
 	artilist[ART_RANKIS].otyp = randartpolearmX();
@@ -1295,6 +1317,7 @@ init_randarts()
 	artilist[ART_VILEA_S_SECRET].otyp = randartclawX();
 	artilist[ART_SUPERSTAB].otyp = randartclawX();
 	artilist[ART_VORPAL_RULER].otyp = randartsaberX();
+	artilist[ART_MI_BOMBO].otyp = randartsaberX();
 	artilist[ART_GUROSHIVETU_].otyp = randartsaberX();
 	artilist[ART_VENERATION_SABRE].otyp = randartsaberX();
 	artilist[ART_BLOOD_SMEARED_SAW].otyp = randartgrinderX();
@@ -1326,6 +1349,7 @@ init_randarts()
 	artilist[ART_TRUSTY_ADVENTURER_S_WHIP].otyp = randartwhipX();
 	artilist[ART_NEEDLESSLY_MEAN].otyp = randartwhipX();
 	artilist[ART_MOUNT_BOND].otyp = randartsaddleX();
+	artilist[ART_ALIGNMENT_GOLDEN].otyp = randartsaddleX();
 	artilist[ART_KERSIE_PERSIE].otyp = randartsaddleX();
 	artilist[ART_MILAGROS_CURVE].otyp = randartsaddleX();
 	artilist[ART_WI_O_WI_O_WACKIWE_].otyp = randartsaddleX();
@@ -1372,6 +1396,7 @@ init_appearance_randarts()
 	artilist[ART_BRAVO_HELMET].otyp = find_appearance_armor(APP_MUSICAL_HELMET);
 	artilist[ART_PHANTOM_OF_THE_OPERA].otyp = find_appearance_armor(APP_OPERA_CLOAK);
 	artilist[ART_HIGH_DESIRE_OF_FATALITY].otyp = find_appearance_armor(APP_EXPLOSIVE_BOOTS);
+	artilist[ART_STABILIZER_DETONATION].otyp = find_appearance_armor(APP_EXPLOSIVE_BOOTS);
 	artilist[ART_CHOICE_OF_MATTER].otyp = find_appearance_armor(APP_IRREGULAR_BOOTS);
 	artilist[ART_MELISSA_S_BEAUTY].otyp = find_appearance_armor(APP_WEDGE_BOOTS);
 	artilist[ART_CORINA_S_SNOWY_TREAD].otyp = find_appearance_armor(APP_WINTER_STILETTOS);
@@ -1497,6 +1522,7 @@ init_appearance_randarts()
 	artilist[ART_SHE_S_NOT_FORGOTTEN].otyp = find_appearance_armor(APP_PARTICULARLY_TERRIBLE_BOOTS);
 	artilist[ART_ANASTASIA_S_PLAYFULNESS].otyp = find_appearance_armor(APP_HUGGING_BOOTS);
 	artilist[ART_INA_S_TEARS].otyp = find_appearance_armor(APP_HUGGING_BOOTS);
+	artilist[ART_FRIEDERIKE_S_GANG_ACCEPTAN].otyp = find_appearance_armor(APP_HUGGING_BOOTS);
 	artilist[ART_KATIE_MELUA_S_FEMALE_WEAPO].otyp = find_appearance_armor(APP_FLEECY_BOOTS);
 	artilist[ART_LISSIE_S_SHEAGENTUR].otyp = find_appearance_armor(APP_FLEECY_BOOTS);
 	artilist[ART_COCKUETRY].otyp = find_appearance_armor(APP_FINGERLESS_GLOVES);
@@ -1588,6 +1614,7 @@ init_appearance_randarts()
 	artilist[ART_WIDEFORCE_GRIP].otyp = find_appearance_armor(APP_HOOKED_GLOVES);
 	artilist[ART_HEME_FLOW].otyp = find_appearance_armor(APP_BLADED_DISKS);
 	artilist[ART_CRUSH_THE_OPPOSITION].otyp = find_appearance_armor(APP_ATLAS_GLOVES);
+	artilist[ART_WORLD_S_WEIGHT].otyp = find_appearance_armor(APP_ATLAS_GLOVES);
 	artilist[ART_JURE_DE_LO].otyp = find_appearance_armor(APP_SPEEDY_GLOVES);
 	artilist[ART_CHEATER_S_PROSPERING].otyp = find_appearance_armor(APP_AIR_CLOAK);
 	artilist[ART_EREA_S_HERITAGE].otyp = find_appearance_armor(APP_VINDALE_CLOAK);
@@ -1678,12 +1705,15 @@ init_appearance_randarts()
 	artilist[ART_MAILIE_S_CHALLENGE].otyp = find_appearance_armor(APP_PINK_SNEAKERS);
 	artilist[ART_MERLOT_FUTURE].otyp = find_appearance_armor(APP_SKI_HEELS);
 	artilist[ART_MADELEINE_S_GIRL_FOOTSTEPS].otyp = find_appearance_armor(APP_CALF_LEATHER_SANDALS);
+	artilist[ART_MADELEINE_S_SUPER_CUTENESS].otyp = find_appearance_armor(APP_CALF_LEATHER_SANDALS);
 	artilist[ART_RUTH_S_MORTAL_ENEMY].otyp = find_appearance_armor(APP_VELCRO_SANDALS);
 	artilist[ART_LARISSA_S_ANGER].otyp = find_appearance_armor(APP_BUFFALO_BOOTS);
+	artilist[ART_SANDRA_S_CUTE_SPIKE].otyp = find_appearance_armor(APP_BUFFALO_BOOTS);
 	artilist[ART_PRETTY_ROOMMAID].otyp = find_appearance_armor(APP_HEROINE_MOCASSINS);
 	artilist[ART_ALISEH_S_RED_COLOR].otyp = find_appearance_armor(APP_LOLITA_BOOTS);
 	artilist[ART_KATIE_MELUA_S_FLEECINESS].otyp = find_appearance_armor(APP_WEAPON_LIGHT_BOOTS);
 	artilist[ART_SHARP_EDGED_AND_DANGEROUS].otyp = find_appearance_armor(APP_WEAPON_LIGHT_BOOTS);
+	artilist[ART_JESSICA_S_NUTSMASHERS].otyp = find_appearance_armor(APP_WEAPON_LIGHT_BOOTS);
 	artilist[ART_ELONA_S_SNAIL_TRAIL].otyp = find_appearance_armor(APP_RUBYNUS_HELMET);
 	artilist[ART_LORENZI_S_CLEANING_RESIDUE].otyp = find_appearance_armor(APP_EVERLASTING_BOOTS);
 
@@ -1756,6 +1786,7 @@ init_appearance_randarts()
 	artilist[ART_EGASSO_S_GIBBERISH].otyp = find_appearance_armor(APP_MULTILINGUITIS_GLOVES);
 	artilist[ART_SANDALS_OF_JESUS_CHRIST].otyp = find_appearance_armor(APP_THROWAWAY_SANDALS);
 	artilist[ART_ARTHUR_S_HIGH_HEELED_PLATF].otyp = find_appearance_armor(APP_SHARP_EDGED_SANDALS);
+	artilist[ART_LISA_S_ULTIMATE_DESTRUCTIO].otyp = find_appearance_armor(APP_SHARP_EDGED_SANDALS);
 	artilist[ART_GREEN_THUMB].otyp = find_appearance_armor(APP_NONDESCRIPT_GLOVES);
 	artilist[ART_GEAVY_GREAVES].otyp = find_appearance_armor(APP_LEAD_BOOTS);
 	artilist[ART_PERMINANT_INCREASE].otyp = find_appearance_armor(APP_MACHINERY_BOOTS);
@@ -1778,6 +1809,7 @@ init_appearance_randarts()
 	artilist[ART_PLAYING_ANASTASIA].otyp = find_appearance_armor(APP_CHELSEA_BOOTS);
 	artilist[ART_JASIEEN_S_FEAR].otyp = find_appearance_armor(APP_WEDGE_ESPADRILLES);
 	artilist[ART_SHE_REALLY_LIKES_IT].otyp = find_appearance_armor(APP_TREADED_HEELS);
+	artilist[ART_NADJA_S_LONG_WALK].otyp = find_appearance_armor(APP_TREADED_HEELS);
 	artilist[ART_SOARUP].otyp = find_appearance_armor(APP_HIGHER_HELMET);
 	artilist[ART_GODLY_POSTMAN].otyp = find_appearance_armor(APP_WINGED_SANDALS);
 	artilist[ART_SUCH_A_LOVELY_SHARK].otyp = find_appearance_armor(APP_REMORA_HEELS);
@@ -2811,6 +2843,12 @@ register boolean mod;
 
 		    if (otmp && otmp->oartifact == ART_PEER_CLEAR) {
 			otmp->spe += 10;
+		    }
+		    if (otmp && otmp->oartifact == ART_MEDIEVAL_MELENNIN_FARE) {
+			otmp->spe += rn1(3,3);
+		    }
+		    if (otmp && otmp->oartifact == ART_GREAT_GROUND_ATTACK) {
+			otmp->spe += 20;
 		    }
 		    if (otmp && otmp->oartifact == ART_SARUMAN_S_ALWAYS_VISION) {
 			otmp->spe += rnz(25);
@@ -4145,6 +4183,9 @@ skillswapredoX:
 		    if (otmp && otmp->oartifact == ART_FIND_ME_NEVERTHELESS__YOU_) {
 			otmp->oinvis = TRUE;
 		    }
+		    if (otmp && otmp->oartifact == ART_AND_A_EVEN_THE_P_) {
+			otmp->oinvis = TRUE;
+		    }
 		    if (otmp && otmp->oartifact == ART_SEM_BOOST) {
 			otmp->spe += 3;
 		    }
@@ -4324,6 +4365,35 @@ skillswapredoX:
 				skill_sanity_check(P_RIDING);
 				pline("You lose some knowledge of the riding skill!");
 			}
+
+		    }
+
+		    if (otmp && otmp->oartifact == ART_USELESS_THING_BECOMES_USEF) {
+			pline("Yay, you suddenly learn some more about fighting!");
+
+			if (P_MAX_SKILL(P_GENERAL_COMBAT) == P_ISRESTRICTED) {
+				unrestrict_weapon_skill(P_GENERAL_COMBAT);
+				pline("You can now learn the general combat skill!");
+			} else if (P_MAX_SKILL(P_GENERAL_COMBAT) == P_UNSKILLED) {
+				unrestrict_weapon_skill(P_GENERAL_COMBAT);
+				pline("You can now learn the general combat skill!");
+				P_MAX_SKILL(P_GENERAL_COMBAT) = P_BASIC;
+			} else if (P_MAX_SKILL(P_GENERAL_COMBAT) == P_BASIC) {
+				P_MAX_SKILL(P_GENERAL_COMBAT) = P_SKILLED;
+				pline("You can now become skilled in general combat!");
+			} else if (P_MAX_SKILL(P_GENERAL_COMBAT) == P_SKILLED) {
+				P_MAX_SKILL(P_GENERAL_COMBAT) = P_MASTER;
+				pline("You can now become master in general combat!");
+			} else if (P_MAX_SKILL(P_GENERAL_COMBAT) == P_EXPERT) {
+				P_MAX_SKILL(P_GENERAL_COMBAT) = P_SUPREME_MASTER;
+				pline("You can now become supreme master in general combat");
+			} else if (P_MAX_SKILL(P_GENERAL_COMBAT) == P_MASTER) {
+				P_MAX_SKILL(P_GENERAL_COMBAT) = P_SUPREME_MASTER;
+				pline("You can now become supreme master in general combat!");
+			} else if (P_MAX_SKILL(P_GENERAL_COMBAT) == P_GRAND_MASTER) {
+				P_MAX_SKILL(P_GENERAL_COMBAT) = P_SUPREME_MASTER;
+				pline("You can now become supreme master in general combat!");
+			} else pline("Sadly your knowledge of the general combat skill is already maxed.");
 
 		    }
 
@@ -5774,6 +5844,12 @@ skillswapredoX:
 		    if (otmp && otmp->oartifact == ART_GTWCTTWW) {
 			objects[otmp->otyp].oc_color = CLR_YELLOW;
 		    }
+		    if (otmp && otmp->oartifact == ART_ELIF_S_BEAUTY) {
+			objects[otmp->otyp].oc_color = CLR_WHITE;
+		    }
+		    if (otmp && otmp->oartifact == ART_SANDRA_S_CUTE_SPIKE) {
+			objects[otmp->otyp].oc_color = CLR_ORANGE;
+		    }
 		    if (otmp && otmp->oartifact == ART_TINPLAGUE) {
 			if (objects[otmp->otyp].oc_material != MT_SINNUM) objects[otmp->otyp].oc_material = MT_SINNUM;
 		    }
@@ -6586,6 +6662,7 @@ struct monst *mon;
 			case ART_SUPAHIT:
 			case ART_BANGSPRANG:
 			case ART_BLACK_MAW:
+			case ART_MI_BOMBO:
 			case ART_DEATH_MAW:
 			case ART_SCALPEL_OF_LIFE_AND_DEATH:
 			case ART_NADJA_S_BROKEN_NAIL:
@@ -6597,6 +6674,7 @@ struct monst *mon;
 			case ART_ROOMMATE_S_SPECIAL_IDEA:
 			case ART_MR__AHLBLOW_S_SIGNAGE:
 			case ART_CARAMBOLAGE:
+			case ART_HOMICIDE___:
 			case ART_DO_YOU_EVEN_LIFT:
 			case ART_MARINE_THREAT_NEUTERED:
 			case ART_WILD_HEAVY_SWINGS:
@@ -6706,7 +6784,13 @@ int tmp;
 
 	if (spec_dbon_applies) {
 
+	    if (otmp && otmp->oartifact == ART_MI_BOMBO) {
+			return rnd(max(tmp + 10, 1)); /* double damage and +10 */
+	    }
 	    if (otmp && otmp->oartifact == ART_PULVERIZE_EM) {
+			return rnd(max(tmp * 2, 1)); /* triple damage!! */
+	    }
+	    if (otmp && otmp->oartifact == ART_BETTER_HALF_MOON && (flags.moonphase == 2 || flags.moonphase == 6) ) {
 			return rnd(max(tmp * 2, 1)); /* triple damage!! */
 	    }
 	    if (otmp && otmp->oartifact == ART_LERYN_S_HAMMER) {
@@ -8886,12 +8970,91 @@ chargingchoice:
 			break;
 		}
 
+		if (obj->oartifact == ART_ELIF_S_BEAUTY) {
+			You("can select karate or kung-fu as your martial arts style. Choose a style; the prompt will loop until you make a choice.");
+			boolean madechoice = 0;
+
+			while (madechoice == 0) {
+				if (yn("Switch to the 'karate' style (higher unarmed to-hit, kick cannot be clumsy and not be dodged, can occasionally avoid bad effects, aggravates monsters, reduces your ability to use weapons)?")=='y') {
+					madechoice = 1; u.martialstyle = MARTIALSTYLE_KARATE;
+				} else if (yn("Switch to the 'kung fu' style (slightly improves your unarmed and kick damage and boosts unarmed to-hit, kick hits enemies more often, your weapons are less effective)?")=='y') {
+					madechoice = 1; u.martialstyle = MARTIALSTYLE_KUNGFU;
+				}
+			}
+
+			pline("Your new martial arts style is %s.", currentmartialstyle());
+
+			break;
+		}
+
+		if (obj->oartifact == ART_MI_AKUS_NEEEEEE) {
+			verbalize("Mi akus neeeeee!");
+			if (!Teleport_control) HTeleport_control = 2;
+			tele();
+			break;
+		}
+
+		if (obj->oartifact == ART_WOE_AKUET_AAAAAAA) {
+			if (u.ualign.record < 0) {
+				if (rn2(2)) {
+					verbalize("Woe akuet aaaaaa!");
+					pline("Uh-oh, you said one 'a' too little...");
+					badeffect();
+				} else {
+					verbalize("Woe akuet aaaaaaaa!");
+					pline("Uh-oh, you said one 'a' too many...");
+					badeffect();
+				}
+			} else {
+				verbalize("Woe akuet aaaaaaa!");
+				goodeffect();
+			}
+			break;
+		}
+
+		if (obj->oartifact == ART_NADJA_S_LONG_WALK) {
+			incr_itimeout(&HFast, 100);
+			You("feel faster.");
+			break;
+		}
+
+		if (obj->oartifact == ART_WHAT_A_BEAUTIFUL_MORNING) {
+			pline("The sun comes out!");
+			u.currentweather = WEATHER_SUNNY;
+			tell_main_weather();
+			break;
+		}
+
+		if (obj->oartifact == ART_STABILIZER_DETONATION) {
+			useupall(obj);
+			pline("KAABLAMM!!! Your explosive boots detonate!");
+			explode(u.ux, u.uy, ZT_SPELL(ZT_FIRE), rnd(u.ulevel * 2), 0, EXPL_FIERY);
+			losehp(rnz(u.ulevel * 2), "exploding TNT boots", KILLED_BY); /* your fault for invoking them, so the rnz will stay --Amy */
+			set_wounded_legs(LEFT_SIDE, HWounded_legs + 1000);
+			set_wounded_legs(RIGHT_SIDE, HWounded_legs + 1000);
+			break;
+		}
+
 		if (obj->oartifact == ART_REWIND_PEBBLE) {
 			obj->invoketimer += rnz(10000);
 			u.uhp = u.uhpmax;
 			if (Upolyd) u.mh = u.mhmax;
 			flags.botl = TRUE;
 			use_temporary_tech(T_PHASE_DOOR);
+			break;
+		}
+
+		if (obj->oartifact == ART_JESSICA_S_NUTSMASHERS) {
+			use_temporary_tech(T_ASIAN_KICK);
+			break;
+		}
+
+		if (obj->oartifact == ART_JASIEEN_S_MESSING) {
+			if (flags.female) use_temporary_tech(T_EXTRA_LONG_SQUEAK);
+			else {
+				You_feel("healthy for the time being.");
+				incr_itimeout(&HPoison_resistance, rnz(4000));
+			}
 			break;
 		}
 

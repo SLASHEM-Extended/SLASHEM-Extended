@@ -503,7 +503,9 @@ register boolean clumsy;
 
 	if (uarmf && itemhasappearance(uarmf, APP_WEAPON_LIGHT_BOOTS)) {
 		dmg += u.ulevel;
-		if (uarmf && uarmf->oartifact == ART_SHARP_EDGED_AND_DANGEROUS) {
+		if (uarmf && uarmf->oartifact == ART_JESSICA_S_NUTSMASHERS && tech_inuse(T_ASIAN_KICK)) {
+			You("mercilessly drive your hard, pointy stiletto heel up against %s's pubic bone.", mon_nam(mon));
+		} else if (uarmf && uarmf->oartifact == ART_SHARP_EDGED_AND_DANGEROUS) {
 
 			if (!u.ualign.sins || (u.ualign.sins && !rn2(u.ualign.sins))) {
 				increasesincounter(1);
@@ -527,6 +529,8 @@ register boolean clumsy;
 	if (uarmf && itemhasappearance(uarmf, APP_YELLOW_SNEAKERS)) dmg *= 2;
 
 	if (uarmf && itemhasappearance(uarmf, APP_CALF_LEATHER_SANDALS)) clumsy = FALSE;
+	if (uarmf && uarmf->oartifact == ART_MADELEINE_S_SUPER_CUTENESS) clumsy = FALSE;
+	if (uarmf && uarmf->oartifact == ART_JANE_S_ATTRACTIVENESS) clumsy = FALSE;
 	if (u.martialstyle == MARTIALSTYLE_KUNGFU && !rn2(3)) clumsy = FALSE;
 	if (u.martialstyle == MARTIALSTYLE_KARATE) clumsy = FALSE;
 
@@ -1009,6 +1013,22 @@ register boolean clumsy;
 
 	}
 
+	if (uarmf && uarmf->oartifact == ART_SANDRA_S_CUTE_SPIKE) {
+		mon->bleedout += rnd(12);
+		pline("Your cute spikes sting %s very painfully!", mon_nam(mon));
+	}
+
+	if (uarmf && uarmf->oartifact == ART_SYLVIE_S_BLOODSCRATCH) {
+		mon->bleedout += rnd(8);
+		pline("Your little heel scratches a %sy wound on %s's %s!", mbodypart(mon, BLOOD), mon_nam(mon), makeplural(mbodypart(mon, LEG)) );
+	}
+
+	if (uarmf && uarmf->oartifact == ART_LISA_S_ULTIMATE_DESTRUCTIO) {
+		mon->bleedout += rnd(20);
+		adjalign(-1);
+		pline("You totally scratch %sy wounds on %s's %s with your heels!", mbodypart(mon, BLOOD), mon_nam(mon), makeplural(mbodypart(mon, LEG)) );
+	}
+
 	if (uarmh && uarmh->oartifact == ART_HILMA_S_AGE) {
 		mon->bleedout += rn1(5,5);
 		pline("You violently scratch %s's %s!", mon_nam(mon), mbodypart(mon, LEG));
@@ -1432,7 +1452,7 @@ register xchar x, y;
 
 	if (uarmf && uarmf->oartifact == ART_KYLIE_LUM_S_SNAKESKIN_BOOT) i += 6000;
 
-	if((i < (j*3)/10) && !(uarmf && uarmf->oartifact == ART_MAILIE_S_CHALLENGE) && !(uarmf && uarmf->oartifact == ART_ALMUT_S_NOCARE) && !carryingarti(ART_GONNA_KICK_YOUR_ASS) && !(uwep && uwep->oartifact == ART_INSECTMASHER) && !(uwep && uwep->oartifact == ART_BLU_TOE) && !(uarmf && uarmf->oartifact == ART_FRONT_TARGET) && !(uarmf && uarmf->oartifact == ART_ELENETTES) && !(uarmc && uarmc->oartifact == ART_MARC_S_MANAFILL && !flags.female) && u.martialstyle != MARTIALSTYLE_KARATE && !(uarmf && uarmf->oartifact == ART_JOHN_S_REDBLOCK) && !(uarmf && uarmf->oartifact == ART_EVIL_HAIRTEAR) && !(uarmf && itemhasappearance(uarmf, APP_CALF_LEATHER_SANDALS)) ) {
+	if((i < (j*3)/10) && !(uarmf && uarmf->oartifact == ART_MAILIE_S_CHALLENGE) && !(uarmf && uarmf->oartifact == ART_ALMUT_S_NOCARE) && !carryingarti(ART_GONNA_KICK_YOUR_ASS) && !(uwep && uwep->oartifact == ART_INSECTMASHER) && !(uwep && uwep->oartifact == ART_BLU_TOE) && !(uarmf && uarmf->oartifact == ART_FRONT_TARGET) && !(uarmf && uarmf->oartifact == ART_ELENETTES) && !(uarmf && uarmf->oartifact == ART_JANE_S_ATTRACTIVENESS) && !(uarmf && uarmf->oartifact == ART_MADELEINE_S_SUPER_CUTENESS) && !(uarmc && uarmc->oartifact == ART_MARC_S_MANAFILL && !flags.female) && u.martialstyle != MARTIALSTYLE_KARATE && !(uarmf && uarmf->oartifact == ART_JOHN_S_REDBLOCK) && !(uarmf && uarmf->oartifact == ART_EVIL_HAIRTEAR) && !(uarmf && itemhasappearance(uarmf, APP_CALF_LEATHER_SANDALS)) ) {
 		if((!rn2((i < j/10) ? 2 : (i < j/5) ? 3 : 4)) || (isfriday && !rn2(5))) {
 			if(martial() && !rn2(isfriday ? 10 : 2)) goto doit;
 			Your("clumsy kick does no damage.");
@@ -1460,6 +1480,8 @@ register xchar x, y;
 	if (uarmf && uarmf->oartifact == ART_EVIL_HAIRTEAR) clumsy = FALSE;
 	if (uarmf && uarmf->oartifact == ART_JOHN_S_REDBLOCK) clumsy = FALSE;
 	if (uwep && uwep->oartifact == ART_BLU_TOE) clumsy = FALSE;
+	if (uarmf && uarmf->oartifact == ART_MADELEINE_S_SUPER_CUTENESS) clumsy = FALSE;
+	if (uarmf && uarmf->oartifact == ART_JANE_S_ATTRACTIVENESS) clumsy = FALSE;
 
 	if (uarmf && itemhasappearance(uarmf, APP_CALF_LEATHER_SANDALS)) clumsy = FALSE;
 	if (u.martialstyle == MARTIALSTYLE_KUNGFU && !rn2(3)) clumsy = FALSE;

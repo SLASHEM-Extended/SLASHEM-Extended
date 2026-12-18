@@ -38,7 +38,7 @@ const struct worn {
 /* This only allows for one blocking item per property */
 #define w_blocks(o,m) \
 		((o->otyp == MUMMY_WRAPPING && ((m) & W_ARMC)) ? INVIS : \
-		 (o->otyp == CORNUTHAUM && ((m) & W_ARMH) && \
+		 (o->otyp == CORNUTHAUM && !(o->oartifact == ART_EVERYONE_CAN_BE_A_WIZARD_) && ((m) & W_ARMH) && \
 			!Role_if(PM_WIZARD)) ? CLAIRVOYANT : \
 		 (is_boots(o) && o->otyp != ELVEN_BOOTS && ((m) & W_ARMF) && \
 		 	Role_if(PM_HOBBIT)) ? STEALTH : 0)

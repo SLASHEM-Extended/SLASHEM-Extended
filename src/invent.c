@@ -35951,6 +35951,100 @@ boolean obscurefirst; /* skip the screen that gives the item class description *
 					pline("Artifact specs: allows you to exercise your stats faster, but they get abused if you don't train them regularly. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Build specialization enforced.'"); break;
 				case ART_REWIND_PEBBLE:
 					pline("Artifact specs: can be invoked to heal your HP back to full and activate the phase door technique. The timeout of this artifact invocation is quite a bit higher than that of other artifacts. This artifact was designed by honorary SLEX devteam member ChatGPT, who has this to say: 'Sometimes helpful. Sometimes horrifying.'"); break;
+				case ART_BETTER_HALF_MOON:
+					pline("Artifact specs: +5 to-hit and double damage, or triple damage if it's currently a half moon."); break;
+				case ART_GREAT_GROUND_ATTACK:
+					pline("Artifact specs: spawns with more charges and cannot be destroyed by lightning."); break;
+				case ART_PALATINO_S_CHOICE:
+					pline("Artifact specs: if they're still a set of dragon scales, they give +9 AC, but if they've been enchanted to dragon scale mail they reduce the damage you take instead."); break;
+				case ART_PHILIPPO_S_VEST:
+					pline("Artifact specs: boosts your AC by 5 when worn."); break;
+				case ART_QUENTIN_S_WARD:
+					pline("Artifact specs: boosts your AC by 2 and your chance to block by 15%% when worn."); break;
+				case ART_WHAT_A_BEAUTIFUL_MORNING:
+					pline("Artifact specs: +12 fire damage and reflection when wielded, can be invoked to change the weather to 'sunny'."); break;
+				case ART_SERRATE_STRIKE_ON_IT:
+					pline("Artifact specs: +8 damage, greatly increased chance of critical hits and the critical hits also deal much more damage."); break;
+				case ART_NADJA_S_LONG_WALK:
+					pline("Artifact specs: half physical damage when worn and allows you to train the type 3 (block heels) twice as fast, can be invoked to gain temporary speed."); break;
+				case ART_CLOPPING_RHYTHM:
+					pline("Artifact specs: +6 damage, free action and 6 extra points of AC when wielded."); break;
+				case ART_TRUE_SPEED_RING:
+					pline("Artifact specs: very fast speed when worn. This artifact allows you to have the speed property even while it's deactivated."); break;
+				case ART_HOMICIDE___:
+					pline("Artifact specs: triple damage, but equipping it gives you the homicider hybrid race permanently if you don't already have that one."); break;
+				case ART_SHE_S_PUSH_IS_SO_PUSH:
+					pline("Artifact specs: reading it boosts your charisma by 1-2 points but also gives the ronja trap effect for a while."); break;
+				case ART_AND_A_EVEN_THE_P_:
+					pline("Artifact specs: +5 to-hit and +6 damage, spawns invisible, fires slightly faster, lawful."); break;
+				case ART_STABILIZER_DETONATION:
+					pline("Artifact specs: boosts your AC by 5 when worn and doesn't randomly detonate. They can be invoked to detonate them, though."); break;
+				case ART_MEDIEVAL_MELENNIN_FARE:
+					pline("Artifact specs: boosts your AC by 3 and spawns with a higher enchantment value. This artifact can safely be enchanted up to +10."); break;
+				case ART_JESSICA_S_NUTSMASHERS:
+					pline("Artifact specs: resist confusion and free action when worn, can be invoked to perform the 'asian kick' technique. While that one is active, kicking a monster won't increase the sin counter."); break;
+				case ART_JASIEEN_S_MESSING:
+					pline("Artifact specs: +10 damage, boosts your AC by 10 and allows you to resist bad effects half the time. Can be invoked to perform the 'extra long squeak' technique if you're female or gain temporary poison resistance if you're male."); break;
+				case ART_WORLD_S_WEIGHT:
+					pline("Artifact specs: boosts your strength when worn, especially if your base value is 18 or higher. They greatly boost your carry capacity including the maximum and give great resistance to all forms of strength drain."); break;
+				case ART_STRING_THEORY_ALMA_MURA:
+					pline("Artifact specs: reading it allows rays to pass through walls for a while."); break;
+				case ART_SEVE_BEFORE__SEVE_BEFINE:
+					pline("Artifact specs: reading it boosts your AC by 7 points for a while."); break;
+				case ART_UNDERWEAR_OF_CARMEN_ELEKTR:
+					pline("Artifact specs: reflection, sanity treble and resistances to fire, cold, poison, shock and acid when worn."); break;
+				case ART_ALIGNMENT_GOLDEN:
+					pline("Artifact specs: if you're using it to ride a steed whose alignment matches your own, you aggravate monsters and the steed only takes half damage."); break;
+				case ART_MARIA_MAGDALENA_AMONG_THE_:
+					pline("Artifact specs: reading it boosts your alignment by 100 and the maximum by 10, but also gives the magdalena trap effect for a while."); break;
+				case ART_WOE_AKUET_AAAAAAA:
+					pline("Artifact specs: can be invoked for a random good effect, as long as you can spell the name of this artifact properly. Otherwise, it'll give a bad effect."); break;
+				case ART_MI_AKUS_NEEEEEE:
+					pline("Artifact specs: can be invoked for a controlled teleport. But beware, it may randomly be uncontrolled."); break;
+				case ART_KITCHI_KITCHI_JAJA_SADSA:
+					pline("Artifact specs: reading it scrambles the languages and gives +1 MC for a while."); break;
+				case ART_COMUNDA_TRAENENGABE:
+					pline("Artifact specs: reading it gives temporary resistance to drain life and teleport control."); break;
+				case ART_MI_BOMBO:
+					pline("Artifact specs: +10 damage and also double damage but it often says 'MI BOMBO'. This artifact was suggested by maxlunar."); break;
+				case ART_BURTHYST___DO_THIS:
+					pline("Artifact specs: +15 damage, wielding it grants reflection and resist confusion."); break;
+				case ART_IF_I____HEAVEN_GOT_YOU_:
+					pline("Artifact specs: reading it reduces divine anger by one but gives the no return trap effect for a while."); break;
+				case ART_UUUUUU_UUU____FRIEND_WOULD:
+					pline("Artifact specs: reading it makes it so that monsters spawn peaceful more often for a while."); break;
+				case ART_VICTORIA_S_FORTITUDE:
+					pline("Artifact specs: deals +20 damage to all monsters whose level is half of your level or lower, becomes erosionproof when wielded and gives petrification resistance but can dull down into the negatives when used repeatedly."); break;
+				case ART_ELIF_S_BEAUTY:
+					pline("Artifact specs: they're colored white and grant cold immunity when worn. Can be invoked to select 'karate' or 'kung-fu' as your martial arts style."); break;
+				case ART_MADELEINE_S_SUPER_CUTENESS:
+					pline("Artifact specs: +10 charisma when worn and your kick cannot be clumsy, mystery and disintegration resistance."); break;
+				case ART_SANDRA_S_CUTE_SPIKE:
+					pline("Artifact specs: they're colored orange and deal bleeding damage when you kick enemies."); break;
+				case ART_LISA_S_ULTIMATE_DESTRUCTIO:
+					pline("Artifact specs: +8 kick damage and your kick also deals lots of bleeding damage to the enemy but at the cost of alignment."); break;
+				case ART_FRIEDERIKE_S_GANG_ACCEPTAN:
+					pline("Artifact specs: +6 kick damage, becomes +12 when equipped if it was lower and grants resist sleep and petrification, and they cannot be withered but you'll have the friederike, charlotte and greta trap effects while wearing them."); break;
+				case ART_JANE_S_ATTRACTIVENESS:
+					pline("Artifact specs: +5 charisma and mystery resistance when worn and your charisma is sustained against draining effects, your kick cannot be clumsy, boosts your AC by 3 and allows you to occasionally avoid projectiles."); break;
+				case ART_OBERHEAVYPROT:
+					pline("Artifact specs: boosts your AC by 20 and your MC by 1 when worn but makes it quite a bit harder to cast spells."); break;
+				case ART_DODGENMONK:
+					pline("Artifact specs: can be worn by a monk or jedi without hindering martial arts or lightsaber combat, and gives a 1 in 3 chance of dodging projectiles. Yes, dodging in full plate mail is possible!!!"); break;
+				case ART_TIME_FOR_THE_TINFOIL_HAT__:
+					pline("Artifact specs: made of alumen, blocks clairvoyance and enacts the worst news ever since the householder's convention forced everyone to walk around in old rags from the wasteland. Translation: the enclave will arrive if you put it on. While wearing it, you have 30%% extra chance to block when using a shield, and also magic and psi resistance."); break;
+				case ART_EVERYONE_CAN_BE_A_WIZARD_:
+					pline("Artifact specs: boosts your intelligence quite a bit when worn. Also, every character will have clairvoyance when wearing it."); break;
+				case ART_LINDSAY_S_SPYING_ABILITIES:
+					pline("Artifact specs: double stealth when worn and +1 multishot when using firearms."); break;
+				case ART_SYLVIE_S_BLOODSCRATCH:
+					pline("Artifact specs: cold resistance when worn and your kick deals bleeding damage to enemies."); break;
+				case ART_PLUSUSPEED:
+					pline("Artifact specs: also grants intrinsic speed when worn."); break;
+				case ART_NON_LIGHTNING:
+					pline("Artifact specs: shock resistance when worn, and your items cannot be destroyed by lightning."); break;
+				case ART_USELESS_THING_BECOMES_USEF:
+					pline("Artifact specs: when it generated, your general combat skill was improved. But apart from that it's mostly bad."); break;
 
 				default:
 					pline("Missing artifact description (this is a bug). Tell Amy about it, including the name of the artifact in question, so she can add it!"); break;

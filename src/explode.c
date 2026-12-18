@@ -667,6 +667,13 @@ boolean yours; /* is it your fault (for killing monsters) */
 			if (damu < 1) damu = 1;
 		}
 
+		if (uarm && uarm->oartifact == ART_PALATINO_S_CHOICE && uarm->otyp >= GRAY_DRAGON_SCALE_MAIL && uarm->otyp <= YELLOW_DRAGON_SCALE_MAIL && damu > 0) {
+			damu++;
+			damu *= 9;
+			damu /= 10;
+			if (damu < 1) damu = 1;
+		}
+
 		if (Race_if(PM_CARTHAGE) && u.usteed && (mcalcmove(u.usteed) < 12) && damu > 0) {
 			damu++;
 			damu *= 4;

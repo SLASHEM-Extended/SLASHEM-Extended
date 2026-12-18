@@ -7382,12 +7382,14 @@ struct monst *mon;
 		if (uarmu && uarmu->oartifact == ART_COVER_THE_SEXY_BUTT) armpro += 2;
 		if (uarmc && uarmc->oartifact == ART_TRINSER_SMILEY) armpro++;
 		if (uarmf && uarmf->oartifact == ART_HANNAH_S_INNOCENCE) armpro += 2;
+		if (u.tempmultilingumc) armpro++;
 		if (u.arti_carry_greatermagicresister) armpro += 3;
 		if (uarm && uarm->otyp == NOPE_DRAGON_SCALES) armpro += 2;
 		if (uarmc && uarmc->oartifact == ART_EMIL_S_MANTLE_OF_RESOLVE) armpro += 2;
 		if (u.arti_carry_cloudedgeode) armpro++;
 		if (u.arti_carry_legendariumpercent) armpro += 2;
 		if (u.arti_carry_diamondpoised) armpro += 1;
+		if (uarm && uarm->oartifact == ART_OBERHEAVYPROT) armpro += 1;
 		if (uarmc && uarmc->oartifact == ART_ADRIA_S_MIMICKING) armpro += 2;
 		if (uarmh && uarmh->oartifact == ART_GISELA_S_TRICK) armpro += 3;
 		if (uarm && uarm->oartifact == ART_EMSE_TRADE) armpro += 3;
@@ -20021,6 +20023,13 @@ register int n;
 		n++;
 		n *= 4;
 		n /= 5;
+		if (n < 1) n = 1;
+	}
+
+	if (uarm && uarm->oartifact == ART_PALATINO_S_CHOICE && uarm->otyp >= GRAY_DRAGON_SCALE_MAIL && uarm->otyp <= YELLOW_DRAGON_SCALE_MAIL && n > 0) {
+		n++;
+		n *= 9;
+		n /= 10;
 		if (n < 1) n = 1;
 	}
 

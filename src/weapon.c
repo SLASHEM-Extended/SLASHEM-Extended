@@ -1229,6 +1229,7 @@ struct monst *mon;
 	if (uwep && uwep->oartifact == ART_SEA_ANGERANCHOR && (rnd(10) < 4) ) willcriticalhit = TRUE;
 	if (uwep && uwep->oartifact == ART_FUNE_NO_IKARI && (rnd(10) < 4) ) willcriticalhit = TRUE;
 	if (uimplant && uimplant->oartifact == ART_YOU_HAVE_GECRITTED && !rn2(powerfulimplants() ? 5 : 10) ) willcriticalhit = TRUE;
+	if (uwep && uwep->oartifact == ART_SERRATE_STRIKE_ON_IT && !rn2(5)) willcriticalhit = TRUE;
 
 	if (uarmc && uarmc->oartifact == ART_ROKKO_CHAN_S_SUIT) willcriticalhit = 0;
 	if (u.finalmercy1) willcriticalhit = 0;
@@ -2860,6 +2861,8 @@ struct monst *mon;
 	if (willcriticalhit) {
 		int criticalhitbonus = 100;
 		if (u.arti_carry_laughingbasalt) criticalhitbonus += 100;
+		if (uwep && uwep->oartifact == ART_SERRATE_STRIKE_ON_IT) criticalhitbonus += 100;
+
 		if (u.arti_carry_doubtstone) criticalhitbonus /= 2;
 
 		pline("Critical hit!");
@@ -7232,6 +7235,7 @@ int degree;
 	if (uarmh && uarmh->oartifact == ART_WUMMERSOUND && skill == P_TECHNIQUES) degree *= 2;
 	if (uarmc && uarmc->oartifact == ART_INA_S_APPRENTICESHIP && skill == P_HEALING_SPELL) degree *= 3;
 	if (uarmf && uarmf->oartifact == ART_INGRID_S_SECRETARY_OFFICE && skill == P_CONE_HEELS) degree *= 3;
+	if (uarmf && uarmf->oartifact == ART_NADJA_S_LONG_WALK && skill == P_BLOCK_HEELS) degree *= 2;
 	if (uarmg && uarmg->oartifact == ART_NIA_S_NEAR_MISS && skill == P_MISSILE_WEAPONS) degree *= 2;
 	if (uarm && uarm->oartifact == ART_POETT_ROEODOER_CHOENGOE && skill == P_BODY_ARMOR) degree *= 2;
 	if (bmwride(ART_KERSIE_PERSIE) && skill == P_RIDING) degree *= 2;

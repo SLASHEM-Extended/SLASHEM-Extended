@@ -5822,6 +5822,13 @@ int k_format; /* WAC k_format is an int */
 		if (n < 1) n = 1;
 	}
 
+	if (uarm && uarm->oartifact == ART_PALATINO_S_CHOICE && uarm->otyp >= GRAY_DRAGON_SCALE_MAIL && uarm->otyp <= YELLOW_DRAGON_SCALE_MAIL && n > 0) {
+		n++;
+		n *= 9;
+		n /= 10;
+		if (n < 1) n = 1;
+	}
+
 	if (Race_if(PM_VIKING) && n > 0) {
 		n *= 5;
 		n /= 4;
@@ -6159,6 +6166,7 @@ max_carr_cap() /* your absolute maximum carry cap (the actual one is lower, see 
 	if (u.planesentered) maxcarrcap += 1000;
 	if (u.freeplaymode) maxcarrcap += 2000;
 	if (u.ulevel >= 20) maxcarrcap += ((u.ulevel - 19) * 20);
+	if (uarmg && uarmg->oartifact == ART_WORLD_S_WEIGHT) maxcarrcap += 1000;
 	if (uarm && uarm->oartifact == ART_TRIANGLE_GIRL) {
 		maxcarrcap += 1000;
 		if (flags.female && u.ulevel < 10) maxcarrcap += 4000;
@@ -6273,6 +6281,7 @@ weight_cap() /* your current max carry cap (the one displayed on the bottom stat
 		if (u.xtralevelmult > 1) carrcap += ((u.xtralevelmult - 1) * 100);
 	}
 	if (u.tempcarrcap1000) carrcap += 1000;
+	if (uarmg && uarmg->oartifact == ART_WORLD_S_WEIGHT) carrcap += 1000;
 	if (uarm && uarm->oartifact == ART_TRIANGLE_GIRL) {
 		carrcap += 1000;
 		if (flags.female && u.ulevel < 10) carrcap += 4000;

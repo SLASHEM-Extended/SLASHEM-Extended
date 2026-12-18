@@ -11732,6 +11732,16 @@ register int osym, dmgtyp;
 				break;
 			}
 
+			if (obj && obj->oartifact == ART_GREAT_GROUND_ATTACK) {
+				skip++;
+				break;
+			}
+
+			if (uamul && uamul->oartifact == ART_NON_LIGHTNING) {
+				skip++;
+				break;
+			}
+
 			if (uarmf && uarmf->oartifact == ART_ALL_WEATHER_HEELS) {
 				skip++;
 				break;

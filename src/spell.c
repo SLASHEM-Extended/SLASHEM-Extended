@@ -3380,10 +3380,50 @@ struct obj *book2;
 
 	*/
 
+	if (book2->oartifact == ART_SHE_S_PUSH_IS_SO_PUSH) {
+		if (!FemtrapActiveRuth) pline("Somehow, the women have learned to heal their wounds quickly.");
+		FemaleTrapRonja += rnz(10000);
+		adjattrib(A_CHA, rnd(2), FALSE, TRUE);
+	}
+
+	if (book2->oartifact == ART_MARIA_MAGDALENA_AMONG_THE_) {
+		if (!FemtrapActiveRuth) pline("Oh, apparently you have to fight some particularly burly women. That's gonna be difficult.");
+		FemaleTrapMagdalena += rnz(10000);
+		adjalign(100);
+		u.alignlim += 10;
+		You_feel("pious.");
+	}
+
+	if (book2->oartifact == ART_STRING_THEORY_ALMA_MURA) {
+		u.tempbeamthroughwall += rnz(10000);
+		pline("Beams can go through walls now!");
+	}
+
+	if (book2->oartifact == ART_UUUUUU_UUU____FRIEND_WOULD) {
+		u.tempuuufriend += rnz(5000);
+		You_feel("more peaceful than before.");
+	}
+
+	if (book2->oartifact == ART_KITCHI_KITCHI_JAJA_SADSA) {
+		u.tempmultilingumc += rnz(10000);
+		You_feel("protected from magical effects, but the languages have been scrambled...");
+	}
+
+	if (book2->oartifact == ART_SEVE_BEFORE__SEVE_BEFINE) {
+		u.tempsevenac += rnz(10000);
+		You_feel("protected!");
+	}
+
 	if (book2->oartifact == ART_DETECTING_THE_MONSTERS__A_) {
 		incr_itimeout(&HDetect_monsters, 500);
 		see_monsters();
 		You("sense monsters"); /* missing period is intentional because it's the CoW message --Amy */
+	}
+
+	if (book2->oartifact == ART_COMUNDA_TRAENENGABE) {
+		incr_itimeout(&HDrain_resistance, rnz(5000));
+		incr_itimeout(&HTeleport_control, rnz(5000));
+		You_feel("controlled and resistant to drain life!");
 	}
 
 	if (book2->oartifact == ART_AMY_WHY_DO_YOU_ADD_ALL_THO) {
@@ -3393,6 +3433,18 @@ struct obj *book2;
 	if (book2->oartifact == ART_LOOKING_FOR_A_CURE_FOR_MAD) {
 		You_feel("much less sane than before.");
 		reducesanity(rnz(100));
+	}
+
+	if (book2->oartifact == ART_IF_I____HEAVEN_GOT_YOU_) {
+		NoReturnEffect += rnz(10000);
+		if (u.ugangr) {
+			u.ugangr--;
+			if (!u.ugangr) {
+				pline("%s seems %s.", u_gname(), FunnyHallu ? "cosmic (not a new fact)" : "mollified");
+			} else {
+				pline("%s seems %s.", u_gname(), FunnyHallu ? "groovy" : "slightly mollified");
+			}
+		}
 	}
 
 	if (book2->oartifact == ART_PURPLE_RAIN__PURPLE_RAIN__) {
@@ -15981,7 +16033,7 @@ int spell;
 	statused = ACURR(urole.spelstat);
 
 	/* Calculate armor penalties */
-	if (uarm && !SpellColorMetal && !(uarm->blessed && !issoviet) && !(uarm->otyp >= ELVEN_TOGA && uarm->otyp <= ROBE_OF_WEAKNESS) && !(uarm->oartifact == ART_HA_MONK) && !(uarm->oartifact == ART_BOBAIS) && !(uarm->oartifact == ART_AMMY_S_RETRIBUTION) ) 
+	if (uarm && !SpellColorMetal && !(uarm->blessed && !issoviet) && !(uarm->otyp >= ELVEN_TOGA && uarm->otyp <= ROBE_OF_WEAKNESS) && !(uarm->oartifact == ART_HA_MONK) && !(uarm->oartifact == ART_DODGENMONK) && !(uarm->oartifact == ART_BOBAIS) && !(uarm->oartifact == ART_AMMY_S_RETRIBUTION) ) 
 	    splcaster += (issoviet ? 2 : 1);
 
 	/* Robes are body armour in SLASH'EM */
@@ -16639,6 +16691,7 @@ int spell;
 	if (uarmh && uarmh->oartifact == ART_FRIEDRICH_S_BATTLE_VISOR) chance -= 20;
 	if (uwep && uwep->oartifact == ART_SUCKSTRIKE) chance -= 20;
 	if (u.twoweap && uswapwep && uswapwep->oartifact == ART_SUCKSTRIKE) chance -= 20;
+	if (uarm && uarm->oartifact == ART_OBERHEAVYPROT) chance -= 20;
 	if (StrongMagicVacuum) chance -= 50;
 
 	if (Race_if(PM_PLAYER_GOLEM)) {

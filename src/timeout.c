@@ -276,6 +276,12 @@ nh_timeout()
 		if (!u.tempharenwah) You("feel that the animals are no longer as peaceful as before.");
 	}
 
+	if (u.tempuuufriend) {
+		u.tempuuufriend--;
+		if (u.tempuuufriend < 0) u.tempuuufriend = 0; /* fail safe */
+		if (!u.tempuuufriend) You("feel that the monsters are no longer as peaceful as before.");
+	}
+
 	if (u.tempwwwww) {
 		u.tempwwwww--;
 		if (u.tempwwwww < 0) u.tempwwwww = 0; /* fail safe */
@@ -424,6 +430,24 @@ nh_timeout()
 		u.temptohitmeleed20--;
 		if (u.temptohitmeleed20 < 0) u.temptohitmeleed20 = 0; /* fail safe */
 		if (!u.temptohitmeleed20) You("no longer have a to-hit bonus.");
+	}
+
+	if (u.tempbeamthroughwall) {
+		u.tempbeamthroughwall--;
+		if (u.tempbeamthroughwall < 0) u.tempbeamthroughwall = 0; /* fail safe */
+		if (!u.tempbeamthroughwall) pline("Beams can no longer go through walls now.");
+	}
+
+	if (u.tempsevenac) {
+		u.tempsevenac--;
+		if (u.tempsevenac < 0) u.tempsevenac = 0; /* fail safe */
+		if (!u.tempsevenac) You_feel("less protected!");
+	}
+
+	if (u.tempmultilingumc) {
+		u.tempmultilingumc--;
+		if (u.tempmultilingumc < 0) u.tempmultilingumc = 0; /* fail safe */
+		if (!u.tempmultilingumc) You_feel("less protected from magic, but the languages seem to have returned to normal too.");
 	}
 
 	if (u.tempeclipseritegd) {
@@ -1435,7 +1459,7 @@ nh_timeout()
 
 	}
 
-	if (uarmf && itemhasappearance(uarmf, APP_EXPLOSIVE_BOOTS) && !rn2(uarmf->oartifact ? 200000 : 50000) ) {
+	if (uarmf && itemhasappearance(uarmf, APP_EXPLOSIVE_BOOTS) && !(uarmf->oartifact == ART_STABILIZER_DETONATION) && !rn2(uarmf->oartifact ? 200000 : 50000) ) {
 	      useup(uarmf);
 		pline("KAABLAMM!!! Your explosive boots suddenly detonate!");
 		explode(u.ux, u.uy, ZT_SPELL(ZT_FIRE), rnd(u.ulevel * 2), 0, EXPL_FIERY);

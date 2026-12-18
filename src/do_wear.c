@@ -569,6 +569,10 @@ Boots_on()
 	pline("Tears run down your cheeks as you put on these boots and realize they've become cursed.");
     }
 
+    if (uarmf && uarmf->oartifact == ART_FRIEDERIKE_S_GANG_ACCEPTAN) {
+	if (uarmf->spe < 12) uarmf->spe = 12;
+    }
+
     if (uarmf && uarmf->oartifact == ART_NINA_S_NONCOOPERATION) {
 	uarmf->oerodeproof = TRUE;
 	uarmf->rknown = TRUE;
@@ -2991,6 +2995,15 @@ Helmet_on()
     if (uarmh && uarmh->oartifact == ART_RUTAK && (objects[uarmh->otyp].oc_material != MT_IRON)) {
 		pline_The("helmet is made of iron once more."); /* because that's the standard material for that base item --Amy */
 		objects[uarmh->otyp].oc_material = MT_IRON;
+    }
+
+    if (uarmh && uarmh->oartifact == ART_TIME_FOR_THE_TINFOIL_HAT__ && (objects[uarmh->otyp].oc_material != MT_ALUMEN)) {
+		pline("It's time for the tinfoil hat, I guess.");
+		objects[uarmh->otyp].oc_material = MT_ALUMEN;
+    }
+
+    if (uarmh && uarmh->oartifact == ART_TIME_FOR_THE_TINFOIL_HAT__) {
+	u.enclaveactive = TRUE; /* no message (intentional) --Amy */
     }
 
     if (uarmh && uarmh->oartifact == ART_SIMPLE_EFFECT) {
@@ -7728,7 +7741,7 @@ find_ac()
 	else if (ACURR(A_DEX) < 24) uac -= 9;
 	else uac -= 10;
 
-	if (Role_if(PM_MONK) && !uwep && (!uarm || (u.martialstyle == MARTIALSTYLE_MARSHALARTS) || (uarm->oartifact == ART_HA_MONK) || (uarm->oartifact == ART_BOBAIS) || (uarm->oartifact == ART_AMMY_S_RETRIBUTION) ||
+	if (Role_if(PM_MONK) && !uwep && (!uarm || (u.martialstyle == MARTIALSTYLE_MARSHALARTS) || (uarm->oartifact == ART_HA_MONK) || (uarm->oartifact == ART_DODGENMONK) || (uarm->oartifact == ART_BOBAIS) || (uarm->oartifact == ART_AMMY_S_RETRIBUTION) ||
 		(uarm->otyp >= ELVEN_TOGA && uarm->otyp <= ROBE_OF_WEAKNESS)) && (!uarms || (uarms && uarms->oartifact == ART_KUNGHEAVEN) || (u.martialstyle == MARTIALSTYLE_MARSHALARTS)) ) {
 /*WAC cap off the Monk's ac bonus to -11 */
             if (u.ulevel > 18) uac -= 11;
@@ -8071,6 +8084,7 @@ find_ac()
 	if (uarmf && uarmf->oartifact == ART_JUEN_S_PRIDE_AND_JOY) uac -= 5;
 	if (uarmf && uarmf->oartifact == ART_I_M_A_BITCH__DEAL_WITH_IT) uac -= 5;
 	if (uarmf && uarmf->oartifact == ART_MELISSA_S_BEAUTY) uac -= 5;
+	if (uarmf && uarmf->oartifact == ART_STABILIZER_DETONATION) uac -= 5;
 	if (uleft && uleft->oartifact == ART_CRYLOCK) uac -= 10;
 	if (uarms && uarms->oartifact == ART_ANGULAR_ANGULARITY) uac -= 5;
 	if (uright && uright->oartifact == ART_CRYLOCK) uac -= 10;
@@ -8084,8 +8098,10 @@ find_ac()
 	if (uwep && uwep->oartifact == ART_SKAZKA_OB_DURAKE) uac -= 7;
 	if (uwep && uwep->oartifact == ART_STEEL_ON_STEEL) uac -= 3;
 	if (uarm && uarm->oartifact == ART_MAEDHROS_SARALONDE) uac -= 5;
+	if (uarm && uarm->oartifact == ART_MEDIEVAL_MELENNIN_FARE) uac -= 3;
 	if (uarm && uarm->oartifact == ART_QUARRY) uac -= 5;
 	if (uarm && uarm->oartifact == ART_ORANGE_AC) uac -= 3;
+	if (uarmf && uarmf->oartifact == ART_JANE_S_ATTRACTIVENESS) uac -= 3;
 	if (uarm && uarm->oartifact == ART_FUCKING_WALL) uac -= 50;
 	if (uarmh && uarmh->oartifact == ART_ALLER_MOME) uac -= 5;
 	if (uarms && uarms->oartifact == ART_HEAVE_FIELD) uac -= 6;
@@ -8101,6 +8117,7 @@ find_ac()
 	if (uarm && uarm->oartifact == ART_JUST_A_HUNK_OF_AC) uac -= 7;
 	if (uarm && uarm->oartifact == ART_FOKING_TENK) uac -= 7;
 	if (uarm && uarm->oartifact == ART_SOFT_GIRL) uac -= 5;
+	if (uarm && uarm->oartifact == ART_OBERHEAVYPROT) uac -= 20;
 	if (uarm && uarm->oartifact == ART_NOPPED_SUIT) uac -= 3;
 	if (uarm && uarm->oartifact == ART_THEY_COME_FROM_MECKLENBURG) uac -= 10;
 	if (uarm && uarm->oartifact == ART_BLASWON) uac -= 1;
@@ -8184,6 +8201,7 @@ find_ac()
 	if (u.arti_carry_wobblecore) uac -= 3;
 	if (u.arti_carry_veinstonepulse) uac -= 1;
 	if (u.arti_carry_suchacuddle) uac -= 2;
+	if (u.tempsevenac) uac -= 7;
 	if (u.arti_carry_longbattle) uac -= 10;
 	if (u.arti_carry_theykeepmissing) uac -= 10;
 	if (uarm && uarm->oartifact == ART_OWYN_S_SHINY_ARMOR) uac -= 15;
@@ -8304,6 +8322,7 @@ find_ac()
 	if (uarm && uarm->oartifact == ART_LOCKED_TWENNY) uac -= 20;
 	if (uarm && uarm->oartifact == ART_ENCHANTEMPT && uarm->otyp == CRYSTALLINE_DRAGON_SCALES) uac -= 7;
 	if (uarm && uarm->oartifact == ART_COAL_PEER) uac += 5;
+	if (uwep && uwep->oartifact == ART_CLOPPING_RHYTHM) uac -= 6;
 	if (uarm && uarm->oartifact == ART_EMSE_TRADE) uac += 5;
 	if (uarm && uarm->oartifact == ART_ALUCART_MAIL) uac += 5;
 	if (uwep && uwep->oartifact == ART_ORRATH_S_EVENTIDE && twilighttime()) uac -= 15;
@@ -8312,6 +8331,9 @@ find_ac()
 		if (uarm->otyp == CONTRO_DRAGON_SCALES) uac -= 10;
 	}
 	if (uarm && uarm->oartifact == ART_SIVEGLIDE && uarm->otyp == LIZARD_SCALES) uac -= 7;
+	if (uarm && uarm->oartifact == ART_PALATINO_S_CHOICE && uarm->otyp >= GRAY_DRAGON_SCALES && uarm->otyp <= YELLOW_DRAGON_SCALES) uac -= 9;
+	if (uarm && uarm->oartifact == ART_PHILIPPO_S_VEST) uac -= 5;
+	if (uarms && uarms->oartifact == ART_QUENTIN_S_WARD) uac -= 2;
 	if (uarm && uarm->oartifact == ART_BRITNEY_S_DECEPTION) uac -= 6;
 	if (uwep && uwep->oartifact == ART_MAGDALENA_S_CUDDLEWEAPON) uac -= 5;
 	if (uwep && uwep->oartifact == ART_VERSUS_ELECTRICALLY_BASED_) uac -= 10;
@@ -8348,6 +8370,7 @@ find_ac()
 	if (uarm && uarm->oartifact == ART_RESISTANT_TO_DEADGOING) uac -= 5;
 	if (uwep && uwep->oartifact == ART_ELOPLUS_STAT) uac -= 1;
 	if (uwep && uwep->oartifact == ART_SECANTED) uac -= 3;
+	if (uwep && uwep->oartifact == ART_JASIEEN_S_MESSING) uac -= 10;
 	if (uarm && uarm->oartifact == ART_MENDAPAU) uac -= 3;
 	
 	if (u.twoweap && uswapwep && uswapwep->oartifact == ART_TOTAL_PARRY_GAUCHE) uac -= 10;

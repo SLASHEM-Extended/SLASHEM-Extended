@@ -29007,6 +29007,194 @@ A("Rewind Pebble",				MONSTER_MULTISHOT_STONE, /* can be invoked to reset your H
 	(SPFX_RESTR|SPFX_EVIL), 0, 0,
 	NO_ATTK, NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 7000L ),
 
+A("Better Half Moon",				SCIMITAR, /* randart2 scimitar; if it's a half moon, the double damage becomes triple damage */
+	(SPFX_RESTR), 0, 0,
+	PHYS(5,0), NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 10000L ),
+
+A("Great Ground Attack",				WAN_GRAVITY_BEAM, /* spawns with +20 charges and cannot be destroyed by lightning */
+	(SPFX_RESTR), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 7000L ),
+
+A("Palatino's Choice",				RED_DRAGON_SCALES, /* randart dragon scales; if they're still scales, they give +9 AC, otherwise they reduce all damage you take by 10% */
+	(SPFX_RESTR), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 8000L ),
+
+A("Philippo's Vest",				RED_DRAGON_SCALE_MAIL, /* randart DSM, +5 AC */
+	(SPFX_RESTR), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 6000L ),
+
+A("Quentin's Ward",				RED_DRAGON_SCALE_SHIELD, /* randart DSS, +2 AC, +15% chance to block */
+	(SPFX_RESTR), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 5000L ),
+
+A("What A Beautiful Morning",				MORNING_STAR, /* randart morning star, can be invoked to change the weather to "sunny" */
+	(SPFX_RESTR|SPFX_ATTK|SPFX_REFLECT), 0, 0,
+	FIRE(0, 12), NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 7000L ),
+
+A("Serrate Strike On It",				CLUB, /* randart club, +20% chance of landing a critical hit and the critical hits deal 100% more damage */
+	(SPFX_RESTR), 0, 0,
+	PHYS(0, 8), NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 4500L ),
+
+A("Nadja's Long Walk",				LOW_BOOTS, /* initialized to always be treaded heels, block heels skill trains 2x as fast, can be invoked for 100 turns of temporary speed */
+	(SPFX_RESTR|SPFX_EVIL|SPFX_HPHDAM), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 6000L ),
+
+A("Clopping Rhythm",				MACE, /* randart2 mace, +6 AC, free action */
+	(SPFX_RESTR), 0, 0,
+	PHYS(0, 6), NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 5000L ),
+
+A("True Speed Ring",				RIN_ADORNMENT, /* randart2 ring, grants very fast speed even if you have DEAC_FAST */
+	(SPFX_RESTR), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 10000L ),
+
+A("Homicide...",				SHORT_SWORD, /* randart short sword, to-hit h@ck, triple damage and equipping it gives you the homicider hybrid race if you didn't have that already */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	PHYS(1, 0), NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 8000L ),
+
+A("She's push-is so push",				SPE_MAGIC_MISSILE, /* randart spellbook, reading it gives the ronja trap effect for rnz(10k) turns and boosts your charisma by d2 */
+	(SPFX_RESTR), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 2500L ),
+
+A("and a even the P.",				PISTOL, /* spawns invisible, 50% chance of +1 multishot */
+	(SPFX_RESTR), 0, 0,
+	PHYS(5, 6), NO_DFNS, NO_CARY, 0, A_LAWFUL, NON_PM, NON_PM, 4000L ),
+
+A("Stabilizer Detonation",				LOW_BOOTS, /* initialized to always be explosive boots, +5 AC, doesn't detonate randomly (which is why they aren't SPFX_EVIL); instead, they can be invoked to detonate them */
+	(SPFX_RESTR), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 4000L ),
+
+A("Medieval Melennin Fare",				OSFA_CHAIN_MAIL, /* +3 AC, spawns with +rn1(3,3) enchantment and can be safely enchanted up to +10 */
+	(SPFX_RESTR), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 4500L ),
+
+A("Jessica's Nutsmashers",				LOW_BOOTS, /* initialized to always be weapon light boots, resist confusion, free action, can be invoked to perform the asian kick technique and kicking a monster while that one is active doesn't trigger the sin counter effect */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 6000L ),
+
+A("Jasieen's Messing",				LONG_SWORD, /* randart2 melee weapon, +10 AC, 50% chance to resist bad effects, can be invoked to use the extra long squeak technique if you're female or gain d(4k) turns of poison resistance if you're male */
+	(SPFX_RESTR), 0, 0,
+	PHYS(0, 10), NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 6000L ),
+
+A("The World's Weight",				REGULAR_GLOVES, /* initialized to always be atlas gloves; if your base STR is 17 or lower, it's increased by 3, otherwise it's increased by 30; +1000 carry cap and max carry cap; 95% chance to resist STR-draining effects including debuff and permanent stat drain */
+	(SPFX_RESTR), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 6000L ),
+
+A("String Theory Alma Mura",				SPE_FIREWORKS, /* upon reading, rays can pass through walls for rnz(10k) turns */
+	(SPFX_RESTR), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 8000L ),
+
+A("Seve before, seve befine",				SPE_MAGIC_MISSILE, /* randart spellbook, reading it gives +7 AC for rnz(10k) turns */
+	(SPFX_RESTR), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 2777L ),
+
+A("Underwear of Carmen Elektra",				T_SHIRT, /* randart2 shirt, sanity treble, resist fire, cold, poison, shock and acid */
+	(SPFX_RESTR|SPFX_EVIL|SPFX_REFLECT), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 7000L ),
+
+A("Alignment Golden",				LEATHER_SADDLE, /* randart2 saddle, if the steed's alignment matches your own you have aggravate monster but the steed has 50% damage reduction */
+	(SPFX_RESTR), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 5000L ),
+
+A("Maria Magdalena among the creatures of the night",				SPE_MAGICTORCH, /* randart2 spellbook, reading it gives +100 alignment and +10 to the max but rnz(10k) turns of the magdalena trap effect */
+	(SPFX_RESTR), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 3000L ),
+
+A("Woe Akuet Aaaaaaa",				RIGHT_MOUSE_BUTTON_STONE, /* randart nastystone, invoke gives a random good effect but if your alignment record is negative it gives a bad effect instead */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 4000L ),
+
+A("Mi Akus Neeeeee",				RIGHT_MOUSE_BUTTON_STONE, /* randart nastystone, can be invoked to give 1 turn of teleport control and then teleports you */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 4000L ),
+	
+A("Kitchi Kitchi Jaja Sadsa",				SPE_MAGICTORCH, /* randart spellbook, reading gives rnz(10k) turns of multilinguitis and +1 MC */
+	(SPFX_RESTR), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 5000L ),
+
+A("Comunda Traenengabe",				SPE_MAGICTORCH, /* randart2 spellbook, reading gives rnz(5k) turns of resist drain life and teleport control */
+	(SPFX_RESTR), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 4000L ),
+
+A("The Useless Thing Becomes Useful",				RIGHT_MOUSE_BUTTON_STONE, /* randart nastystone, upon generation it unlocks general combat or doubles its cap */
+	(SPFX_RESTR|SPFX_EVIL|SPFX_NOWISH), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 13200L ),
+
+A("MI BOMBO",				LEATHER_SABER, /* randart2 saber, by maxlunar, to-hit h@ck, additionally does double damage but 99% chance when you attack in melee that your to-hit is reduced by 100 and when that happens it says "MI BOMBO"; the latter effect isn't properly explained in the description */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	PHYS(1, 10), NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 1L ),
+
+A("Burthyst - Do This",				OPAL, /* randart gem, resist confusion when wielded */
+	(SPFX_RESTR|SPFX_REFLECT), 0, 0,
+	PHYS(0, 15), NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 2000L ),
+
+A("If I... heaven got you.",				SPE_MAGICTORCH, /* randart spellbook, reading it reduces divine anger by one but gives rnz(10k) turns of the no return nastytrap effect */
+	(SPFX_RESTR), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 5000L ),
+
+A("UuuUuu-uuu... friend would I be?",				SPE_MAGICTORCH, /* randart2 spellbook, reading gives rnz(5k) turns of an effect where monsters who aren't always hostile have 20% unconditional chance of spawning peaceful */
+	(SPFX_RESTR), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 1000L ),
+
+A("Victoria's Fortitude",				HIGH_HEELED_SANDAL, /* deals a flat +20 damage to monsters whose level isn't higher than half your XL, becomes erosionproof when wielded and gives stone resistance but will dull by -10 more */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 8000L ),
+
+A("Elif's Beauty",				LADY_BOOTS, /* cold immunity, becomes white upon generation, the invoke lets you set your martial style to karate or kung-fu */
+	(SPFX_RESTR), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, SPECIAL_INVOKE, A_NONE, NON_PM, NON_PM, 8888L ),
+
+A("Madeleine's Super Cuteness",				LOW_BOOTS, /* initialized to always be calf-leather sandals, +10 CHA, your kick cannot be clumsy, resist mystery and disint */
+	(SPFX_RESTR), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 8000L ),
+
+A("Sandra's Cute Spike",				LOW_BOOTS, /* initialized to always be buffalo boots, becomes orange upon generation, kick deals d12 bleeding damage to enemies */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 8000L ),
+
+A("Lisa's Ultimate Destruction",				LOW_BOOTS, /* initialized to always be sharp-edged sandals, kick deals d20 bleeding damage to targets but costs a point of alignment */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	PHYS(0, 8), NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 7000L ),
+
+A("Friederike's Gang Acceptance",				LOW_BOOTS, /* initialized to always be hugging boots, become +12 when equipped if they were lower and resist sleep and stone, cannot be withered, friederike/charlotte/greta trap effects */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	PHYS(0, 6), NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 9000L ),
+
+A("Jane's Attractiveness",				DANCING_SHOES, /* +5 CHA, prevents your CHA from being drained, your kick cannot be clumsy, +3 AC and 10% chance to avoid projectiles, mystery resistance */
+	(SPFX_RESTR), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 7000L ),
+
+A("OberheavyProt",				FULL_PLATE_MAIL, /* -20% spellcasting success chances, +20 AC, +1 MC */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 8000L ),
+
+A("Dodgenmonk",				FULL_PLATE_MAIL, /* doesn't hinder the monk's martial arts or jedi's lightsabering, 33% chance to avoid projectiles */
+	(SPFX_RESTR), 0, 0,
+	NO_ATTK, DFNS(AD_FIRE), NO_CARY, 0, A_NONE, NON_PM, NON_PM, 5000L ),
+
+A("Time for the tinfoil hat...",				CORNUTHAUM, /* material becomes ALUMEN when equipped, blocks clairvoyance for everyone and activates the enclave, +30% chance to block with a shield, resist magic and psi */
+	(SPFX_RESTR|SPFX_EVIL), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 5000L ),
+
+A("Everyone can be a wizard!",				CORNUTHAUM, /* +3 INT and doesn't block clairvoyance */
+	(SPFX_RESTR), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 3500L ),
+
+A("Lindsay's Spying Abilities",				WEDGE_SANDALS, /* also grants intrinsic stealth, and +1 multishot with firearms */
+	(SPFX_RESTR|SPFX_STLTH), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 3000L ),
+
+A("Sylvie's Bloodscratch",				SWEET_MOCASSINS, /* kick deals d8 bleeding damage */
+	(SPFX_RESTR), 0, 0,
+	NO_ATTK, DFNS(AD_COLD), NO_CARY, 0, A_NONE, NON_PM, NON_PM, 3500L ),
+
+A("Plususpeed",				RIN_ALACRITY, /* also gives intrinsic speed */
+	(SPFX_RESTR), 0, 0,
+	NO_ATTK, NO_DFNS, NO_CARY, 0, A_NONE, NON_PM, NON_PM, 7000L ),
+
+A("Non-lightning",				AMULET_OF_REFLECTION, /* prevents items from being destroyed by lightning */
+	(SPFX_RESTR), 0, 0,
+	NO_ATTK, DFNS(AD_ELEC), NO_CARY, 0, A_NONE, NON_PM, NON_PM, 6000L ),
+
 /* place new artifacts above this, and NOGEN or otherwise "special" artifacts below --Amy */
 
 A("Wendyhole",				BOULDER, /* 1 in 10000 randomly generated boulders should be this; if you push it, the boulder farts */

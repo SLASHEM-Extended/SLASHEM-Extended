@@ -298,6 +298,10 @@ int thrown;
 
 	    if (uarmh && uarmh->oartifact == ART_NIAMH_PENH && launcher && objects[launcher->otyp].oc_skill == P_FIREARM) multishot++;
 
+	    if (launcher && launcher->oartifact == ART_AND_A_EVEN_THE_P_ && !rn2(2)) multishot++;
+
+	    if (uarmf && uarmf->oartifact == ART_LINDSAY_S_SPYING_ABILITIES && launcher && objects[launcher->otyp].oc_skill == P_FIREARM) multishot++;
+
 	    if (uarmf && uarmf->oartifact == ART_FRENCHYPOSS && uarmf->blessed && launcher && objects[launcher->otyp].oc_skill == P_FIREARM) multishot++;
 
 	    if (uarms && uarms->oartifact == ART_MISSING_LETTER_D && launcher && objects[launcher->otyp].oc_skill == P_SLING) multishot += 2;

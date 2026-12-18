@@ -403,6 +403,8 @@ const char *name;	/* if null, then format `obj' */
 		if (uarm && uarm->oartifact == ART_MOEBIUS_ARMOR) shieldblockrate += 10;
 		if (uarms->oartifact == ART_I_M_GETTING_HUNGRY) shieldblockrate += 20;
 		if (uarms->oartifact == ART_WHANG_CLINK_CLONK) shieldblockrate += 10;
+		if (uarmh && uarmh->oartifact == ART_TIME_FOR_THE_TINFOIL_HAT__) shieldblockrate += 30;
+		if (uarms->oartifact == ART_QUENTIN_S_WARD) shieldblockrate += 15;
 		if (uarms->oartifact == ART_SCUTUM_) shieldblockrate += 10;
 		if (uarms->oartifact == ART_SIDONIE_S_MIRROR) shieldblockrate += 25;
 		if (uarms->oartifact == ART_EASY_HOLD && !(uwep && bimanual(uwep)) && !(u.twoweap && uswapwep) ) shieldblockrate += 20;
@@ -783,6 +785,18 @@ shieldblockboo:
 
 			if(Blind || !flags.verbose) You("dodge a projectile.");
 			else You("dodge %s.", onm);
+			return(0);
+
+	} else if (uarmf && uarmf->oartifact == ART_JANE_S_ATTRACTIVENESS && !rn2(10)) {
+
+			if(Blind || !flags.verbose) You("sidestep a projectile.");
+			else You("sidestep %s.", onm);
+			return(0);
+
+	} else if (uarm && uarm->oartifact == ART_DODGENMONK && !rn2(3)) {
+
+			if(Blind || !flags.verbose) You("skillfully evade a projectile.");
+			else You("skillfully evade %s.", onm);
 			return(0);
 
 	} else if (powerfulimplants() && (!rn2(extrachance) || !rn2(extrachance) || !rn2(extrachance)) && uimplant && uimplant->oartifact == ART_GYMNASTIC_LOVE && !rn2(3)) {
@@ -1777,9 +1791,9 @@ m_throw(mon, x, y, dx, dy, range, obj)
 	  the random chance for small objects hitting bars is
 	  skipped when reaching them at point blank range */
 	if (!isok(bhitpos.x+dx,bhitpos.y+dy)
-	    || (IS_ROCK(levl[bhitpos.x+dx][bhitpos.y+dy].typ) && !(uamul && uamul->oartifact == ART_RAYVON_S_BEAM) && !IS_FARMLAND(levl[bhitpos.x+dx][bhitpos.y+dy].typ) )
-	    || (IS_WATERTUNNEL(levl[bhitpos.x+dx][bhitpos.y+dy].typ) && !(uamul && uamul->oartifact == ART_RAYVON_S_BEAM) )
-	    || (closed_door(bhitpos.x+dx, bhitpos.y+dy) && !(uamul && uamul->oartifact == ART_RAYVON_S_BEAM) )
+	    || (IS_ROCK(levl[bhitpos.x+dx][bhitpos.y+dy].typ) && !(uamul && uamul->oartifact == ART_RAYVON_S_BEAM) && !u.tempbeamthroughwall && !IS_FARMLAND(levl[bhitpos.x+dx][bhitpos.y+dy].typ) )
+	    || (IS_WATERTUNNEL(levl[bhitpos.x+dx][bhitpos.y+dy].typ) && !u.tempbeamthroughwall && !(uamul && uamul->oartifact == ART_RAYVON_S_BEAM) )
+	    || (closed_door(bhitpos.x+dx, bhitpos.y+dy) && !u.tempbeamthroughwall && !(uamul && uamul->oartifact == ART_RAYVON_S_BEAM) )
 	    || (levl[bhitpos.x + dx][bhitpos.y + dy].typ == IRONBARS &&
 	        hits_bars(&singleobj, bhitpos.x, bhitpos.y, 0, 0))) {
 
@@ -2062,15 +2076,15 @@ m_throw(mon, x, y, dx, dy, range, obj)
 			/* missile hits edge of screen */
 			|| !isok(bhitpos.x+dx,bhitpos.y+dy)
 			/* missile hits the wall */
-			|| (IS_ROCK(levl[bhitpos.x+dx][bhitpos.y+dy].typ) && !(uamul && uamul->oartifact == ART_RAYVON_S_BEAM) && !IS_FARMLAND(levl[bhitpos.x+dx][bhitpos.y+dy].typ))
+			|| (IS_ROCK(levl[bhitpos.x+dx][bhitpos.y+dy].typ) && !u.tempbeamthroughwall && !(uamul && uamul->oartifact == ART_RAYVON_S_BEAM) && !IS_FARMLAND(levl[bhitpos.x+dx][bhitpos.y+dy].typ))
 			/* missile hit closed door */
-			|| (closed_door(bhitpos.x+dx, bhitpos.y+dy) && !(uamul && uamul->oartifact == ART_RAYVON_S_BEAM))
+			|| (closed_door(bhitpos.x+dx, bhitpos.y+dy) && !u.tempbeamthroughwall && !(uamul && uamul->oartifact == ART_RAYVON_S_BEAM))
 			/* missile might hit bars */
 			|| (levl[bhitpos.x+dx][bhitpos.y+dy].typ == IRONBARS &&
 		        hits_bars(&singleobj, bhitpos.x, bhitpos.y, !rn2(5), 0))
 			/* Thrown objects "sink" */
 			|| IS_SINK(levl[bhitpos.x][bhitpos.y].typ)
-			|| (IS_WATERTUNNEL(levl[bhitpos.x][bhitpos.y].typ) && !(uamul && uamul->oartifact == ART_RAYVON_S_BEAM))
+			|| (IS_WATERTUNNEL(levl[bhitpos.x][bhitpos.y].typ) && !u.tempbeamthroughwall && !(uamul && uamul->oartifact == ART_RAYVON_S_BEAM))
 								) {
 
 			if (!range || IS_SINK(levl[bhitpos.x][bhitpos.y].typ) || IS_WATERTUNNEL(levl[bhitpos.x][bhitpos.y].typ) || !isok(bhitpos.x+dx,bhitpos.y+dy) || !((u.ux == bhitpos.x+dx) && (u.uy == bhitpos.y+dy)) ) {
@@ -2708,6 +2722,7 @@ boolean special; /* for monsters that can shoot from infinite distance --Amy */
         && distmin(tbx, tby, 0, 0) < ((special || ElongationBug || u.uprops[ELONGATION_BUG].extrinsic || have_elongatedstone()) ? 100 : EnglandMode ? 10 : BOLT_LIM) ) {
 
 	  if (uamul && uamul->oartifact == ART_RAYVON_S_BEAM) return TRUE;
+	  if (u.tempbeamthroughwall) return TRUE;
         if ((ax == u.ux && ay == u.uy) ? (boolean) couldsee(bx, by) : clear_path(ax, ay, bx, by))
             return TRUE;
         /* don't have line of sight, but might still be lined up
@@ -2717,7 +2732,7 @@ boolean special; /* for monsters that can shoot from infinite distance --Amy */
             /* <bx,by> is guaranteed to eventually converge with <ax,ay> */
             bx += dx, by += dy;
             if ((IS_ROCK(levl[bx][by].typ) && !IS_FARMLAND(levl[bx][by].typ)) || IS_WATERTUNNEL(levl[bx][by].typ) || closed_door(bx, by)) {
-			if (!(uamul && uamul->oartifact == ART_RAYVON_S_BEAM)) {
+			if (!(uamul && uamul->oartifact == ART_RAYVON_S_BEAM) && !u.tempbeamthroughwall) {
 				return FALSE;
 			}
 		}
@@ -2752,7 +2767,7 @@ register xchar ax, ay, bx, by;
             /* <bx,by> is guaranteed to eventually converge with <ax,ay> */
             bx += dx, by += dy;
             if ((IS_ROCK(levl[bx][by].typ) && !IS_FARMLAND(levl[bx][by].typ)) || IS_WATERTUNNEL(levl[bx][by].typ) || closed_door(bx, by)) {
-			if (!(uamul && uamul->oartifact == ART_RAYVON_S_BEAM)) {
+			if (!(uamul && uamul->oartifact == ART_RAYVON_S_BEAM) && !u.tempbeamthroughwall) {
 				return FALSE;
 			}
 		}

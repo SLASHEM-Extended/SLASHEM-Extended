@@ -861,6 +861,10 @@ struct you {
 	int tempeclipseritegd;	/* temporary double melee/ranged damage; turns into the next effect once it ends */
 	int tempeclipseritebd;	/* temporary AIDS and inertia */
 	int tempstutterstone;	/* after 3 turns have passed, a random effect (can be good or bad) happens */
+	int tempbeamthroughwall;	/* temporary ability to zap beams through walls */
+	int tempsevenac;		/* temporary +7 AC */
+	int tempmultilingumc;	/* temporary multilinguitis and +1 MC */
+	int tempuuufriend;	/* temporary 20% chance that monsters who aren't M2_HOSTILE have 20% chance of spawning peaceful */
 
 	int tempdebtlifesave;	/* after 5 turns have passed, you take damage */
 	int tempdebtamount;	/* amount of damage to take by the above */

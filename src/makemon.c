@@ -36683,6 +36683,8 @@ register struct permonst *ptr;
 
 	if (uarmf && uarmf->oartifact == ART_CLONE_ && is_jokemonster(ptr) && rn2(2)) return TRUE;
 
+	if (u.tempuuufriend && !always_hostile(ptr) && !rn2(5)) return TRUE;
+
 	if (uarmc && uarmc->oartifact == ART_KATHERINE_S_BEACHWEAR && flags.female && !rn2(10)) return TRUE;
 
 	if (uarmu && uarmu->oartifact == ART_SOLINE_S_RUFFLE && ptr->msound == MS_BARBER) return TRUE;
